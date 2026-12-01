@@ -5,19 +5,21 @@ draft: true
 title: De novo transcriptome assembly, annotation, and differential expression analysis
 zenodo_link: 'https://zenodo.org/record/3541678'
 questions:
-- Which biological questions are addressed by the tutorial?
-- Which bioinformatics techniques are important to know for this type of data?
+- How can I assemble a transcriptome from RNA-seq reads without a reference genome?
+- How do I assess and clean a de novo transcriptome assembly?
+- How can I annotate the assembled transcripts and find differentially expressed ones?
 objectives:
-- The learning objectives are the goals of the tutorial
-- They will be informed by your audience and will communicate to them and to yourself
-  what you should focus on during the course
-- They are single sentences describing what a learner should be able to do once they
-  have completed the tutorial
-- You can use Bloom's Taxonomy to write effective learning objectives
+- Clean RNA-seq reads and check their quality before assembly
+- Assemble a transcriptome de novo with Trinity
+- Assess the assembly with statistics such as ExN50, and filter out low-expression transcripts
+- Annotate the transcripts with predicted peptides, similarity searches and Trinotate
+- Identify and cluster differentially expressed transcripts
 time_estimation: 3H
 key_points:
-- The take-home messages
-- They will appear at the end of the tutorial
+- De novo assembly reconstructs transcripts without a reference genome, which suits non-model organisms
+- Reads should be cleaned and quality-checked before assembly, because sequencing errors hurt assemblers
+- An assembly needs to be assessed and filtered before it is used for annotation or expression analysis
+- Trinotate combines peptide prediction and several similarity and domain searches into one functional annotation
 #TODO: please check contribution roles roles below and remove this line if done
 contributions:
   authorship:
