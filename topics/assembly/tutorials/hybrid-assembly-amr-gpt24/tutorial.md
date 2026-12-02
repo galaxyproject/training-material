@@ -371,7 +371,7 @@ After assessing the raw Illumina data, we can perform preprocessing. **fastp** i
 > 3. Open the {% tool fastp %} HTML report. Under **Summary**, compare **total reads**
 >    and **total bases** before and after filtering.
 >
-> 4. Rename the cleaned paired collection `Ecoli_Illumina_cleaned` and keep it for the Unicycler step.
+> 4. Rename the cleaned paired collection `Ecoli_Illumina_cleaned` and keep it for the {% tool Unicycler %} step.
 >
 {: .hands_on}
 
@@ -458,7 +458,7 @@ For this exercise, we will apply a minimum read length of 2,000 bases. Choose a 
 >
 {: .hands_on}
 
-### {% tool NanoPlot %}: assess processed ONT reads
+### **NanoPlot**: assess processed ONT reads
 
 > <hands-on-title>Assess the ONT reads after filtering</hands-on-title>
 >
@@ -542,7 +542,7 @@ graph. Both read sets must come from the same isolate.
 > 1. Run {% tool [Create assemblies with Unicycler](toolshed.g2.bx.psu.edu/repos/iuc/unicycler/unicycler/0.5.1+galaxy1) %} with the following parameters:
 >    - *"Paired or Single end data?"*: `Paired Collection`
 >        - {% icon param-collection %} *"Select a paired collection"*: `Ecoli_Illumina_cleaned` (output of {% tool fastp %})
->    - {% icon param-file %} *"Select long reads. If there are no long reads, leave this empty"*: the **filtered GPT24-02 ONT FASTQ** from **Filtlong**
+>    - {% icon param-file %} *"Select long reads. If there are no long reads, leave this empty"*: the **filtered GPT24-02 ONT FASTQ** from {% tool Filtlong %}
 >    - *"Select Bridging mode"*: `Normal`
 >    - Leave the other settings at their defaults.
 >
@@ -554,7 +554,7 @@ graph. Both read sets must come from the same isolate.
 
 > <question-title>Interpret the Unicycler inputs and outputs</question-title>
 >
-> 1. How can a Nanopore read help Unicycler resolve a repeat in the
+> 1. How can a Nanopore read help {% tool Unicycler %} resolve a repeat in the
 >    short-read assembly graph?
 > 2. Which {% tool Unicycler %} output will you use for {% tool Bandage %}, and which will
 >    you use for {% tool QUAST %}, {% tool CheckM2 %}, and {% tool StarAMR %}?
@@ -665,7 +665,7 @@ different aspects of the same assembly.
 > <hands-on-title>Run CheckM2 on the assembly</hands-on-title>
 >
 > 1. Run {% tool [CheckM2](toolshed.g2.bx.psu.edu/repos/iuc/checkm2/checkm2/1.1.0+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Input MAG/SAG datasets"*: the full **Assembly FASTA** from **Unicycler**.
+>    - {% icon param-file %} *"Input MAG/SAG datasets"*: the full **Assembly FASTA** from {% tool Unicycler %}.
 >    - *"Select reference genome"*: select the installed **CheckM2 DIAMOND database**.
 >    - *"Treat input files as protein files"*: `No`.
 >    - *"Model options"*: `None` to let **CheckM2** choose the model.
@@ -752,7 +752,7 @@ flanking sequences, making its genomic location easier to infer.
 # Bottom line
 
 We used Illumina and Oxford Nanopore reads from *E. coli*
-GPT24-02 to build a hybrid assembly with Unicycler. Comparing the reads
+GPT24-02 to build a hybrid assembly with {% tool Unicycler %}. Comparing the reads
 before and after preprocessing helped us see how filtering affected
 the amount and length of sequence available for assembly. {% tool Bandage %},
 {% tool QUAST %}, and {% tool CheckM2 %} then helped us assess the assembly's structure,
