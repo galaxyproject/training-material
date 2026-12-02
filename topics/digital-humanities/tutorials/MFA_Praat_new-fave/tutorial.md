@@ -1,18 +1,18 @@
 ---
 layout: tutorial_hands_on
 
-title: Phonetic research with MFA, Praat, and new-FAVE
+title: Phonetic research using MFA, Praat, and new-FAVE
 level: Introductory
 zenodo_link: https://zenodo.org/records/21371207
 questions:
   - What is forced alignment, and how can the Montreal Forced Alinger (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
-  - How can phoneme-level alignments be generated and validated?
+  - How can phone-level alignments be generated and validated using Praat?
   - How can vowel formant measurements be extracted from aligned speech using new-fave?
   - What are the different new-fave output formats, and how can they be used for phonetic and sociolinguistic analysis?
 objectives:
 - Use the Montreal Forced Aligner to break down speech into its smallest sounds and align them with their corresponding transcription
-- Verify and correct G2P output in Praat
+- Verify the alignments in Praat
 - Use new-fave to automatically extract the vowel measurements from the aligned TextGrids
 requirements:
   - type: "internal"
@@ -39,8 +39,7 @@ contributions:
 
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) {% cite mcauliffe17_interspeech %},
-verify its output in Praat {% cite Praat %}, and conduct forced vowel extraction with new-fave
-{% cite fruehwald-maier-2026 %} on the Galaxy platform.
+verify its output in Praat {% cite Praat %}, and automatically extract vowel formant measurements with new-fave {% cite fruehwald-maier-2026 %} on the Galaxy platform.
 
 The aligner breaks down speech into its smallest possible sounds (phones) and aligns the individual
 sounds to their corresponding orthographic transcription. For example, the word 'fox' is broken down
@@ -49,7 +48,7 @@ The phonetic transcription of each sound is given a precise time boundary to mat
 audio file. Each sound can then be analyzed individually without the need for lengthy manual segmentation. For example,
 researchers can then measure and compare each pronunciation of a certain sound in very little time.
 
-To achieve this, MFA has acoustic models and pronunciation dictionaries for numerous languages,
+To achieve this, MFA has built-in acoustic models and pronunciation dictionaries for numerous languages,
 which can be selected in Galaxy. MFA outputs an aligned TextGrid, which is then used for the input of new-fave along
 with the original audio file. New-fave extracts the vowel formant measurements from the audio based on the aligned
 transcriptions. It outputs multiple file options that include point measurements, full formant tracks,
@@ -76,14 +75,14 @@ Audio or video files must first be segmented and transcribed using e.g. Elan {% 
 {% cite Praat %} and the transcript exported as a TextGrid (alternatively as a .lab/.txt file but these must be pasted in as a single line). The TextGrid should contain a single
 tier with short intervals (a breath group). Each interval should correspond to an utterance in the audio file. The tier name can be a speaker ID (though this is not necessary).
 
-It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription. Please see steps 1 and 2 of
-[Transcribing Audio and Video files with Automated Speech Recognion] https://training.galaxyproject.org/training-material/topics/digital-humanities/tutorials/Whisper_speech_recognition/tutorial.html for how to do this in Galaxy. Since automated speech recognition is not perfect, it is still important to inspect the output and correct the segmentation and transcription. Once you are satisfied with the transcription, export it as a TextGrid file for further processing.
+It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription process. Please see steps 1 and 2 of
+[Transcribing Audio and Video files with Automated Speech Recognion] https://training.galaxyproject.org/training-material/topics/digital-humanities/tutorials/Whisper_speech_recognition/tutorial.html for how to do this in Galaxy. Since automated speech recognition is not perfect, it is important to inspect the output and correct the segmentation and transcription. Once you are satisfied with the transcription, export it as a TextGrid file for further processing.
 
 ## Required data formats
 The filenames of the audio/video file and the transcript must be identical except
 for the extension (e.g. .wav or .TextGrid). It is helpful to have the speaker ID
-prefix to the filename (e.g. JW_interview.wav, JW_interview.TextGrid), then you
-can instruct the aligner to use the corresponding number of characters (2 in the previous example) as the speaker information. This speaker ID will be retained in the output, allowing you to later identify and analyze speech patterns by speaker.
+prefixed to the filename (e.g. JW_interview.wav, JW_interview.TextGrid), then you
+can instruct the aligner to use the corresponding number of characters (2 in the previous example) as the speaker information. This speaker ID will be retained in the output, making it easier to later identify and analyze speech patterns by speaker.
 
 ## Data Validation Checklist
 
@@ -116,7 +115,7 @@ The following example file matches the above criteria and will be used in the ne
 > 3. Rename the datasets to a more meaningful name (optional):
 >    - Click on the dataset produced by MFA Find OOVs
 >    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Choose a meaningful name, for example, `the_fox_and_the_grapes.zip`
+>    - Choose a meaningful name, for example, `the_fox_and_the_grapes.wav`
 >
 > 4. If you have uploaded the files as a .zip, you must change the datatype of the dataset to mfa_corpus_model.zip
 >
@@ -153,7 +152,7 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 >
 >    > <comment-title> Check the OOVs </comment-title>
 >    >
->    > Double-check the OOVs found file and make sure that none of the OOVs are typos. To do so, click on the {% icon galaxy-eye %} icon next to the dataset name to look at the file. If you do find a typo, you must correct this in the transcription, then upload the .TextGrid again and rerun the previous steps.
+>    > Double-check the OOVs found file and make sure that none of the OOVs are typos. To do so, click on the {% icon galaxy-eye %} icon next to the dataset name to look at the file. If you do find a typo, you must correct this in the transcription and rerun the previous steps.
 >    {: .comment}
 >
 {: .hands_on}
@@ -190,14 +189,14 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >    - Change the name to `generated_pronunciations_oovs` or `generated_dictionary`
 >    - This clearly identifies this as the file containing generated pronunciations for OOV words
 >
-> **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the4OVs.
+> **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
 > {: .solution}
 >
 {: .question}
 >
 >    > <comment-title> Check the pronunciations manually </comment-title>
 >    >
->    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it in the next step.
+>    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
 >    >
 >    {: .comment}
 >
@@ -220,13 +219,8 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >        - *"Select Dictionary"*: `English Us (ARPA)`
 >    - In *"Dictionary to add"*:
 >        - {% icon param-repeat %} *"Insert Dictionary to add"*
->            - {% icon param-file %} *"MFA dictionary"*: `generated_pronunciations_oovs` (output of **MFA G2P** {% icon tool %})
+>            - {% icon param-file %} *"MFA dictionary"*: `corrected_OOV_pronunciations` (Corrected output of **MFA G2P** {% icon tool %})
 >
->
->    > <comment-title> If corrections were uploaded </comment-title>
->    >
->    > If you uploaded a file with corrected pronunciations, you will have to select the uploaded file with the corrected dictionary entries as your dictionary to add.
->    {: .comment}
 >
 > 2. Rename the output file for clarity:
 >    - Click on the `output` dataset produced by MFA Merge
@@ -244,7 +238,7 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >
 > > <solution-title></solution-title>
 > >
-> > 1. The merged dictionary retains the existing entries while adding pronunciations for OOV words, giving MFA a more complete dictionary for alignment.
+> > 1. The merged dictionary retains the existing entries while adding pronunciations for OOV words, giving MFA a more complete dictionary for alignment. Otherwise MFA would not be able to recognize the OOV words and the alignment would fail.
 > >
 > {: .solution}
 >
@@ -269,10 +263,10 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 > 3. Rename the output file for clarity:
 >    - Click on the output archive produced by MFA Align
 >    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `aligned_textgrids` or `mfa_output_aligned`
+>    - Change the name to `aligned_textgrids`
 >    - This clearly identifies this as the final aligned output containing the TextGrid files with time boundaries for each phoneme
 >
-> **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
+> **Expected output:** A .zip archive containing TextGrid files (one per input file) with interval tiers for words and phones. Total runtime depends on audio length.
 >
 {: .hands_on}
 
@@ -308,23 +302,22 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >
 >    > <comment-title> Check the output in Praat </comment-title>
 >    >
->    > Always validate the alignment output!
->    > Praat is available on Galaxy as an interactive tool. :
+>    > Always validate the forced alignments!
 >    >
->    > 1. Open the original audio file + aligned TextGrid together in Praat
+>    > 1. Open the original audio file + aligned TextGrid together in Praat.
 >    > 2. Check: Do the boundaries align with the actual speech transitions?
->    > 3. Listen for obvious misalignments: does silence have phoneme labels? Are vowels properly segmented?
->    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs
+>    > 3. Listen for obvious misalignments: does silence have appropriate labels? Are vowels properly segmented?
+>    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs.
 >    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
->    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that phoneme segment.
+>    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
 
 ## Extract the vowel formant measurements with new-fave
 
-Now that the audio has been aligned with transciptions, we can use new-fave to identify the vowel intervals in the alignment and extract their formant measurements from the audio.
+Now that the audio has been aligned with the transcription, we can use new-fave to identify the vowel intervals in the alignment and extract their formant measurements from the audio.
 
-New-fave uses the vowel boundaries in the aligned TextGrid to determine when each vowel is uttered in the recording. It then measures the formant frequencies at or across those vowel intervals. The resulting measurements can be used to examine vowel production and variation.
+New-fave uses the phone boundaries in the aligned TextGrid to determine when each vowel is uttered in the recording. It then measures the formant frequencies at or across those vowel intervals. The resulting measurements can be used to examine vowel production and variation.
 
 > <hands-on-title> Use new-FAVE to extract the formant measurements </hands-on-title>
 >
@@ -337,11 +330,11 @@ New-fave uses the vowel boundaries in the aligned TextGrid to determine when eac
 >    >
 >    > New-fave can save the extracted measurements in several formats. Each format represents the formant information in a different way:
 >    > 1. tracks: formant measurements sampled across the duration of each vowel, producing a vowel track, typcially used when examining the trajectory of a vowel.
->    > 2. points: formant measurements taken at specific points within each vowel, typcially used when a single measurement is needed to represent a vowel.
->    > 3. param: smoothed formant trajectories represented using Discrete cosine transform (DCT) parameters
+>    > 2. points: formant measurements taken at specific points within each vowel duration, typcially used when a single measurement is needed to represent a vowel.
+>    > 3. param: smoothed formant trajectories represented using Discrete Cosine Transform (DCT) parameters
 >    > 4. log param: DCT parameters calculated from the log-transformed formant values.
 >    > 5. textgrid: the TextGrid containing the vowel intervals used for the extraction.
->    > The choice of output depends on what you want to do with the measurements. For example, points are useful when you want a compact set of measurements for statistical analysis, whereas tracks preserve more information about how the formants change over the course of vowel.
+>    > The choice of output depends on what you want to do with the measurements. For example, points are useful when you want a compact set of measurements for statistical analysis, whereas tracks preserve more information about how the formants change over the course of a vowel.
 >    {: .comment}
 >
 {: .hands_on}
@@ -364,4 +357,4 @@ Formant measurements are often used for sociophonetic research. For example, whe
 
 In this tutorial, we uploaded a sample audio file and transcription.
 We checked for any out-of-vocabulary words (OOVs) missing from our dictionary and generated the pronunciations using G2P.
-After checking and, if necessary, correcting these pronunciations, we merged the generated pronunciations with the built-in dictionary and ran the aligner on our files, producing aligned TextGrid files with precise phoneme-level time boundaries. Using the interactive tool Praat, we checked the alignments to ensure accuracy. We then extracted vowel formant measurements using new-fave.
+After checking and, if necessary, correcting these pronunciations, we merged the generated pronunciations with the built-in dictionary and ran the aligner on our files, producing aligned TextGrid files with precise phone-level time boundaries. Using the interactive tool Praat, we checked the alignments to ensure accuracy. We then extracted vowel formant measurements using new-fave.
