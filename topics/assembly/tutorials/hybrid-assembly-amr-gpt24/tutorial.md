@@ -67,19 +67,19 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >
 >    ```
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
->    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz?download=1
+>    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz
 >    ```
 >    
 >    ***Full Oxford Nanopore reads***
 >
 >    ```
->    https://zenodo.org/records/24393063/files/GCF_965641715.1_ONT.fastq.gz?download=1
+>    https://zenodo.org/records/24393063/files/GCF_965641715.1_ONT.fastq.gz
 >    ```
 >
 >    ***Pre-subsampled Oxford Nanopore reads***
 >
 >    ```
->    https://zenodo.org/records/24393063/files/GCF_965641715.1.ONT_subsample.fastq.gz?download=1
+>    https://zenodo.org/records/24393063/files/GCF_965641715.1.ONT_subsample.fastq.gz
 >    ```
 >
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
@@ -101,8 +101,8 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 > **Illumina paired-end reads**
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R1.fastq.gz?download=1
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R2.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R1.fastq.gz
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R2.fastq.gz
 > ```
 >
 > **Pre-subsampled ONT reads**
@@ -110,7 +110,7 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 > Use this **10% subset** to start directly at NanoPlot.
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT_subsample.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT_subsample.fastq.gz
 > ```
 >
 > **Full ONT reads**
@@ -120,7 +120,7 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 > subset with NanoPlot.
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT.fastq.gz
 > ```
 >
 > {% snippet faqs/galaxy/datasets_import_via_link.md %}
