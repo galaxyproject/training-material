@@ -210,26 +210,26 @@ In this tutorial, we will use Galaxy to:
 > <hands-on-title> Run FastQC </hands-on-title>
 >
 > 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Raw read data from your current history"*: `Ecoli_Illumina_R1`.
->
-> 2. Repeat the step with `Ecoli_Illumina_R2`.
+>    - {% icon param-files %} *"Raw read data from your current history"*: `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 >
 > 2. Open the **Webpage** output from each {% tool FastQC %} run and compare the R1 and R2 reports.
 >
 {: .hands_on}
 
-**Pay particular attention to the following FastQC modules.**
-
-| FastQC module | What it shows | Why it matters |
-| --- | --- | --- |
-| Per base sequence quality | Distribution of quality scores at each position along the reads | Helps identify positions where quality drops, often toward the ends of reads. |
-| Per sequence quality scores | Distribution of mean quality scores across reads | Shows whether a subset of reads has consistently low average quality. |
-| Per base sequence content | Proportion of A, T, G, and C at each read position | Positional biases can reflect library preparation or sequencing effects. |
-| Per sequence GC content | Distribution of GC content across reads | An unexpected peak or shape can prompt a check for contamination or a mixture of organisms. |
-| Sequence length distribution | Distribution of read lengths | Shows whether read lengths match the expected sequencing settings or vary across the dataset. |
-| Sequence duplication levels | How often identical sequences occur | High duplication can reflect library composition, abundant sequences, or technical duplication. |
-| Overrepresented sequences | Sequences that occur unusually often | Helps flag adapters, primers, or other abundant sequences for investigation. |
-| Adapter content | Frequency of detected adapter sequences along the reads | Shows whether adapters are detectable and where adapter read-through tends to appear. |
+comment-title>Pay particular attention to the following FastQC modules</comment-title>
+>
+> | FastQC module | What it shows | Why it matters |
+> | --- | --- | --- |
+> | Per base sequence quality | Distribution of quality scores at each position along the reads | Helps identify positions where quality drops, often toward the ends of reads. |
+> | Per sequence quality scores | Distribution of mean quality scores across reads | Shows whether a subset of reads has consistently low average quality. |
+> | Per base sequence content | Proportion of A, T, G, and C at each read position | Positional biases can reflect library preparation or sequencing effects. |
+> | Per sequence GC content | Distribution of GC content across reads | An unexpected peak or shape can prompt a check for contamination or a mixture of organisms. |
+> | Sequence length distribution | Distribution of read lengths | Shows whether read lengths match the expected sequencing settings or vary across the dataset. |
+> | Sequence duplication levels | How often identical sequences occur | High duplication can reflect library composition, abundant sequences, or technical duplication. |
+> | Overrepresented sequences | Sequences that occur unusually often | Helps flag adapters, primers, or other abundant sequences for investigation. |
+> | Adapter content | Frequency of detected adapter sequences along the reads | Shows whether adapters are detectable and where adapter read-through tends to appear. |
+>
+{: .comment}
 
 > <question-title>Compare the two read directions</question-title>
 >
@@ -260,10 +260,12 @@ across isolates or sequencing batches.
 
 > <hands-on-title>Combine the FastQC reports for R1 and R2</hands-on-title>
 >
-> 1. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}.
->    - Under **Results**, select **FastQC** as the tool that generated the logs.
->    - Select the two FastQC **RawData** outputs from `Ecoli_Illumina_R1`
->      and `Ecoli_Illumina_R2`.
+> 1. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}:
+>    - *"1: Results"*:
+>        - *"Which tool was used generate logs?"*: `FastQC`
+>        - *"FastQC output"*: `+ Insert FastQC Output`
+>            - *"Type of FastQC output?"*: `Raw data`
+>            - *"FastQC output"*: the {% tool FastQC %} **RawData** outputs from `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 >
 > 2. Open the {% tool MultiQC %} HTML report. Check that both mates are listed,
 >    then compare their **sequence counts**, **per-base sequence quality**,
@@ -299,7 +301,7 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 > 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} with the following parameters:
 >    - *"Select multifile mode"*: `batch`
 >    - *"Type of the file(s) to work on"*: `fastq`
->    - {% icon param-file %} **Input FASTQ**: `Ecoli_ONT_subset`, either the output from **seqtk_sample** or the pre-subsampled file from Zenodo.
+>    - {% icon param-file %} *"files"*: `Ecoli_ONT_subset`, either the output from {% tool seqtk_sample %} or the pre-subsampled file from Zenodo.
 >    - In *"Options for filtering or transforming input prior to plotting"*:
 >        - *"Logarithmic scaling of lengths in plots."*: `Yes`
 >    - Leave NanoPlot's filtering and downsampling options unset.
@@ -310,16 +312,18 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 >
 {: .hands_on}
 
-**Interpret the NanoPlot report**
-
-| Metric | What it shows | Why it matters |
-| --- | --- | --- |
-| Number of reads | Number of reads in the input FASTQ | Shows how many reads are available for the next step. |
-| Total bases | Sum of all read lengths | Dividing this value by the estimated genome size gives an estimate of sequencing depth. |
-| Read length distribution | How read lengths vary across the dataset | Shows the range of read lengths available to span repeats. |
-| Read N50 | Read length at which reads of that length or longer account for at least half of all sequenced bases | Summarizes read length by weighting each read by the number of bases it contributes. |
-| Mean read quality | Average of the per-read quality scores | Gives an overview of read quality across the dataset. |
-| Quality versus read length | How read quality varies with read length | Helps you assess whether the longest reads also have usable quality. |
+comment-title>Interpret the NanoPlot report</comment-title>
+>
+> | Metric | What it shows | Why it matters |
+> | --- | --- | --- |
+> | Number of reads | Number of reads in the input FASTQ | Shows how many reads are available for the next step. |
+> | Total bases | Sum of all read lengths | Dividing this value by the estimated genome size gives an estimate of sequencing depth. |
+> | Read length distribution | How read lengths vary across the dataset | Shows the range of read lengths available to span repeats. |
+> | Read N50 | Read length at which reads of that length or longer account for at least half of all sequenced bases | Summarizes read length by weighting each read by the number of bases it contributes. |
+> | Mean read quality | Average of the per-read quality scores | Gives an overview of read quality across the dataset. |
+> | Quality versus read length | How read quality varies with read length | Helps you assess whether the longest reads also have usable quality. |
+> 
+{: .comment}
 
 > <question-title>Estimate ONT depth before trimming</question-title>
 >
@@ -404,11 +408,16 @@ with the results from the raw reads.
 
 > <hands-on-title> Check Illumina read quality after fastp </hands-on-title>
 >
-> 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} on the cleaned **R1** FASTQ from **fastp**. Leave the other settings at their defaults.
-> 2. Repeat for the cleaned **R2** FASTQ. If the files are inside the
->    cleaned paired collection `Ecoli_Illumina_cleaned`, expand the collection to find each mate.
-> 3. Run **MultiQC** and select **FastQC** as the tool that generated the
->    logs. Use the two **RawData** outputs from the new FastQC runs.
+> 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
+>    - {% icon param-files %} *"Raw read data from your current history"*: cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` from {% tool fastp %}. If the files are inside the cleaned paired collection `Ecoli_Illumina_cleaned`, expand the collection to find each mate.
+> 
+> 2. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}.
+>    - *"1: Results"*:
+>        - *"Which tool was used generate logs?"*: `FastQC`
+>        - *"FastQC output"*: `+ Insert FastQC Output`
+>            - *"Type of FastQC output?"*: `Raw data`
+>            - *"FastQC output"*: the {% tool FastQC %} **RawData** outputs from cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
+> 
 > 4. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
 >    processed R2 with raw R2. Check **sequence counts**,
 >    **per-base sequence quality**, and **adapter content**.
@@ -430,10 +439,15 @@ ONT reads are generally longer than Illumina reads, and their length and quality
 >
 > 1. Run {% tool [fastplong](toolshed.g2.bx.psu.edu/repos/iuc/fastplong/fastplong/0.7.1+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Input Long Reads"*: `Ecoli_ONT_subset`
->    - *"Disable adapter trimming"*: `No`
->    - *"Disable quality filtering"*: `No`
->    - *"Disable length filtering"*: `No`
->    - *"Sampling / selection mode"*: `No sampling - keep all reads passing the filters`
+>    - *"Adapter Trimming Options"*:
+>        - *"Disable adapter trimming"*: `No`
+>    - *"Filter Options"*:
+>        - *"Quality filtering options"*:
+>            - *"Disable quality filtering"*: `No`
+>        - *"Length filtering options"*:
+>             - *"Disable length filtering"*: `No`
+>    - *"Read sampling and selection"*:
+>         - *"Sampling / selection mode"*: `No sampling - keep all reads passing the filters`
 >
 > 2. Open the {% tool fastplong %} HTML report. Record the number of reads and total
 >    bases before and after preprocessing. Check the adapter section
@@ -451,9 +465,10 @@ For this exercise, we will apply a minimum read length of 2,000 bases. Choose a 
 > <hands-on-title> Run filtlong </hands-on-title>
 >
 > 1. Run {% tool [Filtlong](toolshed.g2.bx.psu.edu/repos/iuc/filtlong/filtlong/0.3.1+galaxy0) %} with the following parameters:
->    - {% icon param-file %} **Input FASTQ**: the processed ONT FASTQ from {% tool fastplong %}
->    - *"Min. length"*: `2000`
->    - Leave **Keep percentage**, **Total bases**, and the quality
+>    - {% icon param-file %} *"Input FASTQ"*: the processed ONT FASTQ from {% tool fastplong %}
+>    - *"Output thresholds"*:
+>        - *"Min. length"*: `2000`
+>    - Leave *"Keep percentage"*, *"Total bases"*, and the quality
 >      thresholds unset.
 >
 {: .hands_on}
@@ -462,10 +477,12 @@ For this exercise, we will apply a minimum read length of 2,000 bases. Choose a 
 
 > <hands-on-title>Assess the ONT reads after filtering</hands-on-title>
 >
-> 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} on the **filtered FASTQ** from **Filtlong**.
+> 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} with the following parameters:
 >    - *"Select multifile mode"*: `batch`
 >    - *"Type of the file(s) to work on"*: `fastq`
->    - *"Logarithmic scaling of lengths in plots."*: `Yes`
+>    - {% icon param-file %} *"files"*: the **filtered FASTQ** from {% tool Filtlong %}
+>    - *"Options for filtering or transforming input prior to plotting"*:
+>        - *"Logarithmic scaling of lengths in plots."*: `Yes`
 >    - Leave NanoPlot's filtering and downsampling options unset.
 >
 > 2. Open the {% tool NanoPlot %} report and record the **read count**, **total
