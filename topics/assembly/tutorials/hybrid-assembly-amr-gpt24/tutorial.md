@@ -66,7 +66,7 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >    ***Illumina paired-end reads***
 >
 >    ```
->    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz?download=1
+>    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz?download=1
 >    ```
 >    
