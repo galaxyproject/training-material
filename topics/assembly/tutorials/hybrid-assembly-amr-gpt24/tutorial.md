@@ -760,7 +760,7 @@ contiguity, estimated completeness, and contamination.
 
 For AMR surveillance, detecting a resistance gene is the first step.
 The hybrid assembly also lets us examine the sequence around it.
-In *E. coli* GPT24-02, StarAMR detected `mcr-1.1` and an `IncX4` plasmid replicon
+In *E. coli* GPT24-02, {% tool StarAMR %} detected `mcr-1.1` and an `IncX4` plasmid replicon
 on the same contig, supporting a plasmid location for the resistance
 gene. Long reads can help preserve this genomic context by spanning
 repeats that would otherwise fragment the assembly.
