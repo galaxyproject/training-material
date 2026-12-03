@@ -75,8 +75,8 @@ Galaxy instances frequently maintain a list of pre-configured public repositorie
 {: .hands_on}
 
 From here, you can browse for existing files or search a term in the search bar. 
-In the BSC Dataverse, search for, for example, _ Handwritten _.
-You will see a folder called _A Dataset for Handwritten Text Recognition in Medieval Notarial Charters Written on Parchment_.
+In the BSC Dataverse, search for, for example, *Handwritten*.
+You will see a folder called *A Dataset for Handwritten Text Recognition in Medieval Notarial Charters Written on Parchment*.
 If you click the name, you can see the contents of that folder.
 
 If you have found the folder or file(s) you want to work with, scroll down to ["Importing Files to Galaxy"](#importing-files-to-galaxy).
