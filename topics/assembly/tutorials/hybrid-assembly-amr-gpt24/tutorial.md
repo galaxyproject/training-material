@@ -216,7 +216,7 @@ In this tutorial, we will use Galaxy to:
 >
 {: .hands_on}
 
-comment-title>Pay particular attention to the following FastQC modules</comment-title>
+<comment-title>Pay particular attention to the following FastQC modules</comment-title>
 >
 > | FastQC module | What it shows | Why it matters |
 > | --- | --- | --- |
@@ -312,7 +312,7 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 >
 {: .hands_on}
 
-comment-title>Interpret the NanoPlot report</comment-title>
+<comment-title>Interpret the NanoPlot report</comment-title>
 >
 > | Metric | What it shows | Why it matters |
 > | --- | --- | --- |
@@ -418,7 +418,7 @@ with the results from the raw reads.
 >            - *"Type of FastQC output?"*: `Raw data`
 >            - *"FastQC output"*: the {% tool FastQC %} **RawData** outputs from cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 > 
-> 4. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
+> 3. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
 >    processed R2 with raw R2. Check **sequence counts**,
 >    **per-base sequence quality**, and **adapter content**.
 >
@@ -580,7 +580,7 @@ graph. Both read sets must come from the same isolate.
 > >
 > > 1. A long read that spans the repeat and reaches unique sequence
 > >    on both sides can help identify which flanking regions are connected.
-> > 2. Use the **Final Assembly Graph (GFA)** for Bandage to visualize
+> > 2. Use the **Final Assembly Graph (GFA)** for {% tool Bandage %} to visualize
 > >    connections between segments. Use the **Assembly FASTA** for
 > >    {% tool QUAST %}, {% tool CheckM2 %}, and {% tool StarAMR %}, which analyze the assembled sequences.
 > >
@@ -595,7 +595,7 @@ An assembly graph shows sequence segments as nodes and connections between them 
 > <hands-on-title> Draw the assembly graph with Bandage </hands-on-title>
 >
 > 1. Run {% tool [Bandage Image](toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/2022.09+galaxy4) %} with the following parameter:
->    - {% icon param-file %} *"Graphical Fragment Assembly"*: **Final Assembly Graph** (`gfa`) from {% tool Unicycler %}
+>    - {% icon param-collection %} *"Graphical Fragment Assembly"*: **Final Assembly Graph** (`gfa`) from {% tool Unicycler %}
 >    - Leave the other settings at their defaults.
 >
 > 2. When the job finishes, open the image output. Look for separate
@@ -638,7 +638,7 @@ a reference genome to describe the contiguity of the *E. coli* GPT24-02 assembly
 > 1. Run {% tool [Quast](toolshed.g2.bx.psu.edu/repos/iuc/quast/quast/5.3.0+galaxy3) %} with the following parameters:
 >    - *"Assembly mode?"*: `Individual assembly (1 contig file per sample)`
 >        - *"Use customized names for the input files?"*: `No, use dataset names`
->            - {% icon param-file %} *"Contigs/scaffolds file"*: **Assembly FASTA** from {% tool Unicycler %}
+>            - {% icon param-collection %} *"Contigs/scaffolds file"*: **Assembly FASTA** from {% tool Unicycler %}
 >        - *"Reads options"*: `Disabled`
 >    - *"Type of assembly"*: `Genome`
 >        - *"Use a reference genome?"*: `No`
@@ -682,7 +682,7 @@ different aspects of the same assembly.
 > <hands-on-title>Run CheckM2 on the assembly</hands-on-title>
 >
 > 1. Run {% tool [CheckM2](toolshed.g2.bx.psu.edu/repos/iuc/checkm2/checkm2/1.1.0+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Input MAG/SAG datasets"*: the full **Assembly FASTA** from {% tool Unicycler %}.
+>    - {% icon param-collection %} *"Input MAG/SAG datasets"*: the full **Assembly FASTA** from {% tool Unicycler %}.
 >    - *"Select reference genome"*: select the installed **CheckM2 DIAMOND database**.
 >    - *"Treat input files as protein files"*: `No`.
 >    - *"Model options"*: `None` to let **CheckM2** choose the model.
@@ -732,7 +732,7 @@ flanking sequences, making its genomic location easier to infer.
 > <hands-on-title> Antimicrobial resistance gene screening </hands-on-title>
 >
 > 1. Run {% tool [StarAMR](toolshed.g2.bx.psu.edu/repos/iuc/staramr/staramr_search/0.12.3+galaxy0) %} with the following parameters:
->    - {% icon param-file %} **Input assembly**: the full **Assembly FASTA** from {% tool Unicycler %}
+>    - {% icon param-collection %} **Input assembly**: the full **Assembly FASTA** from {% tool Unicycler %}
 >    - *"Enable scanning for point mutations using the PointFinder database"*: `Escherichia coli (escherichia_coli)`
 >    - In *"Advanced options"*:
 >        - *"Exclude certain AMR genes from the results"*: `Exclude default list of AMR genes`
