@@ -307,3 +307,78 @@ We can also use the function `plotPCA()` to visualise the first two components o
 scater::plotPCA(sce)
 ```
 
+Without a dedicated function, we only need two lines of custom R code to produce a plot that represents the variance explained by each principal component.
+We use that "scree plot" to determine an appropriate number of principal components to use in downstream analyses such as UMAP and clustering.
+
+```r
+percent_variance <- 100 * metadata(sce)$PCA$variance.explained /
+  metadata(sce)$PCA$total.variance
+
+plot(
+  percent_variance,
+  log = "y",
+  xlab = "Principal component",
+  ylab = "Variance explained (%)"
+)
+```
+
+### Run UMAP
+
+UMAP (uniform manifold approximation and projection) is a more aggressive dimensionality reduction methods that can represent our population structure in a two-dimensional embedding.
+
+Based on the screen plot above, we give it a reasonable number of components from the PCA among those that explain the most variance in the dataset.
+
+```r
+sce <- scrapper::runUmap.se(
+  x = sce,
+  reddim.type = "PCA",
+  num.dim = 20
+)
+sce
+```
+
+Again, we can see that a "UMAP" entry appeared in the `reducedDimNames` component of the `SingleCellExperiment` object, confirmed by the function `reducedDimNames()`.
+
+```r
+reducedDimNames(sce)
+```
+
+Similarly to `plotPCA()`, the function `plotUMAP()` provides a convenient way to quickly visualise the UMAP layout.
+Remember that, unlike PCA, the UMAP layout computed here has only two dimensions; there are no additional dimensions to explore.
+
+```r
+scater::plotUMAP(sce)
+```
+
+## Cluster cells
+
+Clustering is an unsupervised learning technique that partitions a dataset into groups (clusters) based on the similarities between observations.
+In the context of scRNA-seq, cells in the same cluster will have similar expression profiles while cells in different clusters will be less similar.
+By assigning cells into clusters, we summarize our complex scRNA-seq data into discrete categories for easier human interpretation.
+
+The function `clusterGraph.se()` offers a convenient interface to multiple clustering methods.
+It works by constructing a shared-nearest neighbor (SNN) graph from our selected PCA top component, to which it applies community detection algorithms to obtain clusters of cells.
+
+We store the resulting cluster assignments under the name "cluster" in the `colData` component of the `SingleCellExperiment` object.
+
+```r
+sce <- scrapper::clusterGraph.se(
+  x = sce,
+  num.neighbors = 10,
+  method = "multilevel",
+  resolution = 0.7,
+  reddim.type = "PCA",
+  output.name = "cluster"
+)
+table(colData(sce)$cluster)
+```
+
+We can then reuse the function `plotUMAP()` to colour cells by their assigned cluster.
+
+```r
+scater::plotUMAP(
+  sce,
+  colour_by = "cluster",
+  text_by = "cluster"
+)
+```
