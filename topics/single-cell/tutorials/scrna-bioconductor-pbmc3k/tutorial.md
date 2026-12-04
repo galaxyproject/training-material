@@ -48,12 +48,22 @@ It uses [`SingleCellExperiment`](https://bioconductor.org/packages/SingleCellExp
 
 ## Libraries
 
+This tutorial showcases the following Bioconductor packages:
+
+- [SingleCellExperiment](https://CRAN.R-project.org/package=SingleCellExperiment) provides the shared data structure passed between functions and packages throughout this workflow.
+- [DropletUtils](https://bioconductor.org/packages/DropletUtils/) provides utilities for handling single-cell droplet data.
+- [scrapper](https://bioconductor.org/packages/scrapper/) performs an individual step in the single-cell analysis workflow, ranging from quality control to clustering and marker detection.
+- [scater](https://bioconductor.org/packages/scater/) provides a toolkit for the analysis of single-cell gene expression data.
+
+It also uses the following CRAN packages:
+
+- [cowplot](https://CRAN.R-project.org/package=cowplot) provides various features that help with creating publication-quality figures with [ggplot2](https://cran.r-project.org/package=ggplot2).
+
 ```r
 library(cowplot)
 library(DropletUtils)
 library(scrapper)
 library(scater)
-library(scuttle)
 library(SingleCellExperiment)
 ```
 
