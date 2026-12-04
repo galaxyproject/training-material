@@ -272,3 +272,38 @@ legend("topright", col=c("black", "grey"), pch=16, legend=c("HVG", "not HVG"))
 trend.10x <- approxfun(sce_rowdata$means, sce_rowdata$fitted)
 curve(trend.10x, add=TRUE, col="dodgerblue", lwd=2)
 ```
+
+## Dimensionality reduction
+
+At this point, our dataset contains tens of thousands of genes measured in the experiment, including many uninformative genes that either vary very little or are expressed at such low levels that technical variability is difficult to distinguish from true biological signal.
+
+Dimensionality reduction is a family of techniques that aim to capture the main patterns of variation across thousands of genes in a much smaller number of dimensions, thereby reducing memory requirements and helping to remove noise.
+
+### Principal component analysis
+
+We use principal components analysis (PCA) to clean up and compact the log-normalized expression matrix. 
+
+The function `runPca.se()` compacts and denoises the dataset by performing PCA on the (log-)normalized expression matrix.
+
+```r
+sce <- scrapper::runPca.se(
+  x = sce,
+  features = is_hvg,
+  number = 50
+)
+sce
+```
+
+We can see that a "PCA" entry appeared in the `reducedDimNames` component of the `SingleCellExperiment` object.
+We can call the function `reducedDimNames()` directly to confirm.
+
+```r
+reducedDimNames(sce)
+```
+
+We can also use the function `plotPCA()` to visualise the first two components of the PCA results.
+
+```r
+scater::plotPCA(sce)
+```
+
