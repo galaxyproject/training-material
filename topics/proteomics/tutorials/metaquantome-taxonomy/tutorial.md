@@ -14,14 +14,15 @@ time_estimation: "1h"
 key_points:
   - "All the inputs should have one column in common i.e. peptides."
   - "Learning different tools such as Unipept, MEGAN, MetaGOmics etc. for taxonomic annotation of peptides will benefit."
-contributors:
-  - subinamehta
-  - timothygriffin
-  - pratikdjagtap
-  - emmaleith
-  - mariecrane
-  - pravs3683
-
+#TODO: please check contribution roles roles below and remove this line if done
+contributions:
+  authorship:
+    - subinamehta
+    - timothygriffin
+    - pratikdjagtap
+    - emmaleith
+    - mariecrane
+    - pravs3683
 follow_up_training:
     -   type: "internal"
         topic_name: proteomics

@@ -19,13 +19,15 @@ follow_up_training:
       - proteogenomics-dbsearch
       - proteogenomics-novel-peptide-analysis
 
-contributors:
-  - subinamehta
-  - timothygriffin
-  - pratikdjagtap
-  - jraysajulga
-  - jj-umn
-  - pravs3683
+#TODO: please check contribution roles roles below and remove this line if done
+contributions:
+  authorship:
+    - subinamehta
+    - timothygriffin
+    - pratikdjagtap
+    - jraysajulga
+    - jj-umn
+    - pravs3683
 subtopic: multi-omics
 tags: [proteogenomics]
 

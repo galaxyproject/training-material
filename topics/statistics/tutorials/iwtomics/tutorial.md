@@ -21,10 +21,11 @@ key_points:
   - "The Interval-Wise Testing detects statistically significant differences between pairs of genomic regions"
   - "The Interval-Wise Testing corrects p-values taking into consideration the ordered nature of measurements along the genome"
   - "Locations and scales do not need to be specified at the outset, indeed IWTomics permits to detect them"
-contributors:
-  - marziacremona
-  - cumbof
-
+#TODO: please check contribution roles roles below and remove this line if done
+contributions:
+  authorship:
+    - marziacremona
+    - cumbof
 ---
 
 

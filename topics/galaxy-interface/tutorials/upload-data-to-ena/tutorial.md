@@ -34,11 +34,12 @@ requirements:
 
 tags:
   - covid19
-contributors:
-- roncoronimiguel
-- bedroesb
-- B0r1sD
-
+#TODO: please check contribution roles roles below and remove this line if done
+contributions:
+  authorship:
+    - roncoronimiguel
+    - bedroesb
+    - B0r1sD
 ---
 
 
