@@ -212,11 +212,11 @@ In this tutorial, we will use Galaxy to:
 > 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
 >    - {% icon param-files %} *"Raw read data from your current history"*: `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 >
-> 2. Open the **Webpage** output from each {% tool FastQC %} run and compare the R1 and R2 reports.
+> 2. Open the {% tool FastQC %} **Webpage** outputs from each dataset and compare the R1 and R2 reports.
 >
 {: .hands_on}
 
-<comment-title>Pay particular attention to the following FastQC modules</comment-title>
+> <comment-title>Pay particular attention to the following FastQC modules</comment-title>
 >
 > | FastQC module | What it shows | Why it matters |
 > | --- | --- | --- |
@@ -312,7 +312,7 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 >
 {: .hands_on}
 
-<comment-title>Interpret the NanoPlot report</comment-title>
+> <comment-title>Interpret the NanoPlot report</comment-title>
 >
 > | Metric | What it shows | Why it matters |
 > | --- | --- | --- |
@@ -343,7 +343,7 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 
 ### Preprocess the paired-end Illumina reads with **fastp**
 
-After assessing the raw Illumina data, we can perform preprocessing. **fastp** is a tool for quality control and preprocessing of FASTQ data that can detect and trim adapters, trim low-quality bases, filter reads according to selected criteria, and produce reports describing the processing.
+After assessing the raw Illumina data, we can perform preprocessing. {% tool fastp %} is a tool for quality control and preprocessing of FASTQ data that can detect and trim adapters, trim low-quality bases, filter reads according to selected criteria, and produce reports describing the processing.
 
 > <details-title>How much trimming is appropriate?</details-title>
 >
@@ -605,7 +605,7 @@ An assembly graph shows sequence segments as nodes and connections between them 
 
 > <tip-title>Choose the graph output</tip-title>
 >
-> Use the **Final Assembly Graph** for **Bandage**. Keep the **Assembly FASTA**
+> Use the **Final Assembly Graph** for {% tool Bandage %}. Keep the **Assembly FASTA**
 > for {% tool QUAST %}, {% tool CheckM2 %}, and {% tool StarAMR %}. Galaxy labels the two formats `gfa` and
 > `fasta`, respectively.
 >
@@ -732,7 +732,7 @@ flanking sequences, making its genomic location easier to infer.
 > <hands-on-title> Antimicrobial resistance gene screening </hands-on-title>
 >
 > 1. Run {% tool [StarAMR](toolshed.g2.bx.psu.edu/repos/iuc/staramr/staramr_search/0.12.3+galaxy0) %} with the following parameters:
->    - {% icon param-collection %} **Input assembly**: the full **Assembly FASTA** from {% tool Unicycler %}
+>    - {% icon param-collection %} *"Input assembly"*: the full **Assembly FASTA** from {% tool Unicycler %}
 >    - *"Enable scanning for point mutations using the PointFinder database"*: `Escherichia coli (escherichia_coli)`
 >    - In *"Advanced options"*:
 >        - *"Exclude certain AMR genes from the results"*: `Exclude default list of AMR genes`
