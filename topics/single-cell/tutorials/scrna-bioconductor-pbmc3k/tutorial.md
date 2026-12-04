@@ -42,8 +42,9 @@ contributions:
 
 ## Context
 
-This notebook follows a programming-based analysis of 3,000 peripheral blood mononuclear cells (PBMCs) with Bioconductor packages.
-It uses `SingleCellExperiment` as the shared data structure and the [`scrapper`](https://bioconductor.org/packages/scrapper/) package for several analysis steps, following the deprecation of equivalent functionality previously available from [`scuttle`](https://bioconductor.org/packages/scuttle/) and [`scran`](https://bioconductor.org/packages/scran/).
+This notebook follows an analysis of 3,000 peripheral blood mononuclear cells (PBMCs) using Bioconductor packages.
+
+It uses [`SingleCellExperiment`](https://bioconductor.org/packages/SingleCellExperiment/) as the shared data structure and the [`scrapper`](https://bioconductor.org/packages/scrapper/) package for several analysis steps, following the deprecation of equivalent functionality previously available from [`scuttle`](https://bioconductor.org/packages/scuttle/) and [`scran`](https://bioconductor.org/packages/scran/).
 
 ## Libraries
 
@@ -77,7 +78,7 @@ for (i in seq_along(files)) {
 ### Import a `SingleCellExperiment`
 
 The 10x files contain a sparse gene-by-cell count matrix, gene names and cell barcodes.
-The function `read10xCounts()` imports and combines them into a `SingleCellExperiment`.
+The function `read10xCounts()` imports and combines them into a `SingleCellExperiment` object.
 
 ```r
 sce <- DropletUtils::read10xCounts(
@@ -158,7 +159,7 @@ cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
 
 ### Filter low-quality cells
 
-Here, we use arbitrary thresholds based on the plots above.
+Here, we use arbitrary thresholds suitable for this dataset based on the plots above.
 They are starting points for this dataset, not universal cutoffs; inspect the plots and adjust them for other datasets.
 
 ```r
@@ -193,4 +194,52 @@ plot_detected_sum <- scater::plotColData(sce, y = "detected", x = "sum")
 plot_mt_sum <- scater::plotColData(sce, y = "subset.proportion.MT", x = "sum")
 
 cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
+```
+
+### Normalize counts and identify variable genes
+
+The `normalizeRnaCounts.se()` function computes log-normalized counts.
+
+The normalised counts appear as a new assay (called "logcounts" by default) in the `SingleCellExperiment` object.
+
+```r
+sce <- scrapper::normalizeRnaCounts.se(sce)
+assayNames(sce)
+```
+
+Using the normalised counts, the `scrapper::chooseRnaHvgs.se()` selects a number of informative genes for downstream analyses, such as dimensionality reduction and clustering.
+
+It is a wrapper around two key functions:
+
+- `modelGeneVariances()` estimates gene-wise biological and technical variation
+- `chooseHighlyVariableGenes()` uses the above gene-wise statistics to select informative genes for downstream analyses
+
+The arguments `more.var.args=` and `more.choose.args=` can be used to pass arguments to each of those two functions.
+Alternatively, users may choose to call the two functions themselves. This may be useful to inspect intermediate results.
+
+```r
+sce <- scrapper::chooseRnaHvgs.se(
+  sce,
+  top = 2000,
+  more.var.args = list(),
+  more.choose.args = list()
+)
+```
+
+There is no dedicated function to visualise the mean-variance modelling results.
+
+Here we use custom code adapted from the [scrapbook](https://bioconductor.org/books/release/scrapbook/feature-selection.html#selecting-highly-variable-genes) to plot those data, highlighting the selected genes.
+
+```r
+sce_rowdata <- rowData(sce)
+is_hvg <- sce_rowdata$hvg
+
+plot(sce_rowdata$means, sce_rowdata$variances,
+    col=ifelse(is_hvg, "black", "grey"), pch=16, cex=1,
+    xlab="Mean of log-expression", ylab="Variance of log-expression")
+legend("topright", col=c("black", "grey"), pch=16, legend=c("HVG", "not HVG"))
+
+# Just using approxfun() to make a nice-looking curve for us.
+trend.10x <- approxfun(sce_rowdata$means, sce_rowdata$fitted)
+curve(trend.10x, add=TRUE, col="dodgerblue", lwd=2)
 ```
