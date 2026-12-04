@@ -155,3 +155,42 @@ plot_mt_sum <- scater::plotColData(sce, y = "subset.proportion.MT", x = "sum")
 
 cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
 ```
+
+### Filter low-quality cells
+
+Here, we use arbitrary thresholds based on the plots above.
+They are starting points for this dataset, not universal cutoffs; inspect the plots and adjust them for other datasets.
+
+```r
+keep_cells <- sce$detected >= 200 &
+  sce$detected <= 2500 &
+  sce$subset.proportion.MT <= 0.05
+
+sce <- sce[, keep_cells]
+
+dim(sce)
+```
+
+We can then repeat the same quality-control plots as above, to confirm that we removed extreme outliers and inspect the distribution of remaining cells.
+
+Again, either as individual violin plots:
+
+```r
+plot_detected <- scater::plotColData(sce, y = "detected")
+
+plot_sum <- scater::plotColData(sce, y = "sum")
+
+plot_mt <- scater::plotColData(sce, y = "subset.proportion.MT")
+
+cowplot::plot_grid(plotlist = list(plot_detected, plot_sum, plot_mt), nrow = 1)
+```
+
+Or as pairwise scatterplots:
+
+```r
+plot_detected_sum <- scater::plotColData(sce, y = "detected", x = "sum")
+
+plot_mt_sum <- scater::plotColData(sce, y = "subset.proportion.MT", x = "sum")
+
+cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
+```
