@@ -71,24 +71,36 @@ library(SingleCellExperiment)
 
 ### Download the 10x Genomics data
 
+To create a parallel tutorial to the tutorial [Clustering 3K PBMCs with Seurat]({% link topics/single-cell/tutorials/scrna-seurat-pbmc3k/tutorial.md %}), input data files are downloaded from these Zenodo links:
+
+```
+https://zenodo.org/record/3581213/files/genes.tsv
+https://zenodo.org/record/3581213/files/barcodes.tsv
+https://zenodo.org/record/3581213/files/matrix.mtx
+```
+
+To get started, we use some custom R code to create a directory where we download the input files for this workflow.
+
+
 ```r
 data_dir <- "data"
 dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
 
-files <- c("genes.tsv", "barcodes.tsv", "matrix.mtx")
-urls <- paste0("https://zenodo.org/record/3581213/files/", files)
-for (i in seq_along(files)) {
-  destination <- file.path(data_dir, files[[i]])
-  if (!file.exists(destination)) {
-    download.file(urls[[i]], destination, mode = "wb")
-  }
-}
+download.file("https://zenodo.org/record/3581213/files/genes.tsv", file.path(data_dir, "genes.tsv"), mode = "wb")
+download.file("https://zenodo.org/record/3581213/files/barcodes.tsv", file.path(data_dir, "barcodes.tsv"), mode = "wb")
+download.file("https://zenodo.org/record/3581213/files/matrix.mtx", file.path(data_dir, "matrix.mtx"), mode = "wb")
 ```
 
 ### Import a `SingleCellExperiment`
 
 The 10x files contain a sparse gene-by-cell count matrix, gene names and cell barcodes.
+
 The function `read10xCounts()` imports and combines them into a `SingleCellExperiment` object.
+This is the common data structure adopted by Bioconductor packages to store the matrix as well as gene, cell annotations and other analysis outputs such as dimensionality reduction results.
+
+We set the `samples=` argument to the directory that contains the three 10x files.
+Changing `row.names=` from the default `"id"` to `"symbol"` ensures that human-readable gene symbols are used instead of the database-friendlier Ensembl gene identifiers.
+Either way, both Ensembl gene identifiers and gene symbols will be stored in the `rowData` component of the `SingleCellExperiment` object and available at all times.
 
 ```r
 sce <- DropletUtils::read10xCounts(
@@ -98,13 +110,13 @@ sce <- DropletUtils::read10xCounts(
 sce
 ```
 
-Using gene symbols as row names makes results easier to interpret; the original identifiers remain in the row metadata.
+Genes being stored as rows in the counts matrix, the `rowData()` function displays metadata about each gene.
 
 ```r
 rowData(sce)
 ```
 
-Similarly
+Similarly, cells being stored as columns in the count matrix, the `colData()` function displays metadata about each cell.
 
 ```r
 colData(sce)
@@ -114,7 +126,8 @@ colData(sce)
 
 ### Calculate quality-control metrics
 
-Mitochondrial genes in this human dataset have symbols beginning with `MT-`.
+In preparation for the calculation of quality control metrics, we need to identify mitochondrial genes in our dataset.
+Conveniently, human genes that are encoded in the mitochondrial DNA (rather than in the cell nucleus) have names beginning with `MT-`.
 We can rapidly identify them using the `startsWith()` function.
 
 ```r
@@ -124,6 +137,7 @@ which(is_mito)
 ```
 
 We can then pass their row indices to `quickRnaQc.se()` to calculate per-cell library size, detected genes and mitochondrial proportions.
+The newly computed per-cell quality control metrics are stored in the `colData` component of the object.
 
 ```r
 qc_subsets <- list(
@@ -143,9 +157,10 @@ colData(sce)
 
 ### Explore quality-control metrics
 
-We can then use `plotColData()` to plot any of the quality-control metrics stored in `colData(sce)`.
+We can then use `plotColData()` to plot any of the quality-control metrics stored in the `colData()` component.
+Given that `plotColData()` can only plot one QC metric at a time on the y-axis, we use the `cowplot` package to combine them into a single figure.
 
-Either as individual violin plots:
+We can plot quality-control metrics either as individual violin plots:
 
 ```r
 plot_detected <- scater::plotColData(sce, y = "detected")
@@ -169,6 +184,8 @@ cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
 
 ### Filter low-quality cells
 
+Having visualised the quality control metrics, we can now filter out low-quality cells based on thresholds for the number of detected genes and the percentage of mitochondrial reads.
+
 Here, we use arbitrary thresholds suitable for this dataset based on the plots above.
 They are starting points for this dataset, not universal cutoffs; inspect the plots and adjust them for other datasets.
 
@@ -182,7 +199,7 @@ sce <- sce[, keep_cells]
 dim(sce)
 ```
 
-We can then repeat the same quality-control plots as above, to confirm that we removed extreme outliers and inspect the distribution of remaining cells.
+We can then produce the same plots as earlier to visualise the new distribution of quality control metrics in the cells that remain after filtering.
 
 Again, either as individual violin plots:
 
@@ -208,7 +225,9 @@ cowplot::plot_grid(plotlist = list(plot_detected_sum, plot_mt_sum), nrow = 1)
 
 ### Normalize counts and identify variable genes
 
-The `normalizeRnaCounts.se()` function computes log-normalized counts.
+Having filtered droplets that do not pass our chosen quality control filters, the next step in a standard single-cell RNA-sequencing analysis workflow is normalisation.
+
+In the `scrapper` package, the simple log-normalisation method is implemented in the function 
 
 The normalised counts appear as a new assay (called "logcounts" by default) in the `SingleCellExperiment` object.
 
@@ -217,7 +236,7 @@ sce <- scrapper::normalizeRnaCounts.se(sce)
 assayNames(sce)
 ```
 
-Using the normalised counts, the `scrapper::chooseRnaHvgs.se()` selects a number of informative genes for downstream analyses, such as dimensionality reduction and clustering.
+Using the normalised counts, the `chooseRnaHvgs.se()` selects a chosen number of informative genes for downstream analyses, such as dimensionality reduction and clustering.
 
 It is a wrapper around two key functions:
 
