@@ -382,3 +382,42 @@ scater::plotUMAP(
   text_by = "cluster"
 )
 ```
+
+## Find marker genes
+
+Having clustered our cells, the next step is to identify the genes that distinguish clusters from one another, to facilitate their interpretation and annotation.
+
+The function `scoreMarkers.se()` compares each cluster with the other cells.
+Its output is a list of per-cluster tables.
+Inspect a cluster-specific table to explore candidate markers.
+
+```r
+marker_results <- scrapper::scoreMarkers.se(
+  x = sce,
+  groups = colData(sce)$cluster
+)
+names(marker_results)
+```
+
+For instance, the table of results for cluster "2" can be accessed as follows:
+
+```r
+marker_results[["2"]]
+```
+
+The table includes several summary statistics that provide different criteria for selecting the "top markers" for a cluster.
+
+We examine the top genes for some annotated biological function or cell type specificity that could be used to identify cluster 1
+
+```r
+chosen_markers <- rownames(marker_results[["2"]])[1:6]
+
+scater::plotExpression(
+    sce,
+    x = "cluster",
+    colour_by = "cluster",
+    features = chosen_markers
+)
+```
+
+We can see from the plot above that these are generally good markers for distinguishing cluster 2 from other clusters, although their expression is not exclusive to cluster 2.
