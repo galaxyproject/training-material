@@ -46,6 +46,8 @@ This notebook follows an analysis of 3,000 peripheral blood mononuclear cells (P
 
 It uses [`SingleCellExperiment`](https://bioconductor.org/packages/SingleCellExperiment/) as the shared data structure and the [`scrapper`](https://bioconductor.org/packages/scrapper/) package for several analysis steps, following the deprecation of equivalent functionality previously available from [`scuttle`](https://bioconductor.org/packages/scuttle/) and [`scran`](https://bioconductor.org/packages/scran/).
 
+This notebook is largely based on the book [Single-cell RNA-seq analysis with scrapper](https://bioconductor.org/books/release/scrapbook/), which provides a more in-depth discussion of the topics covered in this streamlined workflow.
+
 ## Libraries
 
 This tutorial showcases the following Bioconductor packages:
