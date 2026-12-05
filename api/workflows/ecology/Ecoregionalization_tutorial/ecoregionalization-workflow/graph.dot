@@ -1,0 +1,90 @@
+digraph main {
+  node [fontname="Atkinson Hyperlegible", shape=box, color=white,style=filled,color=peachpuff,margin="0.2,0.2"];
+  edge [fontname="Atkinson Hyperlegible"];
+  0[color=lightblue,label="ℹ️ Input Dataset\noccurrence.txt"]
+  1[color=lightblue,label="ℹ️ Input Dataset\npivot_wider_jupytool_notebook.ipynb"]
+  2[color=lightblue,label="ℹ️ Input Dataset\nceamarc_env.tsv"]
+  3[label="Advanced Cut"]
+  0 -> 3 [label="output"]
+  4[label="Column Regex Find And Replace"]
+  3 -> 4 [label="output"]
+  5[label="Column Regex Find And Replace"]
+  4 -> 5 [label="out_file1"]
+  6[label="Column Regex Find And Replace"]
+  5 -> 6 [label="out_file1"]
+  7[label="Column Regex Find And Replace"]
+  6 -> 7 [label="out_file1"]
+  8[label="Filter Tabular"]
+  7 -> 8 [label="out_file1"]
+  9[label="Column Regex Find And Replace"]
+  8 -> 9 [label="output"]
+  10[label="Column Regex Find And Replace"]
+  9 -> 10 [label="out_file1"]
+  11[label="Column Regex Find And Replace"]
+  10 -> 11 [label="out_file1"]
+  12[label="Column Regex Find And Replace"]
+  11 -> 12 [label="out_file1"]
+  13[label="Column Regex Find And Replace"]
+  12 -> 13 [label="out_file1"]
+  14[label="Merge Columns"]
+  13 -> 14 [label="out_file1"]
+  15[label="Advanced Cut"]
+  14 -> 15 [label="out_file1"]
+  16[label="Interactive JupyTool and notebook"]
+  1 -> 16 [label="output"]
+  15 -> 16 [label="output"]
+  k6e1c5af8bff64dcf95b2a2253b3551ec[color=lightseagreen,label="Output\nocc_out"]
+  16 -> k6e1c5af8bff64dcf95b2a2253b3551ec
+  17[label="GeoNearestNeighbor"]
+  2 -> 17 [label="output"]
+  16 -> 17 [label="output_dataset"]
+  ka02b288904204a839b053035d1c02dad[color=lightseagreen,label="Output\nocc_env_out"]
+  17 -> ka02b288904204a839b053035d1c02dad
+  k48ac090483294a0ba67ab1950bcad8be[color=lightseagreen,label="Output\ninfo_out"]
+  17 -> k48ac090483294a0ba67ab1950bcad8be
+  18[label="BRT tool prediction"]
+  2 -> 18 [label="output"]
+  17 -> 18 [label="occ_env_out"]
+  k0f6995478c184c0c8c8eb7d845e24664[color=lightseagreen,label="Output\ncoll_pred"]
+  18 -> k0f6995478c184c0c8c8eb7d845e24664
+  k1de6c7cc42b848e9b5fd209891d09cea[color=lightseagreen,label="Output\ncoll_val"]
+  18 -> k1de6c7cc42b848e9b5fd209891d09cea
+  k032effcda0d640ea805d9428f279b0c1[color=lightseagreen,label="Output\ncoll_distri"]
+  18 -> k032effcda0d640ea805d9428f279b0c1
+  kf0ba3045959a402eae4aa0aa58144c8e[color=lightseagreen,label="Output\ncoll_plots"]
+  18 -> kf0ba3045959a402eae4aa0aa58144c8e
+  19[label="TaxaSeeker"]
+  2 -> 19 [label="output"]
+  17 -> 19 [label="occ_env_out"]
+  18 -> 19 [label="outputpred"]
+  ka89379b6ff1b4504af4b292b201724bd[color=lightseagreen,label="Output\nsummary"]
+  19 -> ka89379b6ff1b4504af4b292b201724bd
+  k4199fc2c53e24999adeece8b38dab726[color=lightseagreen,label="Output\ntaxa"]
+  19 -> k4199fc2c53e24999adeece8b38dab726
+  k3af581c5bd5f40bf8a9fbdad51ae2415[color=lightseagreen,label="Output\ntaxa_clean"]
+  19 -> k3af581c5bd5f40bf8a9fbdad51ae2415
+  20[label="ClusterEstimate"]
+  2 -> 20 [label="output"]
+  18 -> 20 [label="outputpred"]
+  19 -> 20 [label="output2"]
+  kc43558cf590542b08fa24dc9a5101df9[color=lightseagreen,label="Output\nSIH_index"]
+  20 -> kc43558cf590542b08fa24dc9a5101df9
+  k586819ec289843bfb57e91515cc70741[color=lightseagreen,label="Output\ndata_to_clus"]
+  20 -> k586819ec289843bfb57e91515cc70741
+  k18172ba591c34a17afe4490b44165112[color=lightseagreen,label="Output\ndatabio_table"]
+  20 -> k18172ba591c34a17afe4490b44165112
+  21[label="ClaraClust"]
+  2 -> 21 [label="output"]
+  20 -> 21 [label="output3"]
+  20 -> 21 [label="output2"]
+  k073fd147e16841608c6e0584a1c30044[color=lightseagreen,label="Output\nSIH_plot"]
+  21 -> k073fd147e16841608c6e0584a1c30044
+  kf8036283045e4289b716a0b630e8a860[color=lightseagreen,label="Output\ncluster_points"]
+  21 -> kf8036283045e4289b716a0b630e8a860
+  k4883541c32284dba8034a599907fffa0[color=lightseagreen,label="Output\ncluster_info"]
+  21 -> k4883541c32284dba8034a599907fffa0
+  22[label="EcoMap"]
+  21 -> 22 [label="output2"]
+  k966c0f51a8ab44fd9769a7e477ece412[color=lightseagreen,label="Output\neco_map"]
+  22 -> k966c0f51a8ab44fd9769a7e477ece412
+}
