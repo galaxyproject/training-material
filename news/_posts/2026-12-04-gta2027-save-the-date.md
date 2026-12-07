@@ -32,14 +32,14 @@ As in previous years, GTA is planned as an asynchronous, self-paced learning eve
 
 (*)**Tracks**: Assembly, Transcriptomics, Microbiome, Machine Learning, From Zero to Hero with Python ...
 
-We are currently building the program, including exiting new tracks for you!
+We are currently building the program, including exciting new tracks for you!
 
 
 ### You want to help?
 
 👉 Are you interested in hosting a track at the GTA2027? Please reach out to us: [academy@galaxyproject.org](mailto:academy@galaxyproject.org). 
 
-👉 Do you want to help at the GTA2027? We will launch an open call for contributors next month.
+👉 Do you want to help at the GTA2027? We will launch an open call for contributors in January. 
 
 
 Stay connected with us on [LinkedIn](https://www.linkedin.com/groups/4907635/), [Bluesky](https://bsky.app/profile/galaxyproject.bsky.social), and [Mastodon](https://mstdn.science/@galaxyproject) for updates and announcements.
