@@ -37,7 +37,7 @@ We are currently building the program, including exiting new tracks for you!
 
 ### You want to help?
 
-👉 Are you interested in hosting a track at the GTA2027? Please reach out to us. 
+👉 Are you interested in hosting a track at the GTA2027? Please reach out to us: [academy@galaxyproject.org](mailto:academy@galaxyproject.org). 
 
 👉 Do you want to help at the GTA2027? We will launch an open call for contributors next month.
 
