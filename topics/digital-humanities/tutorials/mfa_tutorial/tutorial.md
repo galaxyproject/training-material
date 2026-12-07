@@ -270,7 +270,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    - Click on the output archive produced by MFA Align
 >    - Click the {% icon galaxy-pencil %} (edit) icon
 >    - Change the name to `aligned_textgrids` or `mfa_output_aligned`
->    - This clearly identifies this as the final aligned output containing the TextGrid files with time boundaries for each phoneme
+>    - This clearly identifies this as the final aligned output containing the TextGrid files with time boundaries for each phone.
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
 >
