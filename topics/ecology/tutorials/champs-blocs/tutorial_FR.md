@@ -16,6 +16,7 @@ key_points:
 contributors:
 - Marie59
 - yvanlebras
+- KontainPluton
 lang: fr
 translations:
     - en
@@ -69,28 +70,48 @@ Ici, nous allons passer en revue les différentes étapes afin d'obtenir ces 2 i
 
 Concentrons-nous maintenant sur notre workflows d'analyse sur l'état écologique de champ de blocs
 
-![workflows d'analyse sur l'état écologique du champ de blocs](../../images/champbloc/workflow.png "Workflow")
+![workflows d'analyse sur l'état écologique du champ de blocs](../../images/champbloc/workflow_fr.png "Workflow")
 
 # Centraliser les données
 
 {% include _includes/cyoa-choice-fr.html option1="Oui" option2="Non" default="Oui" text="Vos données ESTAMP sont prêtes ?" %}
 
 <div class="Non" markdown="1">
-> 1. Télécharger les données depuis la base ESTAMP [estamp.afbiodiversite.fr](https://estamp.afbiodiversite.fr/) puis rendez-vous dans l'espace "accédez aux données" en bas à droite de la page. Après aplication des critères de filtre, vous obtenez une archive zip.
->
-> 2. Dézipper le dossier. Dans le dossier, il y a 3 fichiers .csv qui vont nous intéresser :
-> - champbloc_ivr.csv
-> - champbloc_qecb.csv
-> - ficheterrain.csv
+
+1. Télécharger les données depuis la base ESTAMP accessible sous ce lien [estamp.ofb.fr](https://estamp.ofb.fr/). Dans l'espace « accédez aux données » sur la droite de la page d'accueil ou directement via ce lien [estamp.ofb.fr/donnees](https://estamp.ofb.fr/donnees), vous pourrez accéder au module d'export des données.
+2. Pour extraire vos données, appliquez obligatoirement les critères de filtre suivants :
+   - **Type de suivi** = `champs de blocs`
+   - **Protocole** = `Suivi IVR+QECB national`
+
+   Les autres critères sont optionnels. Vous pouvez les renseigner pour des travaux spécifiques sur des territoires ou des périodes spécifiques au besoin.
+3. Lancer la recherche puis l'extraction et vous obtiendrez une archive zip contenant vos fichiers d'intérêt à enregistrer sur votre poste de travail.
+4. Dézipper le dossier. Dans le dossier, il y a 7 fichiers .csv qu'il faudra extraire et enregistrer sur votre poste :
+   - export.csv
+   - fichepecheur.csv
+   - bloc_Q1.csv
+   - bloc_Q2.csv
+   - bloc_Q3.csv
+   - bloc_Q4.csv
+   - bloc_Q5.csv
+
+   Les outils utilisent **export.csv** et **bloc_Q1.csv** à **bloc_Q5.csv**. Le fichier fichepecheur.csv n'est pas utilisé.
+
 </div>
 
-> <hands-on-title>Télerversement des données dans Galaxy</hands-on-title>
+<div class="Oui" markdown="1">
+</div>
+
+> <comment-title>Ancien export ESTAMP</comment-title>
+> Les outils acceptent toujours les fichiers de l'ancien export ESTAMP (ficheterrain.csv, champbloc_ivr.csv et champbloc_qecb.csv) : choisissez *ESTAMP V1 files* pour *"Input data format"* dans les formulaires des outils ci-dessous.
+{: .comment}
+
+> <hands-on-title>Téléversement des données dans Galaxy</hands-on-title>
 > 1. Importer les données dans Galaxy
 >
 >  * Ouvrir l'outil Galaxy de téléversement de données {% icon galaxy-upload %}
 >  * Sélectionner **Choose local files**
->    ![Choisir les fihiers en local](../../images/champbloc/upload.png "téléverser vos données")
->  * Naviguez dans votre ordinateur et récupérez vos fichiers ESTAMP (sélectionnez les trois fichiers mentionnés précédemment : champbloc_ivr.csv, champbloc_qecb.csv et ficheterrain.csv)
+>    ![Choisir les fichiers en local](../../images/champbloc/upload.png "téléverser vos données")
+>  * Naviguez dans votre ordinateur et récupérez vos fichiers ESTAMP (sélectionnez les six fichiers : export.csv et bloc_Q1.csv à bloc_Q5.csv)
 >
 >  * Cliquer sur **Start**
 >    ![Commencer à charger vos données](../../images/champbloc/start.png "Lancer le chargement des données")
@@ -100,12 +121,28 @@ Concentrons-nous maintenant sur notre workflows d'analyse sur l'état écologiqu
 >    ![Jeux de données prêts à être utilisés](../../images/champbloc/avant_apres.png "Jeux de données prêts")
 >
 > > <tip-title>Création d'un nouvel historique analytique</tip-title>
-> > Créez un nouvel historique pour ce tutoriel et donnez-lui un nom (exemple : "Indicateurs de blocs de champs") pour que vous puissiez le retrouver plus tard si besoin.
+> > Créez un nouvel historique pour ce tutoriel et donnez-lui un nom (exemple : "Indicateurs champs de blocs") pour que vous puissiez le retrouver plus tard si besoin.
 > >
 > > {% snippet faqs/galaxy/histories_create_new.md box_type="none" %}
 > >
 > {: .tip}
 {: .hands_on}
+
+> <details-title>Ce que deviennent les données de l'export ESTAMP</details-title>
+>
+> Les outils IVR et Dissimilarité convertissent d'abord l'export au format de l'ancien export ESTAMP, puis l'ajoutent à la suite de l'historique ESTAMP intégré aux outils (sorties jusqu'à mars 2023). Les indicateurs couvrent donc toute la série depuis 2014.
+>
+> - Les sorties de l'export déjà présentes dans l'historique (même site, même date) ne sont pas ajoutées une seconde fois.
+> - Les fiches en brouillon sont écartées, sauf si *"Include draft fiches"* est coché.
+> - Les sorties sans habitat, les fiches en double pour un même habitat et une même date (la plus complète est gardée) et les blocs dont le numéro ne peut pas être converti sont écartés.
+> - La liste de ce qui a été écarté ou réparé se trouve dans la sortie d'erreur du traitement : cliquez sur une sortie, puis sur {% icon details %} *Dataset details*, puis sur *Tool Standard Error*.
+> - L'*ID Fiche* attribué aux nouvelles sorties (à partir de 9000001) change à chaque lancement. Le libellé ESTAMP de la fiche est conservé dans la colonne *libellé sortie*.
+{: .details}
+
+> <tip-title>Lancer toute l'analyse d'un coup</tip-title>
+> Les étapes ci-dessous sont aussi disponibles sous forme de workflow, qui prend les six fichiers et lance les trois outils :
+> {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
+{: .tip}
 
 
 # Calcul de l'indicateur visuel de retournement de blocs pour chaque site
@@ -114,8 +151,8 @@ Basé sur la proportion de blocs « tournés » et « non tournés », cet indic
 
 > <tip-title>Comment accéder à l'outil ?</tip-title>
 >
-> > <hands-on-title>Utilisation 'un outil Galaxy</hands-on-title>
-> > 1.  cliquer sur le lien de l'outil {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.0.0) %} ou taper **ivr** dans le module de recherche du panneau d'outils (en haut à gauche)
+> > <hands-on-title>Utilisation d'un outil Galaxy</hands-on-title>
+> > 1.  cliquer sur le lien de l'outil {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0) %} ou taper **ivr** dans le module de recherche du panneau d'outils (en haut à gauche)
 > > L'outil sera affiché dans le panneau central Galaxy.
 > {: .hands_on}
 {: .tip}
@@ -127,11 +164,14 @@ Rendez-vous sur le formulaire de l'outil **IVR**
 
 > <hands-on-title>Calculer l'indice IVR</hands-on-title>
 >
-> 1. {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.0.0) %} avec ces paramètres :
->    - {% icon param-file %} *"Input champbloc_ivr.csv"*: `input` (champbloc_ivr.csv)
->    - {% icon param-file %} *"Input ficheterrain.csv"*: `input` (ficheterrain.csv)
+> 1. {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0) %} avec ces paramètres :
+>    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`
+>        - {% icon param-file %} *"ESTAMP V2 export.csv"*: `export.csv`
+>        - {% icon param-file %} *"ESTAMP V2 bloc_Q1.csv"* à *"ESTAMP V2 bloc_Q5.csv"*: `bloc_Q1.csv` à `bloc_Q5.csv`
+>        - {% icon param-check %} *"Include draft fiches"*: `No`
+>        - {% icon param-select %} *"Field separator of the CSV files"*: `Detect from the header line`
 >
-> 2. Cliquer sur **Execute** (cela peut prendre quelques minutes à traiter c'est normal si vous devez attendre un peu surtout si votre connexion internet est faible)
+> 2. Cliquer sur **Run Tool** (cela peut prendre quelques minutes à traiter c'est normal si vous devez attendre un peu surtout si votre connexion internet est faible)
 >
 > 3. Trois sorties apparaîtront dans votre panneau d'historique à droite.
 >
@@ -139,7 +179,7 @@ Rendez-vous sur le formulaire de l'outil **IVR**
 >  * Une fois que les jeux de données sont affichés en vert dans l'historique, cliquer sur **IVR plot**
 >  * Puis, cliquer sur l'icone {% icon galaxy-eye %} (oeil) de votre fichier de sortie dans l'historique.
 >
->  L'inforamtion est affichée dans le panneau du milieu
+>  L'information est affichée dans le panneau du milieu
 >
 >   ![IVR](../../images/champbloc/ivr.png "IVR for Bilfot"){:width="620px"}
 >
@@ -154,7 +194,7 @@ Rendez-vous sur le formulaire de l'outil **IVR**
 >
 > 5. Téléchargement des résultats
 >
-> * Cliquez sur la sortie qui vous intéresse par exemple **Rapports**
+> * Cliquez sur la sortie qui vous intéresse par exemple **Reports**
 > * Cliquez sur {% icon galaxy-save %} (télécharger)
 {: .hands_on}
 
@@ -162,19 +202,20 @@ Rendez-vous sur le formulaire de l'outil **IVR**
 
 ## **Dissimilarité**
 Nettoyez vos données, puis calculez le coefficient de dissimilarité.
-Utiliser l'outil {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.0.0) %}
+Utiliser l'outil {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %}
 
 > <hands-on-title>Calculer des index de dissimilarité</hands-on-title>
 >
-> 1. {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.0.0) %} avec les paramètres suivants:
->    - {% icon param-file %} *"Input champbloc_qecb.csv"*: `input` (champbloc_qecb.csv)
->    - {% icon param-file %} *"Input ficheterrain.csv"*: `input` (ficheterrain.csv)
+> 1. {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %} avec les paramètres suivants :
+>    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`, avec les mêmes fichiers et options que pour l'IVR
+>    - {% icon param-select %} *"Quality scale of the plots per site"*: `Reference scale`
+>    - {% icon param-text %} *"Last year of the data"*: l'année de votre dernière sortie, par exemple `2026`
 >
->    - {% icon param-select %} *"Do you have data after the year 2021 ?"*: `No`
->    - {% icon param-text %} *"Until when do you have data (write only the YEAR) ?"*: `2021`
+>    > <comment-title>Échelle de qualité</comment-title>
+>    > *Reference scale* utilise les seuils fixes de la série de référence : les couleurs des graphiques gardent le même sens d'un lancement à l'autre. *Computed from the data* recalcule les seuils à partir des quartiles des données fournies : ils changent quand on ajoute des données.
+>    {: .comment}
 >
->
-> 2. Cliquer sur **Execute** (cela peut prendre quelques minutes à traiter c'est normal si vous devez attendre un peu surtout si votre connexion internet est faible)
+> 2. Cliquer sur **Run Tool** (cela peut prendre quelques minutes à traiter c'est normal si vous devez attendre un peu surtout si votre connexion internet est faible)
 >
 > 3. Visualisation des graphiques
 >  * Une fois que les jeux de données sont affichés en vert dans l'historique, choisissez les figures que vous souhaitez visualiser.
@@ -186,10 +227,38 @@ Utiliser l'outil {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb
 >
 > ![Dissim bf bm](../../images/champbloc/bf_bm.png "dissimilarité des blocs fixes et mobiles"){:width="620px"}
 >
-> 3. Téléchargez vos résultats
+> 4. Téléchargez vos résultats
 >
 > * Cliquez sur la sortie qui vous intéresse
-> * Cliquez sur {% icon galaxy-save %} (download)
+> * Cliquez sur {% icon galaxy-save %} (télécharger)
+>
+{: .hands_on}
+
+> <comment-title>Serpules et spirorbes</comment-title>
+> L'abondance saisie des serpules et des spirorbes est utilisée ; quand elle est vide, elle est calculée à partir des cinq sous-comptages. Dans le protocole national (ESTAMP V2), ces espèces sont relevées en pourcentage de recouvrement et non en nombre d'individus : elles pèsent donc moins dans la dissimilarité des sorties réalisées depuis 2023.
+{: .comment}
+
+## Indicateurs de diversité
+À partir des données nettoyées par l'étape de dissimilarité, calculez des indicateurs de diversité.
+Utiliser l'outil {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0) %}
+
+> <hands-on-title>Calculer des indicateurs de diversité</hands-on-title>
+>
+> 1. {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0) %} avec les paramètres suivants :
+>    - {% icon param-file %} *"Input clean data"*: `input` (Clean Rdata)
+>
+> 2. Cliquer sur **Run Tool**
+>
+> 3. Visualisation des graphiques
+>  * Une fois que les jeux de données sont affichés en vert dans l'historique, choisissez les figures que vous souhaitez visualiser.
+>  * Puis, cliquer sur l'icone {% icon galaxy-eye %} (oeil) de votre fichier de sortie dans l'historique.
+>
+> ![Div ](../../images/champbloc/simpson.jpg "Indicateur de Simpson"){:width="620px"}
+>
+> 4. Téléchargez vos résultats
+>
+> * Cliquez sur la sortie qui vous intéresse
+> * Cliquez sur {% icon galaxy-save %} (télécharger)
 >
 {: .hands_on}
 

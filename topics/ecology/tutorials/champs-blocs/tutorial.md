@@ -24,6 +24,8 @@ contributions:
   authorship:
   - Marie59
   - yvanlebras
+  editing:
+  - KontainPluton
   funding:
   - pndb
 translations:
@@ -91,38 +93,69 @@ Now let's focus on our workflow on boulder field ecological state
 
 <div class="No" markdown="1">
 
-1. Download your data on ESTAMP [estamp.ofb.fr](https://estamp.ofb.fr/) website, clicking on "Accédez aux données" at the bottom of the page. You will get a zip folder.
-2. Unzip your folder. In the folder three files .csv will interest us :
+1. Download your data from the ESTAMP database at [estamp.ofb.fr](https://estamp.ofb.fr/). In the "Accédez aux données" area on the right of the home page, or directly at [estamp.ofb.fr/donnees](https://estamp.ofb.fr/donnees), open the data export module.
+2. To extract your data, the following filters are mandatory:
+   - **Type de suivi** = `champs de blocs`
+   - **Protocole** = `Suivi IVR+QECB national`
 
-   - champbloc_ivr.csv
-   - champbloc_qecb.csv
-   - ficheterrain.csv
+   The other filters are optional: use them for work on specific territories or periods.
+3. Run the search, then the extraction: you get a zip archive with your files, to save on your computer.
+4. Unzip it. The folder holds 7 .csv files:
+   - export.csv
+   - fichepecheur.csv
+   - bloc_Q1.csv
+   - bloc_Q2.csv
+   - bloc_Q3.csv
+   - bloc_Q4.csv
+   - bloc_Q5.csv
+
+   The tools use **export.csv** and **bloc_Q1.csv** to **bloc_Q5.csv**. fichepecheur.csv is not used.
 
 </div>
 
 <div class="Yes" markdown="1">
 </div>
 
+> <comment-title>Former ESTAMP export</comment-title>
+> The tools still accept the files of the former ESTAMP export (ficheterrain.csv, champbloc_ivr.csv and champbloc_qecb.csv): choose *ESTAMP V1 files* as *"Input data format"* in the tool forms below.
+{: .comment}
+
 > <hands-on-title>Data upload</hands-on-title>
 > 1. Import the data into Galaxy
->    
+>
 >  * Open the Galaxy Upload Manager {% icon galaxy-upload %}
 >  * Select **Choose local files**
 >    ![Choose local files](../../images/champbloc/upload.png "upload your data")
->  * Browse in your computer and get your ESTAMP files (select all three of them : champbloc_ivr.csv, champbloc_qecb.csv and ficheterrain.csv)
->   
+>  * Browse in your computer and get your ESTAMP files (select the six of them: export.csv and bloc_Q1.csv to bloc_Q5.csv)
+>
 >  * Press **Start**
 >    ![Start charging your data](../../images/champbloc/start.png "Start")
 >  * Press **Close**
 >    ![Close upload your data](../../images/champbloc/close.png "Close")
 >  You need to wait for the data to become green on the right panel
 >    ![Data ready](../../images/champbloc/after_before.png "Data ready")
->   
+>
 > > <tip-title>Create a new history</tip-title>
 > > Create a new history for this tutorial and give it a name (example: “Champs blocs indicators”) for you to find it again later if needed.
 > > {% snippet faqs/galaxy/histories_create_new.md box_type="none" %}
 > {: .tip}
 {: .hands_on}
+
+> <details-title>What happens to the ESTAMP export</details-title>
+>
+> The IVR and Dissimilarity tools first convert the export to the format of the former ESTAMP export, then add it after the ESTAMP history embedded in the tools (sorties up to March 2023). The indicators therefore cover the whole series since 2014.
+>
+> - Sorties of the export already in the embedded history (same site and date) are not added twice.
+> - Draft fiches are left out, unless *"Include draft fiches"* is checked.
+> - Sorties without habitat, extra fiches for the same habitat and date (the most complete one is kept) and blocks whose number cannot be converted are left out.
+> - The list of what was left out or repaired is in the job standard error: click on an output, then on {% icon details %} *Dataset details*, then on *Tool Standard Error*.
+> - The *ID Fiche* given to the new sorties (from 9000001) changes at each run. The ESTAMP label of the fiche is kept in the *libellé sortie* column.
+{: .details}
+
+> <tip-title>Run the whole analysis at once</tip-title>
+> The steps below are also available as a workflow, which takes the six files and runs the three tools:
+> {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
+{: .tip}
 
 
 # Computing the Visual Boulder turning Indicator for each site
@@ -132,7 +165,7 @@ Based on the proportion of "turned" and "not turned" blocs this indicator vary f
 > <tip-title>How to get your tool ?</tip-title>
 >
 > > <hands-on-title>Use a tool</hands-on-title>
-> > 1.  click on for example the {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.0.0) %} tool or type **ivr** in the tools panel search box (top left)
+> > 1.  click on for example the {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0) %} tool or type **ivr** in the tools panel search box (top left)
 > > The tool form will be displayed in the central Galaxy panel.
 > {: .hands_on}
 {: .tip}
@@ -144,9 +177,12 @@ Go on the tool **IVR**
 
 > <hands-on-title>Calculating IVR</hands-on-title>
 >
-> 1. {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.0.0) %} with the following parameters:
->    - {% icon param-file %} *"Input champbloc_ivr.csv"*: `input` (champbloc_ivr.csv)
->    - {% icon param-file %} *"Input ficheterrain.csv"*: `input` (ficheterrain.csv)
+> 1. {% tool [IVR](toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0) %} with the following parameters:
+>    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`
+>        - {% icon param-file %} *"ESTAMP V2 export.csv"*: `export.csv`
+>        - {% icon param-file %} *"ESTAMP V2 bloc_Q1.csv"* to *"ESTAMP V2 bloc_Q5.csv"*: `bloc_Q1.csv` to `bloc_Q5.csv`
+>        - {% icon param-check %} *"Include draft fiches"*: `No`
+>        - {% icon param-select %} *"Field separator of the CSV files"*: `Detect from the header line`
 >
 > 2. Press **Run Tool** (it can take some minutes to process it's normal if you have to wait a bit especially if your internet connection is weak)
 >
@@ -155,9 +191,9 @@ Go on the tool **IVR**
 > 4. View graphs
 >  * Once it's green, click on **IVR plot**
 >  * Then, click on the {% icon galaxy-eye %} (eye) icon of your output in the history panel.
-> 
+>
 >  The information is displayed in the central panel
-> 
+>
 >   ![IVR](../../images/champbloc/ivr.png "IVR for Bilfot"){:width="620px"}
 >
 > > <tip-title>Search for your site results</tip-title>
@@ -172,7 +208,7 @@ Go on the tool **IVR**
 > **For your reports you need to download the ones you want. You won't be able to vizualise them directly on Galaxy center panel !**
 >
 > 5. Download results
-> 
+>
 >  * Click on the output you are interested in for instance **Reports**
 >  * Click on {% icon galaxy-save %} (download)
 {: .hands_on}
@@ -181,59 +217,64 @@ Go on the tool **IVR**
 
 ## Dissimilarity
 Cleaning out your data in order and then compute de dissimilarity coefficient.
-Get the {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.0.0) %} tool
+Get the {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %} tool
 
 > <hands-on-title>Calculate dissimilarity index</hands-on-title>
 >
-> 1. {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.0.0) %} with the following parameters:
->    - {% icon param-file %} *"Input champbloc_qecb.csv"*: `input` (champbloc_qecb.csv)
->    - {% icon param-file %} *"Input ficheterrain.csv"*: `input` (ficheterrain.csv)
+> 1. {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %} with the following parameters:
+>    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`, with the same files and options as for IVR
+>    - {% icon param-select %} *"Quality scale of the plots per site"*: `Reference scale`
+>    - {% icon param-text %} *"Last year of the data"*: the year of your last sortie, for instance `2026`
 >
->    - {% icon param-select %} *"Do you have data after the year 2021 ?"*: `No`
->    - {% icon param-text %} *"Until when do you have data (write only the YEAR) ?"*: `2021`
->
+>    > <comment-title>Quality scale</comment-title>
+>    > The *Reference scale* uses the fixed thresholds of the reference series, so the colours of the plots keep the same meaning from one run to the next. *Computed from the data* recomputes the thresholds from the quartiles of the data given: they change when data are added.
+>    {: .comment}
 >
 > 2. Press **Run Tool** (it can take some minutes to process it's normal if you have to wait a bit especially if your internet connection is weak)
 >
 > 3. View graphs
 >  * Once it's green, click on type of plot you want to see
 >  * Then, click on the {% icon galaxy-eye %} (eye) icon of your output in the history panel.
-> 
+>
 >  The information is displayed in the central panel
 >
 > ![Dissim fs fi](../../images/champbloc/fs_fi.png "face sup and inf dissimilarity"){:width="620px"}
 >
 > ![Dissim bf bm](../../images/champbloc/bf_bm.png "bloc fixed and mobile dissimilarity"){:width="620px"}
 >
-> 3. Download your results
-> 
+> 4. Download your results
+>
 >  * Click on the output you are interested in
 >  * Click on {% icon galaxy-save %} (download)
 >
 {: .hands_on}
 
+> <comment-title>Serpules and spirorbes</comment-title>
+> The recorded abundance of serpules and spirorbes is used; when it is empty, it is computed from the five sub-counts. In the national protocol (ESTAMP V2) these species are recorded as a cover percentage, not a count, so they weigh less in the dissimilarity of the sorties made since 2023.
+{: .comment}
+
 ## Diversity indicators
 Taking as input cleaned data from the Dissimilarity step tocompute diversity indicators.
-Get the {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.0.0) %} tool
+Get the {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0) %} tool
 
 > <hands-on-title>Calculate diversity indicators</hands-on-title>
 >
-> 1. {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.0.0) %} with the following parameters:
+> 1. {% tool [Diversity indicators](toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Input clean data"*: `input` (Clean Rdata)
 >
-> 2. Press **Execute** 
+> 2. Press **Run Tool**
 >
 > 3. View graphs
 >  * Once it's green, click on type of plot you want to see
 >  * Then, click on the {% icon galaxy-eye %} (eye) icon of your output in the history panel.
-> 
+>
 >  The information is displayed in the central panel
 >
 > ![Div ](../../images/champbloc/simpson.jpg "Simpson indicator"){:width="620px"}
 >
 >
-> 3. Download your results
-> 
+> 4. Download your results
+>
 >  * Click on the output you are interested in
 >  * Click on {% icon galaxy-save %} (download)
 >
