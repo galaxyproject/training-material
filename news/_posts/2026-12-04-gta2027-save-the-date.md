@@ -16,9 +16,9 @@ As in previous years, GTA is planned as an asynchronous, self-paced learning eve
 
 ### 🗓️ Key Information
 
-- **Dates**: May 18-22, 2026
+- **Dates**: May 10-14, 2027
 - **Location**: Global online
-- **Registration opens**: March the 6th
+- **Registration opens**: March 2027
 
 
 ### 📘 Initial Program:
