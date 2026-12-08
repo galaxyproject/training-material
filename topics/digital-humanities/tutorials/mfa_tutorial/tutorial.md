@@ -209,7 +209,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >
 >    > <comment-title> Check the pronunciations manually </comment-title>
 >    >
->    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/MFA_Praat_new-fave/images/editor.png %} "How to find the editor")
+>    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. ![Screenshot of how to find the editor](images/editor.png)
 >    > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
 >    >
 >    {: .comment}
