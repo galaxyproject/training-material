@@ -286,7 +286,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 {: .hands_on}
 
 ## Unzip the aligned_textgrids
-
+To see the output files, we need to unzip the output .zip file.
 > <hands-on-title> Unzipping your file </hands-on-title>
 >
 > 1. {% tool [Unzip](toolshed.g2.bx.psu.edu/repos/imgteam/unzip/unzip/6.0+galaxy5) %} with the following parameters:
