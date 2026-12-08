@@ -144,7 +144,6 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 >
 >
 > 2. Rename the output file for clarity:
->    - Click on the dataset you uploaded
 >    - Click the {% icon galaxy-pencil %} (edit) icon
 >    - Change the name to `oovs_found` or similar
 >    - This will help you identify this as the out-of-vocabulary words file
