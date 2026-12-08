@@ -119,7 +119,6 @@ The following example file matches the above criteria and will be used in the ne
 >    - Click the {% icon galaxy-pencil %} (edit) icon
 >    - Choose a meaningful name, for example, `the_fox_and_the_grapes.wav` and `the_fox_and_the_grapes.TextGrid` 
 >
-> 4. If you have uploaded the files as a .zip file, you must change the datatype of the dataset to mfa_corpus_model.zip
 >
 >    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
 >
