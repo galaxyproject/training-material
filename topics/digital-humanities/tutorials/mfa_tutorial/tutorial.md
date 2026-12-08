@@ -4,7 +4,7 @@ title: Phonetic research using MFA, Praat, and new-fave
 level: Introductory
 zenodo_link: 'https://zenodo.org/record/2491726'
 questions:
-  - What is forced alignment, and how can the Montreal Forced Alinger (MFA) be used to align audio recordings with their transcriptions?
+  - What is forced alignment, and how can the Montreal Forced Aligner (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
   - How can phone-level alignments be generated and validated using Praat?
   - How can vowel formant measurements be extracted from aligned speech using new-fave?
