@@ -162,6 +162,19 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 
 In order to generate the pronunciations of the OOVs, we need the OOV Words file. The missing pronunciations can be generated automatically in the next step (MFA G2P) or manually using the editor.
 
+> <question-title></question-title>
+>
+> 1. How many words does the OOV Words-file contain?
+> 2. What are they?
+>
+> > <solution-title></solution-title>
+> >
+> > 1. The file now contains two lines. You can see that by either clicking on the dataset name or on the eye icon next to the dataset name.
+> > 2. The OOV words in the example file are *librivox* and *mccamon*.
+> >
+> {: .solution}
+>
+{: .question}
 
 ## Generate missing pronunciations
 
