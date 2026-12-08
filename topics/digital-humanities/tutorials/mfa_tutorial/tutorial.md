@@ -371,4 +371,4 @@ Formant measurements are often used for sociophonetic research. For example, whe
 
 In this tutorial, we uploaded a sample audio file and transcription.
 We checked for any out-of-vocabulary words (OOVs) missing from our dictionary and generated the pronunciations using G2P.
-After checking and correcting these pronunciations, we merged the generated pronunciations with the built-in dictionary and ran the aligner on our files, producing aligned TextGrid files with precise phone-level time boundaries.Using the interactive tool Praat, we checked the alignments to ensure accuracy. We then extracted vowel formant measurements using new-fave.
+After checking and correcting these pronunciations, we merged the generated pronunciations with the built-in dictionary and ran the aligner on our files, producing aligned TextGrid files with precise phone-level time boundaries. Using the interactive tool Praat, we checked the alignments to ensure accuracy. We then extracted vowel formant measurements using new-fave.
