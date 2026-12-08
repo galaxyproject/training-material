@@ -332,7 +332,7 @@ Now that the audio has been aligned with the transcription, we can use new-fave 
 
 New-fave uses the phone boundaries in the aligned TextGrid to determine when each vowel is uttered in the recording. It then measures the formant frequencies at or across those vowel intervals. The resulting measurements can be used to examine vowel production and variation.
 
-> <hands-on-title> Use new-FAVE to extract the formant measurements </hands-on-title>
+> <hands-on-title> Use new-fave to extract the formant measurements </hands-on-title>
 >
 > 1. {% tool [Vowel formant extraction](toolshed.g2.bx.psu.edu/repos/bgruening/new_fave_extract/new_fave_extract/1.3.0+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Audio input"*: `the_fox_and_the_grapes.wav` (Input dataset)
