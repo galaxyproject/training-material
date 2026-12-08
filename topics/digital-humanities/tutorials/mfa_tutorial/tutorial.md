@@ -143,7 +143,6 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 >        - *"Select Dictionary"*: `English Us (ARPA)`
 >    - *"Speaker Characters"*: `0`
 >
-> **Expected output:** Three files: OOV Words, OOV Counts, and Utterance OOVS. OOV words will be a text file listing all words from your transcription that are not in the English US ARPA dictionary. If no OOVs are found, the file will be empty (if that is the case, you can skip the next three steps and go straight to MFA Align).
 >
 > 2. Rename the output file for clarity:
 >    - Click on the dataset you uploaded
