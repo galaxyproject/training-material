@@ -2,7 +2,7 @@
 layout: tutorial_hands_on
 title: Phonetic research using MFA, Praat, and new-Fave
 level: Introductory
-zenodo_link: 'https://zenodo.org/record/21371207'
+zenodo_link: 'https://zenodo.org/record/2491726'
 questions:
   - What is forced alignment, and how can the Montreal Forced Alinger (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
