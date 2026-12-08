@@ -208,7 +208,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 > >
 > {: .solution}
 >
-{: .question}
+> {: .question}
 >
 >    > <comment-title> Check the pronunciations manually </comment-title>
 >    >
