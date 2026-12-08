@@ -221,7 +221,6 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >    > This tutorial uses ARPAbet phonetic notation for US English (e.g., AE, IH, K). Other models use IPA, which is the international standard for most other languages and varieties.
 >    {: .tip}
 >
-{: .question}
 
 {: .hands_on}
 
