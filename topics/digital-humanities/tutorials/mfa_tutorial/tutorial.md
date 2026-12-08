@@ -320,7 +320,10 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    > 2. Check: Do the boundaries align with the actual speech transitions?
 >    > 3. Listen for obvious misalignments: does silence have appropriate labels? Are vowels properly segmented?
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs.
->    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.![Screenshot of Praat]({% link topics/digital-humanities/tutorials/MFA_Praat_new-fave/images/praat_save_and_quit.png %} "How to save files and quit Praat") ![Screenshot of shutting down Praat]({% link topics/digital-humanities/tutorials/MFA_Praat_new-fave/images/praat_stop.png %} "How to shut down Praat")The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
+>    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.
+>    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png) 
+>    > ![Screenshot of shutting down Praat](images/praat_stop.png)
+>    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
