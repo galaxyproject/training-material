@@ -265,7 +265,7 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 
 Now we're ready to align the pronunciations with the audio. Since we only have one speaker and no speaker ID, we leave the number of speaker characters at 0. If you have a speaker ID at the start of your file name, then select the number of characters corresponding to the speaker ID.
 
-> <hands-on-title> Align Audio and Pronounciation </hands-on-title>
+> <hands-on-title> Align Audio and Pronunciation </hands-on-title>
 >
 > 1. {% tool [MFA Align](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_align/mfa_align/3.4.2+0) %} with the following parameters:
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
