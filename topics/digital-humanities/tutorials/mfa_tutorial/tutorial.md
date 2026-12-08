@@ -300,7 +300,6 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    - Change the name to `aligned_textgrid` or similar
 >    - This will help you identify this as the aligned TextGrid file.
 >
->    > <comment-title> Check the OOVs </comment-title>
 >    >
 {: .hands_on}
 
