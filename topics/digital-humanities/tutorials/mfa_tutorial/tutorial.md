@@ -318,7 +318,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    > Always validate the forced alignments!
 >    >
 >    > 1. Open the original audio file + aligned TextGrid together in Praat.
->    > 2. Check: Do the boundaries align with the actual speech transitions?
+>    > 2. Check: Do the boundaries align with the actual speech transitions? You can click on the boundary lines and move them with the mouse to correct minor misalignments.
 >    > 3. Listen for obvious misalignments: does silence have appropriate labels? Are vowels properly segmented?
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs. Typos, for example, can lead to incorrect alingments.
 >    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.
