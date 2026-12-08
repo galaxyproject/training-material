@@ -71,7 +71,7 @@ or be compressed into one .zip file to be uploaded into Galaxy.
 # Preprocessing
 
 Audio or video files must first be segmented and transcribed using e.g. Elan ({% cite wittenburg-etal-2006-elan %}) or Praat
-{% cite Praat %} and the transcript exported as a TextGrid (alternatively as a .lab/.txt file but these must be pasted in as a single line). The TextGrid should contain a single
+({% cite Praat %}) and the transcript exported as a TextGrid (alternatively as a .lab/.txt file but these must be pasted in as a single line). The TextGrid should contain a single
 tier with short intervals (a breath group). Each interval should correspond to an utterance in the audio file. The tier name can be a speaker ID (though this is not necessary).
 
 It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription process. Please see steps 1 and 2 of
