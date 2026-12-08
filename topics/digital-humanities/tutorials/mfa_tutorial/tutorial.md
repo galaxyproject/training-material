@@ -35,7 +35,7 @@ answer_histories:
 ---
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) ({% cite mcauliffe17_interspeech %}),
-verify its output in Praat {% cite Praat %}, and automatically extract vowel formant measurements with new-fave {% cite fruehwald-maier-2026 %} on the Galaxy platform.
+verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
 
 The aligner breaks down speech into its smallest possible sounds (phones) and aligns the individual
 sounds to their corresponding orthographic transcription. For example, the word 'fox' is broken down
