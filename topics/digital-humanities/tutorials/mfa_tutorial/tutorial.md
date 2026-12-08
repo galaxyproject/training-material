@@ -175,7 +175,6 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >    - *"G2P Model Source"*: `Use a built-in MFA Model`
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
-
 > 2. Rename the output file for clarity:
 >    - Click on the `output_dictionary` dataset produced by MFA G2P
 >    - Click the {% icon galaxy-pencil %} (edit) icon
