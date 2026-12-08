@@ -143,7 +143,10 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 >    - *"Speaker Characters"*: `0`
 >
 >
-> 2. Rename the output file for clarity:
+> 2. **Rename** {% icon galaxy-pencil %} the output file to `oovs_found` for clarity.
+>
+>    {% snippet faqs/galaxy/datasets_rename.md name="oovs_found" %}
+>
 >    - Click the {% icon galaxy-pencil %} (edit) icon
 >    - Change the name to `oovs_found` or similar
 >    - This will help you identify this as the out-of-vocabulary words file
