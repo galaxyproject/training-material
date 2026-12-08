@@ -335,7 +335,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >
 > 1. {% tool [Vowel formant extraction](toolshed.g2.bx.psu.edu/repos/bgruening/new_fave_extract/new_fave_extract/1.3.0+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Audio input"*: `the_fox_and_the_grapes.wav` (Input dataset)
->    - {% icon param-file %} *"Aligned TexGrid, output from Praat after verification"*: `aligned_textgrid` (output of **Praat** {% icon tool %})
+>    - {% icon param-file %} *"Aligned TexGrid, output from Praat after verification"*: `aligned_textgrid_reviewed` (output of **Praat** {% icon tool %})
 >
 >
 >    > <comment-title> Output options </comment-title>
