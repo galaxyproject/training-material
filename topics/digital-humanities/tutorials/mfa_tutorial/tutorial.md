@@ -158,7 +158,7 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 >
 {: .hands_on}
 >
-> **Expected output:** Three .txt files: OOV Words, OOV Counts, and Uterrance OOVs. OOV Words lists all words from your transcription that are not in the English US ARPA dictionary. If no OOVs are found, the file will be empty (if that is the case, you can skip the next three steps and go straight to MFA Align).
+> **Expected output:** Three .txt files: OOV Words, OOV Counts, and Uterrance OOVs. OOV Words lists all words from your transcription that are not in the English US ARPA dictionary. If no OOVs are found, the file will be empty (if that is the case, you can skip the next three steps and go straight to [MFA Align]({% link topics/digital-humanities/tutorials/mfa_tutorial/tutorial.html %}#align-pronunciations-with-audio)).
 >
 
 In order to generate the pronunciations of the OOVs, we need the OOV Words file. The missing pronunciations can be generated automatically in the next step (MFA G2P) or manually using the editor.
