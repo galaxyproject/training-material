@@ -75,7 +75,7 @@ Audio or video files must first be segmented and transcribed using e.g. Elan {% 
 tier with short intervals (a breath group). Each interval should correspond to an utterance in the audio file. The tier name can be a speaker ID (though this is not necessary).
 
 It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription process. Please see steps 1 and 2 of
-[Transcribing Audio and Video files with Automated Speech Recognion] (https://gxy.io/GTN:T00577) for how to do this in Galaxy. Since automated speech recognition is not perfect, it is important to inspect the output and correct the segmentation and transcription. Once you are satisfied with the transcription, export it as a TextGrid file for further processing.
+[Transcribing Audio and Video files with Automated Speech Recognion](https://gxy.io/GTN:T00577) for how to do this in Galaxy. Since automated speech recognition is not perfect, it is important to inspect the output and correct the segmentation and transcription. Once you are satisfied with the transcription, export it as a TextGrid file for further processing.
 
 ## Required data formats
 The filenames of the audio/video file and the transcript must be identical except
