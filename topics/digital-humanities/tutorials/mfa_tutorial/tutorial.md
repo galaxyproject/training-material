@@ -313,7 +313,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    >
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
-
+{: .hands_on}
 ## Extract the vowel formant measurements with new-fave
 
 Now that the audio has been aligned with the transcription, we can use new-fave to identify the vowel intervals in the alignment and extract their formant measurements from the audio.
