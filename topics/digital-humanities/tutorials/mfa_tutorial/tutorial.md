@@ -208,6 +208,8 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 > >
 > {: .solution}
 >
+{: .question}
+>
 >    > <comment-title> Check the pronunciations manually </comment-title>
 >    >
 >    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. 
