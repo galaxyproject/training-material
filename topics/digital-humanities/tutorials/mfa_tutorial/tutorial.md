@@ -1,6 +1,6 @@
 ---
 layout: tutorial_hands_on
-title: Phonetic research using MFA, Praat, and new-Fave
+title: Phonetic research using MFA, Praat, and new-fave
 level: Introductory
 zenodo_link: 'https://zenodo.org/record/2491726'
 questions:
