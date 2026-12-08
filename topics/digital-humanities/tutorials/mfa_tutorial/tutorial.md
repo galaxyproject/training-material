@@ -28,7 +28,7 @@ contributions:
     - Sch-Da
   funding:
     - nfditextplus
-  answer_histories:
+answer_histories:
   - label: "UseGalaxy.eu"
     history: https://usegalaxy.eu/histories/view?id=11ac94870d0bb33ab1afe4c27a4e8e37
     date: 2026-12-07
