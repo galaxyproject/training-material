@@ -54,7 +54,7 @@ transcriptions. It outputs multiple file options that include point measurements
 and Discrete Cosine coefficients.
 
 MFA requires an audio or video file and an orthographic transcription as a TextGrid file.
-Audio can be transcribed using e.g. Elan {% cite wittenburg-etal-2006-elan %} or Praat {% cite Praat %},
+Audio can be transcribed using e.g. Elan ({% cite wittenburg-etal-2006-elan %}) or Praat ({% cite Praat %}),
 which is available in Galaxy as an Interactive Tool. Speech should be segmented into breath groups (the speech in
 between two breaths) and the transcript exported as a TextGrid. The audio file and TextGrid can be uploaded individually
 or be compressed into one .zip file to be uploaded into Galaxy.
