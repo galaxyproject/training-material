@@ -42,6 +42,7 @@ contributions:
     - MarisaJL
   editing:
    - nomadscientist
+   - Sooosii
   testing:
     - hrukkudyr
     - pavanvidem
@@ -163,7 +164,7 @@ The first step towards reducing the effects of the cell cycle on our dataset is 
 
 > <hands-on-title>Score the cell cycle genes</hands-on-title>
 >
-> 1. {% tool [Inspect and manipulate](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_inspect/scanpy_inspect/1.7.1+galaxy0) %} with the following parameters:
+> 1. {% tool [Scanpy Inspect and manipulate](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_inspect/scanpy_inspect/1.12.5+galaxy2) %} with the following parameters:
 >    - {% icon param-file %} *"Annotated data matrix"*: `Processed_Anndata` (Input dataset)
 >    - *"Method used for inspecting"*: `Score cell cycle genes, using 'tl.score_genes_cell_cycle'`
 >        - *"Format for the list of genes associated with S phase"*: `File`
@@ -177,13 +178,13 @@ The first step towards reducing the effects of the cell cycle on our dataset is 
 
 # Cell Cycle Regression
 
-The second step after scoring the cell cycle genes is to use these scores to regress out the effects of the cell cycle. Now that we know which phase each of our cells is in, we can work out how this is affecting gene expression in our cells. We can subtract these effects from our data so that they won't influence our cell clustering. You will need to type the `phase` variable in to the {% tool Scanpy RegressOut %} tool to enable it to regress out the cell cycle effects.
+The second step after scoring the cell cycle genes is to use these scores to regress out the effects of the cell cycle. Now that we know which phase each of our cells is in, we can work out how this is affecting gene expression in our cells. We can subtract these effects from our data so that they won't influence our cell clustering. You will need to type the `phase` variable in to the {% tool Scanpy remove confounders %} tool to enable it to regress out the cell cycle effects.
 
 > <details-title>How does cell cycle regression work?</details-title>
 >
->The {% tool Scanpy RegressOut %} tool will create a linear model of the relationship between gene expression and the cell cycle scores we assigned in the previous step. Basically, this model is a line that shows how gene expression changes as the S or G2M score changes. Each gene will have its own line, so for any S score or G2M score, we could look at the corresponding point on the line to see the expected expression level of that gene.
+>The {% tool Scanpy remove confounders %} tool will create a linear model of the relationship between gene expression and the cell cycle scores we assigned in the previous step. Basically, this model is a line that shows how gene expression changes as the S or G2M score changes. Each gene will have its own line, so for any S score or G2M score, we could look at the corresponding point on the line to see the expected expression level of that gene.
 >
->{% tool Scanpy RegressOut %} will then regress out or remove this expected effect for the genes expressed by each cell, according to the cell's S and G2M scores. The expected effect is subtracted from the expression data, leaving behind the difference between the expected position on the line and the actual position of each data point. The data points won't sit exactly on the line because their expression levels aren't determined completely by the cell cycle - the linear model only tells us what we would expect based on the cell cycle scores alone.
+>{% tool Scanpy remove confounders %} will then regress out or remove this expected effect for the genes expressed by each cell, according to the cell's S and G2M scores. The expected effect is subtracted from the expression data, leaving behind the difference between the expected position on the line and the actual position of each data point. The data points won't sit exactly on the line because their expression levels aren't determined completely by the cell cycle - the linear model only tells us what we would expect based on the cell cycle scores alone.
 >
 > Understanding how the regression works should help you to see why we're not just deleting the cell cycle genes from the dataset. We are using these genes that are known to be expressed during different phases to calculate the cell cycle scores and determine the phase each cell is in. We then use this information to work out the effect of the cell cycle on all of the other genes expressed by the cells. Even if they are not cell cycle genes, their expression can still be affected by the cycle. Finally, we remove or regress out the effect of the cell cycle on all the genes, leaving behind the variation that we're interested in.
 >
@@ -192,9 +193,10 @@ The second step after scoring the cell cycle genes is to use these scores to reg
 
 > <hands-on-title>Regress out the effects of the cell cycle</hands-on-title>
 >
-> 1. {% tool [Scanpy RegressOut](toolshed.g2.bx.psu.edu/repos/ebi-gxa/scanpy_regress_variable/scanpy_regress_variable/1.8.1+galaxy0) %} with the following parameters:
->    - {% icon param-file %} *"Input object in AnnData/Loom format"*: `CellCycle_Annotated` (output of **Inspect and manipulate** {% icon tool %})
->    - *"Variables to regress out"*: `phase`
+> 1. {% tool [Scanpy remove confounders](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_remove_confounders/scanpy_remove_confounders/1.12.5+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated` (output of **Scanpy Inspect and manipulate** {% icon tool %})
+>    - *"Method used for plotting"*: `Regress out unwanted sources of variation, using 'pp.regress_out'`
+>        - *"Keys for observation annotation on which to regress on"*: `phase`
 >
 >
 >  2. Rename the output `CellCycle_Regressed`
@@ -222,7 +224,7 @@ If we're going to mark all the cell cycle genes, we'll need a single list of all
 >            - {% icon param-file %} *"Select"*: `g2mPhase` (Input dataset)
 >
 >
-> 2. {% tool [Add column](toolshed.g2.bx.psu.edu/repos/devteam/add_value/addValue/1.0.0) %} with the following parameters:
+> 2. {% tool [Add column](toolshed.g2.bx.psu.edu/repos/devteam/add_value/addValue/1.0.1) %} with the following parameters:
 >    - *"Add this value"*: `TRUE`
 >    - {% icon param-file %} *"to Dataset"*: `out_file1` (output of **Concatenate datasets** {% icon tool %})
 >
@@ -236,12 +238,12 @@ Next, we'll need a list of all the genes in our dataset, so that we can mark the
 
 > <hands-on-title>Get the gene names from your dataset</hands-on-title>
 >
-> 1. {% tool [Inspect AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_inspect/anndata_inspect/0.7.5+galaxy1) %} with the following parameters:
+> 1. {% tool [Inspect AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_inspect/anndata_inspect/0.13.3+galaxy2) %} with the following parameters:
 >    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed` (Input dataset)
 >    - *"What to inspect?"*: `Key-indexed annotation of variables/features (var)`
 >
 >
-> 2. {% tool [Table Compute](toolshed.g2.bx.psu.edu/repos/iuc/table_compute/table_compute/1.2.4+galaxy0) %} with the following parameters:
+> 2. {% tool [Table Compute](toolshed.g2.bx.psu.edu/repos/iuc/table_compute/table_compute/1.2.4+galaxy3) %} with the following parameters:
 >    - *"Input Single or Multiple Tables"*: `Single Table`
 >        - {% icon param-file %} *"Table"*: `var` (output of **Inspect AnnData** {% icon tool %})
 >        - *"Type of table operation"*: `Drop, keep or duplicate rows and columns`
@@ -249,7 +251,7 @@ Next, we'll need a list of all the genes in our dataset, so that we can mark the
 >    - *"Output formatting options"*: `Unselect all`
 >
 >
-> 3. {% tool [Add column](toolshed.g2.bx.psu.edu/repos/devteam/add_value/addValue/1.0.0) %} with the following parameters:
+> 3. {% tool [Add column](toolshed.g2.bx.psu.edu/repos/devteam/add_value/addValue/1.0.1) %} with the following parameters:
 >    - {% icon param-file %} *"to Dataset"*: `table` (output of **Table Compute** {% icon tool %})
 >    - *"Iterate?"*: `YES`
 >
@@ -270,7 +272,7 @@ We can now combine our table of cell cycle genes `CC_genes` with the table of ge
 
 > <hands-on-title>Combine the two tables</hands-on-title>
 >
-> 1. {% tool [Join](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/1.1.2) %} with the following parameters:
+> 1. {% tool [Join](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.11+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"1st file"*: `Dataset_Genes` (output of **Add column** {% icon tool %})
 >    - *"Column to use from 1st file"*: `c1`
 >    - {% icon param-file %} *"2nd File"*: `CC_Genes` (output of **Add column** {% icon tool %})
@@ -317,7 +319,7 @@ We now have a table with all the gene names in the same order as the main datase
 
 > <hands-on-title>Create the cell cycle annotation column</hands-on-title>
 >
-> 1. {% tool [Table Compute](toolshed.g2.bx.psu.edu/repos/iuc/table_compute/table_compute/1.2.4+galaxy0) %} with the following parameters:
+> 1. {% tool [Table Compute](toolshed.g2.bx.psu.edu/repos/iuc/table_compute/table_compute/1.2.4+galaxy3) %} with the following parameters:
 >    - *"Input Single or Multiple Tables"*: `Single Table`
 >        - {% icon param-file %} *"Table"*: `out_file1` (output of **Sort** {% icon tool %})
 >    - *"Input data has:"*: `Unselect all`
@@ -356,8 +358,8 @@ We will need to add the annotation to both the annotated dataset `CellCycle_Anno
 
 > <hands-on-title>Add the new annotations</hands-on-title>
 >
-> 1. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.7.5+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated` (output of **Inspect and manipulate** {% icon tool %})
+> 1. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.13.3+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated` (output of **Scanpy Inspect and manipulate** {% icon tool %})
 >    - *"Function to manipulate the object"*: `Add new annotation(s) for observations or variables`
 >        - {% icon param-file %} *"Table with new annotations"*: `out_file1` (output of **Concatenate datasets** {% icon tool %})
 >
@@ -365,8 +367,8 @@ We will need to add the annotation to both the annotated dataset `CellCycle_Anno
 > 2. Rename the output `CellCycle_Annotated_CC`
 >
 >
-> 3. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.7.5+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed` (output of **Scanpy RegressOut** {% icon tool %})
+> 3. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.13.3+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed` (output of **Scanpy remove confounders** {% icon tool %})
 >    - *"Function to manipulate the object"*: `Add new annotation(s) for observations or variables`
 >        - {% icon param-file %} *"Table with new annotations"*: `out_file1` (output of **Concatenate datasets** {% icon tool %})
 >
@@ -381,23 +383,27 @@ To demonstrate the power of cell cycle regression, we're going to reduce our exp
 
 > <hands-on-title>Filter the AnnData datasets</hands-on-title>
 >
-> 1. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.7.5+galaxy1) %} with the following parameters:
+> 1. {% tool [Scanpy filter](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_filter/scanpy_filter/1.12.5+galaxy2) %} with the following parameters:
 >    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated_CC` (output of **Manipulate AnnData** {% icon tool %})
->    - *"Function to manipulate the object"*: `Filter observations or variables`
+>    - *"Method used for filtering"*: `Filter on any column of observations or variables`
+>        - *"What to filter?"*: `Variables (var)`
 >        - *"Type of filtering?"*: `By key (column) values`
 >            - *"Key to filter"*: `CC_genes`
 >            - *"Type of value to filter"*: `Boolean`
+>                - *"Value to keep"*: `Yes`
 >
 >
 > 2. Rename the output `CellCycle_Annotated_CC_Only`
 >
 >
-> 3. {% tool [Manipulate AnnData](toolshed.g2.bx.psu.edu/repos/iuc/anndata_manipulate/anndata_manipulate/0.7.5+galaxy1) %} with the following parameters:
+> 3. {% tool [Scanpy filter](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_filter/scanpy_filter/1.12.5+galaxy2) %} with the following parameters:
 >    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed_CC` (output of **Manipulate AnnData** {% icon tool %})
->    - *"Function to manipulate the object"*: `Filter observations or variables`
+>    - *"Method used for filtering"*: `Filter on any column of observations or variables`
+>        - *"What to filter?"*: `Variables (var)`
 >        - *"Type of filtering?"*: `By key (column) values`
 >            - *"Key to filter"*: `CC_genes`
 >            - *"Type of value to filter"*: `Boolean`
+>                - *"Value to keep"*: `Yes`
 >
 >
 > 4. Rename the output `CellCycle_Regressed_CC_Only`
@@ -412,18 +418,19 @@ You will learn more about plotting your data in the [Filter, Plot and Explore]({
 
 > <hands-on-title>Create a PCA Plot of cell cycle genes </hands-on-title>
 >
-> 1. {% tool [Cluster, infer trajectories and embed](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_cluster_reduce_dimension/scanpy_cluster_reduce_dimension/1.7.1+galaxy0) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated_CC_Only` (output of **Manipulate AnnData** {% icon tool %})
->    - *"Method used"*: `Computes PCA (principal component analysis) coordinates, loadings and variance decomposition, using 'tl.pca'`
+> 1. {% tool [Scanpy cluster, embed](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_cluster_reduce_dimension/scanpy_cluster_reduce_dimension/1.12.5+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Annotated_CC_Only` (output of **Scanpy filter** {% icon tool %})
+>    - *"Method used"*: `Computes PCA (principal component analysis) coordinates, loadings and variance decomposition, using 'pp.pca'`
 >        - *"Type of PCA?"*: `Full PCA`
+>        - *"To run only on a certain set of genes given by a string referring to an array in var"*: `CC_genes`
 >
 >    > <comment-title>Plot all the genes </comment-title>
 >    >
->    > Make sure that you de-select the option for the {% tool Cluster, infer trajectories and embed %} tool to use highly variable genes only - some of the cell cycle genes are also HVGs, but we want our plots to include the cell cycle genes that aren't HVGs too.
+>    > By default, {% tool Scanpy cluster, embed %} computes the PCA on the highly variable genes only (`highly_variable` in `var`) when that column is present, as it is in our dataset. Some of the cell cycle genes are also HVGs, but we want our plots to include the cell cycle genes that aren't HVGs too. Setting the gene set to `CC_genes`, which is `True` for every gene left after filtering, makes the PCA use all 97 cell cycle genes.
 >    {: .comment}
 >
-> 2. {% tool [Plot](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_plot/scanpy_plot/1.7.1+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `anndata_out` (output of **Cluster, infer trajectories and embed** {% icon tool %})
+> 2. {% tool [Scanpy plot](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_plot/scanpy_plot/1.12.5+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `anndata_out` (output of **Scanpy cluster, embed** {% icon tool %})
 >    - *"Method used for plotting"*: `PCA: Plot PCA results, using 'pl.pca_overview'`
 >        - *"Keys for annotations of observations/cells or variables/genes"*: `phase`
 >        - In *"Plot attributes"*:
@@ -451,14 +458,15 @@ We will now repeat the same steps to create a PCA plot of the filtered dataset a
 
 > <hands-on-title>Recreate the PCA plot of cell cycle genes after regression </hands-on-title>
 >
-> 1. {% tool [Cluster, infer trajectories and embed](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_cluster_reduce_dimension/scanpy_cluster_reduce_dimension/1.7.1+galaxy0) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed_CC_Only` (output of **Manipulate AnnData** {% icon tool %})
->    - *"Method used"*: `Computes PCA (principal component analysis) coordinates, loadings and variance decomposition, using 'tl.pca'`
+> 1. {% tool [Scanpy cluster, embed](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_cluster_reduce_dimension/scanpy_cluster_reduce_dimension/1.12.5+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `CellCycle_Regressed_CC_Only` (output of **Scanpy filter** {% icon tool %})
+>    - *"Method used"*: `Computes PCA (principal component analysis) coordinates, loadings and variance decomposition, using 'pp.pca'`
 >        - *"Type of PCA?"*: `Full PCA`
+>        - *"To run only on a certain set of genes given by a string referring to an array in var"*: `CC_genes`
 >
 >
-> 2. {% tool [Plot](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_plot/scanpy_plot/1.7.1+galaxy1) %} with the following parameters:
->    - {% icon param-file %} *"Annotated data matrix"*: `anndata_out` (output of **Cluster, infer trajectories and embed** {% icon tool %})
+> 2. {% tool [Scanpy plot](toolshed.g2.bx.psu.edu/repos/iuc/scanpy_plot/scanpy_plot/1.12.5+galaxy2) %} with the following parameters:
+>    - {% icon param-file %} *"Annotated data matrix"*: `anndata_out` (output of **Scanpy cluster, embed** {% icon tool %})
 >    - *"Method used for plotting"*: `PCA: Plot PCA results, using 'pl.pca_overview'`
 >        - *"Keys for annotations of observations/cells or variables/genes"*: `phase`
 >        - In *"Plot attributes"*:
