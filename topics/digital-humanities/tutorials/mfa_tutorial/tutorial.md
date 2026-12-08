@@ -302,7 +302,6 @@ To see the output files, we need to unzip the output .zip file.
 >    - Change the name to `aligned_textgrid` or similar
 >    - This will help you identify this as the aligned TextGrid file.
 >
->    >
 {: .hands_on}
 
 
