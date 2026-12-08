@@ -171,7 +171,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >
 > 1. {% tool [MFA G2P](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_g2p/mfa_g2p/3.4.2+0) %} with the following parameters:
 >    - *"Input Mode"*: `Word List (Text File)`
->        - {% icon param-file %} *"Word List"*: `oovs_found` (output of **Unzip** {% icon tool %})
+>        - {% icon param-file %} *"Word List"*: `oovs_found` (output of **MFA Find OOVs** {% icon tool %})
 >    - *"G2P Model Source"*: `Use a built-in MFA Model`
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
