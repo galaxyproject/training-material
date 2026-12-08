@@ -7,6 +7,9 @@ answer_histories:
   - label: "UseGalaxy.eu"
     history: https://singlecell.usegalaxy.eu/u/videmp/h/cell-cycle-regression-workflow
     date: 2024-12-13
+  - label: "UseGalaxy.org"
+    history: https://usegalaxy.org/u/sssoroush175/h/removing-the-effects-of-the-cell-cycle-answer-history-2026-12
+    date: 2026-12-08
 subtopic: tricks
 priority: 2
 questions:
