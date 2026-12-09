@@ -318,6 +318,7 @@ To see the output files, we need to unzip the output .zip file.
 >    {: .comment}
 > 2. Rename the output file for clarity:
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
+>    
 {: .hands_on}
 
 
@@ -359,8 +360,6 @@ For comparisons across speakers, raw formant values are often not sufficient bec
 One application is to visualize vowel spaces. Plotting F1 against F2 allows researchers to examine the relative position of vowels and compare vowel systems across speakers or groups. These plots can provide a first visualization of patterns such as vowel raising, fronting, lowering, backing, or mergers.
 - **Sociophonetic and variationist analysis:**
 Formant measurements are often used for sociophonetic research. For example, whether vowel production varies across different age groups, regions, social groups, style of speech, etc. These patterns can be used to study language variation and change.
-
-
 
 # Conclusion
 
