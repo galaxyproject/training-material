@@ -191,20 +191,20 @@ During sequencing, errors are introduced, such as incorrect nucleotides being ca
 When assessing the fastq files all bases had their own quality (or Phred score) represented by symbols. You can read more in our dedicated [Quality Control Tutorial]({% link topics/sequence-analysis/tutorials/quality-control/tutorial.md %}).
 
 To assess the quality by hand would be too much work. That's why tools like [NanoPlot](https://github.com/wdecoster/NanoPlot) or
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) are made, which will generate a summary and plots of the data statistics. NanoPlot is mainly used for long-read data, like ONT and PACBIO and FastQC for any read.
+[Falco](https://github.com/smithlabcode/falco) are made, which will generate a summary and plots of the data statistics. NanoPlot is mainly used for long-read data, like ONT and PACBIO and Falco for any read.
 
 > <hands-on-title>Quality Control</hands-on-title>
 >
-> 1. {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy0) %} with the following parameters:
+> 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %} with the following parameters:
 >    - {% icon param-files %} *"Short read data from your current history"*: `DRR187567`
 >
 > 2. Inspect the webpage output
 >
 {: .hands_on}
 
-FastQC combines quality statistics from all separate reads and combines them in plots. An important plot is the Per base sequence quality. 
+Falco combines quality statistics from all separate reads and combines them in plots. An important plot is the Per base sequence quality. 
 
-![FastQC plot showing reads that mostly stay in the read](./images/fastqc.png)
+![Falco plot showing reads of good quality](./../images/mrsa/falco-1.png)
 
 <div class="With-Illumina-MiSeq-data" markdown="1">
 

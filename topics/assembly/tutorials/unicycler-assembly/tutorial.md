@@ -188,18 +188,18 @@ If all goes well you will see datasets uploading and changing states from gray t
 
 ### Assess Read Quality
 
-To assess quality we will use two tools: FastQC ({% cite FastQC %}) to generate quality statistics and multiQC ({% cite Ewels2016 %}) to summarize these statistics.
+To assess quality we will use two tools: Falco ({% cite Falco %}) to generate quality statistics and multiQC ({% cite Ewels2016 %}) to summarize these statistics.
 
 > <hands-on-title>Quality Control</hands-on-title>
 >
-> 1. **FastQC** {% icon tool %}:
+> 1. **Falco** {% icon tool %}:
 >
 >    - {% icon param-files %} *"Short read data from your current history"*: Select all three FastQ datasets simultaneously
 >
-> 2. **MultiQC** {% icon tool %}: to generate a summary of the FastQC reports with
->   - *"Which tool was used generate logs?"*: `FastQC`
->   - *"Type of FastQC output"*: `Raw data`
->   - {% icon param-files %} *"FastQC Output"*: `RawData` outputs of FastQC
+> 2. **MultiQC** {% icon tool %}: to generate a summary of the Falco reports with
+>   - *"Which tool was used generate logs?"*: `FastQC / Falco`
+>   - *"Type of FastQC / Falco output"*: `Raw data`
+>   - {% icon param-files %} *"FastQC / Falco Output"*: `RawData` outputs of Falco
 >
 {: .hands_on}
 
