@@ -251,7 +251,7 @@ Options:
 >
 > More about Falco results:
 > * [Falco webpage](https://github.com/smithlabcode/falco)
-> * [Falco paper](https://doi.org/10.12688/f1000research.21142.2)
+> * Falco paper: {% cite deSenaBrandine2021 %}
 {: .comment}
 
 # Determine genome characteristics

@@ -145,13 +145,13 @@ Pilon improves draft assemblies by using the information from the original reads
 
 For annotation we are using [Prokka](https://vicbioinformatics.com/software.prokka.shtml) (also see {% cite Seemann2014 %}). It scans the assembly generated with Unicycler with a set of feature prediction tools and compiles a list of genome annotation. It predicts the following features (Table from {% cite Seemann2014 %}):
 
-| Feature | Tool used by Prokka |
-|---------|----------------------|
-| Protein-coding sequences (CDS) | [Prodigal](https://github.com/hyattpd/Prodigal) |
-| Ribosomal RNA genes | [RNAmmer](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1888812) |
-| Transfer RNA genes | [Aragorn](https://www.ncbi.nlm.nih.gov/pubmed/14704338) |
-| Signal leader peptides | [SignalP](https://www.ncbi.nlm.nih.gov/pubmed/21959131) |
-| Non-coding RNA genes | [Infernal](http://eddylab.org/infernal/) |
+| Feature | Tool used by Prokka | Citation |
+|---------|----------------------|---------|
+| Protein-coding sequences (CDS) | Prodigal | https://github.com/hyattpd/Prodigal | 
+| Ribosomal RNA genes | RNAmmer | {% cite Lagesen2007 %} |
+| Transfer RNA genes | Aragorn | {% cite Laslett2004 %} |
+| Signal leader peptides | SignalP | {% cite Petersen2011 %} |
+| Non-coding RNA genes | Infernal | http://eddylab.org/infernal/ |
 
 Prokka predicts protein-coding regions using a two step process. It first identifies coordinates of putative genes using [Prodigal](https://github.com/hyattpd/Prodigal) and then compares the gene sequence against databases of known sequences at protein level using [Blast+](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and [HMMer](http://hmmer.org/).
 
