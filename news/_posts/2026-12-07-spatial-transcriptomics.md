@@ -20,7 +20,7 @@ The new Spatial Transcriptomics section in the Single Cell topic will be a start
 
 ## New tutorials
 
-The new tutorials are inspired by the [SPICA Galaxy workflow](https://workflowhub.eu/workflows/2174) created by {%- include _includes/contributor-badge.html id="Nilchia" -%} and  {%- include _includes/contributor-badge.html id="pavanvidem" -%}.
+The new tutorials are inspired by the [SPICA Galaxy workflow](https://workflowhub.eu/workflows/2174) created by @gtn:Nilchia and @gtn:pavanvidem
 
 ### [Spatial transcriptomics analysis of a primary dermal melanoma section from Xenium]({% link topics/single-cell/tutorials/spatial-melanoma-SPICA/tutorial.md %})
 
