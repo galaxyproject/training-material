@@ -115,9 +115,7 @@ The following example file matches the above criteria and will be used in the ne
 >    {% snippet faqs/galaxy/datasets_import_from_data_library.md %}
 >
 > 3. Rename the datasets to a more meaningful name (optional):
->    - Click on the dataset produced by MFA Find OOVs
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Choose a meaningful name, for example, `the_fox_and_the_grapes.wav` and `the_fox_and_the_grapes.TextGrid`
+>    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
 >
 >
 >    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
@@ -146,11 +144,7 @@ in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do
 > 2. **Rename** {% icon galaxy-pencil %} the output file to `oovs_found` for clarity.
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="oovs_found" %}
->
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `oovs_found` or similar
->    - This will help you identify this as the out-of-vocabulary words file
->
+
 >    > <comment-title> Check the OOVs </comment-title>
 >    >
 >    > Double-check the OOVs found file and make sure that none of the OOVs are typos. To do so, click on the {% icon galaxy-eye %} icon next to the dataset name to look at the file. If you do find a typo, you must correct this in the transcription and rerun the previous steps.
@@ -189,10 +183,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
->    - Click on the `output_dictionary` dataset produced by MFA G2P
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `generated_pronunciations_oovs` or `generated_dictionary`
->    - This clearly identifies this as the file containing generated pronunciations for OOV words
+>    {% snippet faqs/galaxy/datasets_rename.md name="generated_pronunciations_oovs" %}
 >
 > **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
 >
@@ -240,10 +231,8 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >
 >
 > 2. Rename the output file for clarity:
->    - Click on the `output` dataset produced by MFA Merge
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `updated_dictionary_english_us` or `merged_dictionary`
->    - This clearly identifies this as the merged dictionary containing both built-in entries and newly generated pronunciations
+>    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}
+
 >
 > **Expected output:** A merged dictionary file (single file, not a .zip) containing all entries from the built-in English US ARPA dictionary plus your newly generated pronunciations for OOV words. This is the complete dictionary your audio will be aligned against.
 >
@@ -277,10 +266,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
->    - Click on the output archive produced by MFA Align
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `aligned_textgrids` or `mfa_output_aligned`
->    - This clearly identifies this as the final aligned output containing the TextGrid files with time boundaries for each phone.
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
 >
@@ -296,10 +282,7 @@ To see the output files, we need to unzip the output .zip file.
 >
 >
 > 2. Rename the output file for clarity:
->    - Click on the dataset produced by MFA Align.
->    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Change the name to `aligned_textgrid` or similar
->    - This will help you identify this as the aligned TextGrid file.
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid %}
 >
 {: .hands_on}
 
@@ -322,14 +305,19 @@ To see the output files, we need to unzip the output .zip file.
 >    > 2. Check: Do the boundaries align with the actual speech transitions? You can click on the boundary lines and move them with the mouse to correct minor misalignments.
 >    > 3. Listen for obvious misalignments: does silence have appropriate labels? Are vowels properly segmented?
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs. Typos, for example, can lead to incorrect alignments.
->    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.
+>    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat.
 >    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png)
+>    > Then click clicking on the red square under Praat in the Interactive Tools panel.
 >    > ![Screenshot of shutting down Praat](images/praat_stop.png)
 >    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
+> 2. Rename the output file for clarity:
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
 {: .hands_on}
+
+
 ## Extract the vowel formant measurements with new-fave
 
 Now that the audio has been aligned with the transcription, we can use new-fave to identify the vowel intervals in the alignment and extract their formant measurements from the audio.
