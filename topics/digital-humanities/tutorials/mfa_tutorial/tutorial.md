@@ -28,6 +28,8 @@ contributions:
     - Sch-Da
   funding:
     - nfditextplus
+    - ai4social
+    - eu
 answer_histories:
   - label: "UseGalaxy.eu"
     history: https://usegalaxy.eu/histories/view?id=11ac94870d0bb33ab1afe4c27a4e8e37
@@ -307,7 +309,8 @@ To see the output files, we need to unzip the output .zip file.
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs. Typos, for example, can lead to incorrect alignments.
 >    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat.
 >    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png)
->    > Then click clicking on the red square under Praat in the Interactive Tools panel.
+> Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can also lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
+> For this tutorial, checking in Praat is a bonus, but if you are using these tools for automatic alignment, this quality control is needed!
 >    > ![Screenshot of shutting down Praat](images/praat_stop.png)
 >    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
