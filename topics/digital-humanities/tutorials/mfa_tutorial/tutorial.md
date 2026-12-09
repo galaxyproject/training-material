@@ -285,7 +285,7 @@ To see the output files, we need to unzip the output .zip file.
 >
 >
 > 2. Rename the output file for clarity:
->    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid %}
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid" %}
 >
 {: .hands_on}
 
