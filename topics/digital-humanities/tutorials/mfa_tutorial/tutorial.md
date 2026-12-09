@@ -343,8 +343,35 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >
 >
 >    > <comment-title> Output options </comment-title>
->    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.
->    > ![Screenshot of Praat]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/praat_save_and_quit.png %} "How to save files and quit Praat")
->    > ![Screenshot of shutting down Praat]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/praat_stop.png %} "How to shut down Praat"){: style="width: 50%"}
->    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
+>    > New-fave can save the extracted measurements in several formats. Each format represents the formant information in a different way:
+>    > 1. tracks: formant measurements sampled across the duration of each vowel, producing a vowel track, typcially used when examining the trajectory of a vowel.
+>    > 2. points: formant measurements taken at specific points within each vowel duration, typcially used when a single measurement is needed to represent a vowel.
+>    > 3. param: smoothed formant trajectories represented using Discrete Cosine Transform (DCT) parameters
+>    > 4. log param: DCT parameters calculated from the log-transformed formant values.
+>    > 5. textgrid: the TextGrid containing the vowel intervals used for the extraction.
+>    > The choice of output depends on what you want to do with the measurements. For example, points are useful when you want a compact set of measurements for statistical analysis, whereas tracks preserve more information about how the formants change over the course of a vowel.
+>    {: .comment}
+>
+{: .hands_on}
+
+# Next Steps and Use Cases
+
+Once you have extracted the vowel formant measurements, the following could be the next steps for extending your analysis.
+
+- **Quality control and data cleaning:**
+Automated alignment and formant extraction can greatly reduce the amount of manual work, but the resulting measurements should always be inspected before they are used for analysis. In particular, it is important to check tokens with unusually high or low formant values and verify the alignment of vowel boundaries.
+- **Normalizing:**
+For comparisons across speakers, raw formant values are often not sufficient because speakers differ in vocal-tract size and other anatomical characteristics. It may therefore be useful to normalize your data (e.g. using Nearey or Lobanov normalization methods). The resulting dataset can then be combined with metadata (e.g. speaker age, gender, or location, lexical item, phonological context) for statistical analysis and visualization.
+- **Visualization:**
+One application is to visualize vowel spaces. Plotting F1 against F2 allows researchers to examine the relative position of vowels and compare vowel systems across speakers or groups. These plots can provide a first visualization of patterns such as vowel raising, fronting, lowering, backing, or mergers.
+- **Sociophonetic and variationist analysis:**
+Formant measurements are often used for sociophonetic research. For example, whether vowel production varies across different age groups, regions, social groups, style of speech, etc. These patterns can be used to study language variation and change.
+
+
+
+# Conclusion
+
+In this tutorial, we uploaded a sample audio file and transcription.
+We checked for any out-of-vocabulary words (OOVs) missing from our dictionary and generated the pronunciations using G2P.
+After checking and correcting these pronunciations, we merged the generated pronunciations with the built-in dictionary and ran the aligner on our files, producing aligned TextGrid files with precise phone-level time boundaries. Using the interactive tool Praat, we checked the alignments to ensure accuracy. We then extracted vowel formant measurements using new-fave.
