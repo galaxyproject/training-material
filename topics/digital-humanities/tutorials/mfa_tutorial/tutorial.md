@@ -117,7 +117,7 @@ The following example file matches the above criteria and will be used in the ne
 > 3. Rename the datasets to a more meaningful name (optional):
 >    - Click on the dataset produced by MFA Find OOVs
 >    - Click the {% icon galaxy-pencil %} (edit) icon
->    - Choose a meaningful name, for example, `the_fox_and_the_grapes.wav` and `the_fox_and_the_grapes.TextGrid` 
+>    - Choose a meaningful name, for example, `the_fox_and_the_grapes.wav` and `the_fox_and_the_grapes.TextGrid`
 >
 >
 >    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
@@ -211,7 +211,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >
 >    > <comment-title> Check the pronunciations manually </comment-title>
 >    >
->    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections. 
+>    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections.
 >    > ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/editor.png %} "How to find the editor")
 >    > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
 >    >
@@ -308,6 +308,7 @@ To see the output files, we need to unzip the output .zip file.
 
 > <hands-on-title> Verify the phone boundaries </hands-on-title>
 > Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can also lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
+> For this tutorial, checking in Praat is a bonus, but if you are using these tools for automatic alignment, this quality control is needed!
 >
 > 1. {% tool [Praat](interactive_tool_praat) %} with the following parameters:
 >    - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
@@ -322,7 +323,7 @@ To see the output files, we need to unzip the output .zip file.
 >    > 3. Listen for obvious misalignments: does silence have appropriate labels? Are vowels properly segmented?
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs. Typos, for example, can lead to incorrect alignments.
 >    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat before clicking on the red square under Praat in the Interactive Tools panel.
->    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png) 
+>    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png)
 >    > ![Screenshot of shutting down Praat](images/praat_stop.png)
 >    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
