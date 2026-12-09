@@ -2,39 +2,57 @@
 layout: tutorial_hands_on
 title: Hybrid genome assembly - Nanopore and Illumina
 subtopic: hybrid-assembly
-zenodo_link: 'https://zenodo.org/record/15756328'
-
+zenodo_link: https://zenodo.org/record/15756328
 tags:
-  - assembly
-  - nanopore
-  - illumina
-  - denovo
-  - genomics
+- assembly
+- nanopore
+- illumina
+- denovo
+- genomics
 questions:
-  - How do long- and short-read assembly methods differ?
-  - What tools can be used for assessing the quality of an assembled genome?
+- How do long- and short-read assembly methods differ?
+- What tools can be used for assessing the quality of an assembled genome?
 objectives:
-  - Understand how Nanopore and Illumina reads can be used together to produce a high-quality assembly.
-  - Become familiar with genome assembly and polishing programs.
-  - Learn how to assess the quality of a genome assembly, regardless of whether a reference genome is present or absent.
-  - Be able to assemble an unknown, previously undocumented genome to high-quality using Nanopore and Illumina reads!
+- Understand how Nanopore and Illumina reads can be used together to produce a high-quality
+  assembly.
+- Become familiar with genome assembly and polishing programs.
+- Learn how to assess the quality of a genome assembly, regardless of whether a reference
+  genome is present or absent.
+- Be able to assemble an unknown, previously undocumented genome to high-quality using
+  Nanopore and Illumina reads!
 time_estimation: 2h
 key_points:
-  - Performing de novo genome assembly with a combination of long and short reads results in a high quality genome.
-  - There are multiple methods for performing hybrid de novo assembly.
-  - One option is to assemble the long reads using {% tool Flye %} and then polish with the short reads using **Pilon**.
-  - Alternatively, **Unicycler** creates an assembly graph from the short reads and then untangles the graph with the long reads.
-  - The tools **Busco** and **Quast** can be used to assess the quality of an assembled genome.
+- Performing de novo genome assembly with a combination of long and short reads results
+  in a high quality genome.
+- There are multiple methods for performing hybrid de novo assembly.
+- One option is to assemble the long reads using {% tool Flye %} and then polish with
+  the short reads using **Pilon**.
+- Alternatively, **Unicycler** creates an assembly graph from the short reads and
+  then untangles the graph with the long reads.
+- The tools **Busco** and **Quast** can be used to assess the quality of an assembled
+  genome.
 contributions:
   authorship:
-    - GraceAHall
-    - tflowers15
+  - GraceAHall
+  - tflowers15
   funding:
-    - unimelb
-    - melbournebioinformatics
-    - AustralianBioCommons
+  - unimelb
+  - melbournebioinformatics
+  - AustralianBioCommons
+recordings:
+- youtube_id: TODO
+  length: 41M
+  galaxy_version: 26.1.3.dev0
+  date: '2026-11-27'
+  speakers:
+  - tflowers15
+  captioners:
+  - tflowers15
+  bot-timestamp: 1795746906
+
 
 ---
+
 
 
 *Assemble a genome! Learn how to create and assess genome assemblies using the powerful combination of Nanopore and Illumina reads.*

@@ -1,46 +1,44 @@
 ---
 layout: tutorial_hands_on
-
-title: "Genome annotation with Prokka"
-zenodo_link: 'https://zenodo.org/record/1156405'
+title: Genome annotation with Prokka
+zenodo_link: https://zenodo.org/record/1156405
 tags:
-  - gmod
-  - prokaryote
-  - microgalaxy
-  - jbrowse1
+- gmod
+- prokaryote
+- microgalaxy
+- jbrowse1
 questions:
-  - "How can we annotate a bacterial genome?"
-  - "How can we visualize annotated genomic features?"
+- How can we annotate a bacterial genome?
+- How can we visualize annotated genomic features?
 objectives:
-  - "Load genome into Galaxy"
-  - "Annotate genome with Prokka"
-  - "View annotations in JBrowse"
-time_estimation: "1h"
+- Load genome into Galaxy
+- Annotate genome with Prokka
+- View annotations in JBrowse
+time_estimation: 1h
 level: Introductory
 key_points:
-  - "Prokka is a useful tool to annotate a bacterial genome."
-  - "JBrowse can be used to inspect the annotation of a genome."
+- Prokka is a useful tool to annotate a bacterial genome.
+- JBrowse can be used to inspect the annotation of a genome.
 contributions:
   authorship:
-    - annasyme
-    - tseemann
-    - slugger70
+  - annasyme
+  - tseemann
+  - slugger70
   funding:
-    - unimelb
-    - melbournebioinformatics
-    - AustralianBioCommons
+  - unimelb
+  - melbournebioinformatics
+  - AustralianBioCommons
 subtopic: prokaryote
 edam_ontology:
-- topic_0622 # Genomics
-- topic_3301 # Microbiology
-- topic_0623 # Gene and protein families
-- topic_0080 # Sequence analysis
+- topic_0622
+- topic_3301
+- topic_0623
+- topic_0080
 follow_up_training:
-  - type: "internal"
-    topic_name: genome-annotation
-    tutorials:
-      - apollo
-
+- type: internal
+  topic_name: genome-annotation
+  tutorials:
+  - apollo
 recordings:
 - captioners:
   - abretaud
@@ -50,8 +48,19 @@ recordings:
   youtube_id: B8pIQZPf21Y
   speakers:
   - abretaud
+- youtube_id: TODO
+  length: 23M
+  galaxy_version: 26.1.3.dev0
+  date: '2026-11-27'
+  speakers:
+  - tflowers15
+  captioners:
+  - tflowers15
+  bot-timestamp: 1795746997
+
 
 ---
+
 
 In this section we will use a software tool called Prokka to annotate a draft genome sequence. Prokka is a “wrapper”; it collects together several pieces of software (from various authors), and so avoids “re-inventing the wheel”.
 
