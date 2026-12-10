@@ -394,6 +394,6 @@ This short tutorial should give you an overall idea on how generate variant data
 
   use Galaxy's {% tool GEMINI query %} tool as below:
 
-  ![GEMINI_query tool interface](../../images/galaxy_command_26.1.3.dev0.png)
+  ![GEMINI_query tool interface]({% link topics/variant-analysis/images/galaxy_command_26.1.3.dev0.png %})
 
 - and so on....
