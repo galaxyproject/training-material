@@ -249,10 +249,6 @@ Click on the search result {% tool [GROBID DataStet](toolshed.g2.bx.psu.edu/repo
 >
 {: .hands_on}
 
-**Beware**: If you want a JSON output, you need to run it on the whole PDF. 
-In this case, selecting both TEI and JSON will result in an error.
-For more information, see the tool help.
-
 {% snippet faqs/galaxy/tools_help.md %}
 
 The job starts running. Once it turns green, it is ready for you to inspect.
