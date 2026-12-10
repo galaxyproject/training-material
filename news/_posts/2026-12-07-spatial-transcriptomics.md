@@ -1,20 +1,23 @@
 ---
-title: "New Visium and Xenium tutorials for the new Spatial Transcriptomics section in the Single Cell topic"
+title: "New Visium and Xenium tutorials for the new Spatial Transcriptomics section"
 contributions:
   authorship: [khaled196, poterlowicz-lab, Nilchia, mbaardwijk, pavanvidem]
+  funding: [spatial2galaxy]
 tags: [gtn, new tutorial, single-cell, spatial-transcriptomics, xenium, visium, new-section, spatial2galaxy]
 layout: news
 cover: "news/images/2026-12-07-spatial-transcriptomics.png"
-coveralt: "New Visium and Xenium tutorials for the new Spatial Transcriptomics section in the Single Cell topic"
+coveralt: "New Visium and Xenium tutorials for the new Spatial Transcriptomics section"
 ---
 
 🚀 The Spatial2Galaxy contributions are now in the GTN! 🎉🎉
 
+![Spatial2Galaxy]({% link shared/images/logos/spatial2galaxy.png %} "Spatial2Galaxy: There is no Galaxy without Space")
+
 The [Spatial2Galaxy project](https://elixir-europe.org/how-we-work/scientific-programme/science/cmr/spatial2) aims to support researchers in the spatial transcriptomics field with Galaxy tools, workflows and training materials, providing insights and guidance on performing spatial transcriptomics analysis in Galaxy.
 
-# New Single Cell section: Spatial Transcriptomics
+# New Spatial Transcriptomics GTN tutorials
 
-The new Spatial Transcriptomics section in the Single Cell topic will be a starting point for new tutorials created by the Galaxy single-cell and spatial transcriptomics community to share their experience of using Galaxy for spatial analysis.
+The new Visium and Xenium tutorials added to the Spatial Transcriptomics section will be a starting point for new tutorials to be created by the GTN community to share their experience of using Galaxy for spatial analysis.
 
 [Spatial Transcriptomics section]({% link topics/single-cell/ %}#st-spatial)
 
@@ -40,11 +43,11 @@ The tutorial uses real breast cancer data from 10x Genomics and provides guidanc
 
 ### Future tutorials
 
-We are working on creating tutorials for fluorescence-based spatial transcriptomics using MERFISH (MERSCOPE) data for colon cancer and a fully R-based workflow for Xenium inspired by our [Seurat Xenium Spatial Transcriptomics workflow](https://workflowhub.eu/workflows/2306), to allow comparison with the Python-based approach.
+We are working on creating tutorials for fluorescence-based spatial transcriptomics using MERFISH (MERSCOPE) data for colon cancer and a fully R-based workflow for Xenium inspired by our [Seurat Xenium Spatial Transcriptomics workflow](https://workflowhub.eu/workflows/2306) as Galaxy support the spatial transcriptomics analysis in both Python and R.
 
 ## Community contributions
 
-We hope that these Spatial2Galaxy tutorials will be useful to the community and pave the way for new tutorials covering additional spatial transcriptomics technologies and biological applications, and showing how Galaxy can support the comparison of alternative analytical methods in spatial transcriptomics.
+We hope that these Spatial2Galaxy tutorials will be useful to the community and pave the way for new tutorials covering additional spatial transcriptomics technologies and biological applications, a and showing how Galaxy can support conducting the spatial transcriptomics analysis in both Python and R.
 
 ## Acknowledgements
 
