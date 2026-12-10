@@ -427,7 +427,7 @@ You will learn more about plotting your data in the [Filter, Plot and Explore]({
 >        - *"Type of PCA?"*: `Full PCA`
 >        - *"To run only on a certain set of genes given by a string referring to an array in var"*: `CC_genes`
 >
->    > <comment-title>Plot all the genes </comment-title>
+>    > <comment-title>Use all 97 cell cycle genes </comment-title>
 >    >
 >    > By default, {% tool Scanpy cluster, embed %} computes the PCA on the highly variable genes only (`highly_variable` in `var`) when that column is present, as it is in our dataset. Some of the cell cycle genes are also HVGs, but we want our plots to include the cell cycle genes that aren't HVGs too. Setting the gene set to `CC_genes`, which is `True` for every gene left after filtering, makes the PCA use all 97 cell cycle genes.
 >    {: .comment}
