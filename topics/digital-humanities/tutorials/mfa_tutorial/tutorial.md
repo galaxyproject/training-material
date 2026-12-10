@@ -188,33 +188,33 @@ Now we can generate pronunciations for each of the out-of-vocabulary words using
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="generated_pronunciations_oovs" %}
 >
-> **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
+>    **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
 >
 >
-> <question-title></question-title>
->
-> 1. Why should G2P-generated pronunciations be checked manually?
->
-> > <solution-title></solution-title>
+> > <question-title></question-title>
 > >
-> > 1. Automatically generated pronunciations may be inaccurate or inappropriate for a specific linguistic context. Since the pronunciation dictionaries are essential for accurate alignment and extraction, you must ensure each added word is correctly transcribed.
+> > 1. Why should G2P-generated pronunciations be checked manually?
 > >
-> {: .solution}
->
+> > > <solution-title></solution-title>
+> > >
+> > > 1. Automatically generated pronunciations may be inaccurate or inappropriate for a specific linguistic context. Since the pronunciation dictionaries are essential for accurate alignment and extraction, you must ensure each added word is correctly transcribed.
+> > >
+> > {: .solution}
+> >
 > {: .question}
 >
->    > <comment-title> Check the pronunciations manually </comment-title>
->    >
->    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections.
->    > ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/editor.png %} "How to find the editor")
->    > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
->    >
->    {: .comment}
+> > <comment-title> Check the pronunciations manually </comment-title>
+> >
+> > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections.
+> > ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/editor.png %} "How to find the editor")
+> > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
+> >
+> {: .comment}
 >
->    > <tip-title> Phonetic notation </tip-title>
->    >
->    > This tutorial uses ARPAbet phonetic notation for US English (e.g., AE, IH, K). Other models use IPA, which is the international standard for most other languages and varieties.
->    {: .tip}
+> > <tip-title> Phonetic notation </tip-title>
+> >
+> > This tutorial uses ARPAbet phonetic notation for US English (e.g., AE, IH, K). Other models use IPA, which is the international standard for most other languages and varieties.
+> {: .tip}
 >
 {: .hands_on}
 
