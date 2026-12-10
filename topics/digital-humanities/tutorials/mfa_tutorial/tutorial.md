@@ -38,7 +38,7 @@ answer_histories:
 ---
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) ({% cite mcauliffe17_interspeech %}),
-verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
+Verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
 
 The aligner breaks down speech into its smallest possible sounds (phones) and aligns the individual
 sounds to their corresponding orthographic transcription. For example, the word 'fox' is broken down
@@ -74,7 +74,7 @@ or be compressed into one .zip file to be uploaded into Galaxy.
 # Preprocessing
 
 Audio or video files must first be segmented and transcribed using e.g. Elan ({% cite wittenburg-etal-2006-elan %}) or Praat
-({% cite Praat %}) and the transcript exported as a TextGrid (alternatively as a .lab/.txt file but these must be pasted in as a single line). The TextGrid should contain a single
+({% cite Praat %}) and the transcript exported as a TextGrid (alternatively as a .lab/.txt file, but these must be pasted in as a single line). The TextGrid should contain a single
 tier with short intervals (a breath group). Each interval should correspond to an utterance in the audio file. The tier name can be a speaker ID (though this is not necessary).
 
 It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription process. Please see steps 1 and 2 of
@@ -96,7 +96,7 @@ Before uploading, verify your files meet these requirements:
 - {% icon param-check %} Audio format is WAV or MP3 (WAV is best for quality)
 - {% icon param-check %} TextGrid contains a single tier with short intervals, each representing one breath group
 - {% icon param-check %} Transcription text matches the actual spoken content (typos will cause alignment errors)
-- {% icon param-check %} Speaker ID prefix is consistent, if present (e.g. all files start with 2-3 character speaker code)
+- {% icon param-check %} Speaker ID prefix is consistent, if present (e.g. all files start with a 2-3 character speaker code)
 
 The following example file matches the above criteria and will be used in the next steps.
 
@@ -104,7 +104,7 @@ The following example file matches the above criteria and will be used in the ne
 > <hands-on-title> Data Upload </hands-on-title>
 >
 > 1. Create a new history for this tutorial
-> 2. Import your files or if you want to follow the tutorial use the files from [Zenodo]({{ page.zenodo_link }}) or from
+> 2. Import your files, or if you want to follow the tutorial, use the files from [Zenodo]({{ page.zenodo_link }}) or from
 >    the shared data library (`GTN - Material` -> `{{ page.topic_name }}`
 >     -> `{{ page.title }}`):
 >
@@ -128,7 +128,7 @@ The following example file matches the above criteria and will be used in the ne
 # Align the files
 
 Before we align the files, we need to first check whether all of the words are
-in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do this.
+in our dictionary. MFA offers the Find OOVs (out-of-vocabulary words) tool to do this.
 
 
 ## Find OOVs
@@ -175,7 +175,7 @@ In order to generate the pronunciations of the OOVs, we need the OOV Words file.
 
 ## Generate missing pronunciations
 
-Now we can generate pronunciations for each of the out of vocabulary words using MFA's built in grapheme-to-phoneme (G2P) tool. Select the same model you used for finding OOVs.
+Now we can generate pronunciations for each of the out-of-vocabulary words using MFA's built-in grapheme-to-phoneme (G2P) tool. Select the same model you used for finding OOVs.
 
 > <hands-on-title> Generate pronunciations with G2P </hands-on-title>
 >
