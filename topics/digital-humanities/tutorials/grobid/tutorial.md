@@ -46,11 +46,11 @@ Using GROBID on Galaxy gives you access to 4000+ tools to work with - all withou
 Moreover, Galaxy allows you to leverage high-performance computing (HPC) resources from within your browser.
 This is particularly useful if you are working on large amounts of text.
 
-If your texts are not machine-readable, you could use Tesseract directly in Galaxy, or perform further text-mining tasks or visualise your results after running GROBID. All directly in Galaxy. 
+If your texts are not machine-readable, you could use Tesseract directly in Galaxy, or perform further text-mining tasks, or visualise your results after running GROBID. All directly in Galaxy. 
 You can chain different tools into [workflows](https://gxy.io/GTN:T00151) that you can rerun easily, allowing you to automate your analysis steps and make your tasks shareable.
 
 Additionally, [FAIR](https://galaxyproject.org/fair/) and reproducible research are at the core of what we do. 
-Galaxy supports best practices in [Research Data Management](https://gxy.io/GTN:T00575) (RDM) across all steps of the research data life cycle and makes reproducibility a built-in default to support your research. Learn more on Galaxy in our [Introduction to Digital Humanities](https://gxy.io/GTN:T00557) and more on the platform's RDM features in the [Introduction to Galaxy as an RDM platform](https://gxy.io/GTN:T00575). 
+Galaxy supports best practices in [Research Data Management](https://gxy.io/GTN:T00575) (RDM) across all steps of the research data life cycle and makes reproducibility a built-in default to support your research. Learn more about Galaxy in our [Introduction to Digital Humanities](https://gxy.io/GTN:T00557) and more on the platform's RDM features in the [Introduction to Galaxy as an RDM platform](https://gxy.io/GTN:T00575). 
 
 # Get started in Galaxy
 
@@ -198,7 +198,7 @@ Now, you can select how to process your PDF or PDFs.
 > <hands-on-title>Processing files with GROBID</hands-on-title>
 > 1. For **Document processing mode** select **Scientific article PDF to TEI**
 >
-> 2. **Scientific article PDFs:** Select the article or articles you want to process. You can select single files, multiple files and a Dataset collection.
+> 2. **Scientific article PDFs:** Select the article or articles you want to process. You can select single files, multiple files, or a Dataset collection.
 >     You can use the dropdown menu or drag and drop them from your history on the right-hand side.
 >
 >    {% snippet faqs/galaxy/tools_select_collection.md %}
@@ -239,7 +239,7 @@ This creates a new dataset with updated parameters.
 In the next step, we will extract the datasets mentioned in the scientific articles. 
 We will use GROBID DataStet to achieve this.
 
-# Extract metioned datasets
+# Extract mentioned datasets
 
 Navigate to the activity bar on the left-hand side once more and click on {% icon tool %} tools. 
 Enter **GROBID** in the search bar.
@@ -247,7 +247,7 @@ Click on the search result {% tool [GROBID DataStet](toolshed.g2.bx.psu.edu/repo
 
 > <hands-on-title>Using GROBID DataStet</hands-on-title>
 > 1. **Input Format**: Select **TEI XML**.
-> 2. **Scientific article TEI XML files** select the TEI file created usind GROBID in the last step.
+> 2. **Scientific article TEI XML files** select the TEI file created using GROBID in the last step.
 >    If you have not renamed it, it will be called **GROBID on dataset** or something similar.
 > 3. Click on the {% icon workflow-run %} **Run Tool** button at the top or bottom of the tool to run it.
 >
