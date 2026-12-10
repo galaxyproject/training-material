@@ -204,7 +204,7 @@ To assess the quality by hand would be too much work. That's why tools like [Nan
 
 Falco combines quality statistics from all separate reads and combines them in plots. An important plot is the Per base sequence quality. 
 
-![Falco plot showing reads of good quality](./../images/mrsa/falco-1.png)
+![Falco plot showing reads of good quality](./../../images/mrsa/falco-1.png)
 
 <div class="With-Illumina-MiSeq-data" markdown="1">
 
