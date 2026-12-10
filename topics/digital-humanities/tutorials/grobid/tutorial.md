@@ -3,15 +3,15 @@ layout: tutorial_hands_on
 
 title: Text-Mining articles with GROBID
 level: Introductory
-draft: true
+draft: false
 questions:
   - What is GROBID?
   - How to get started with GROBID in Galaxy?
 objectives:
   - Log in to Galaxy
   - Upload files to the platform
-  - Use GROBID to extract information from publications
-time_estimation: 1H
+  - Use GROBID and GROBID DataStet to extract information from publications
+time_estimation: 30M
 key_points:
   - You can use GROBID from within Galaxy to mine text.
 tags:
@@ -121,41 +121,41 @@ Your "History" is on the panel on the right. It is a record of the actions you h
 There are many ways to get data into Galaxy.
 The "Activity Bar" is located on the leftmost part of the interface. It shows you various options.
 
-For this tutorial, we suggest you use a scientific article of your choice. Make sure that the article provider allows text mining before you take the next steps.
+For this tutorial, we suggest you use a scientific article of your choice. 
+Make sure that the article provider allows text mining before you take the next steps.
 
-> <hands-on-title>Upload a file</hands-on-title>
-> 1. At the top of the **Activity Bar**, click the {% icon galaxy-upload %} **Upload** activity
->
->    ![upload data button shown in the galaxy interface]({% link topics/introduction/images/upload-data.png %})
->
->    This brings up a box:
->
->    ![the Galaxy upload dialogue, the 'regular' tab is active with a large textarea to paste subsequent URL]({% link topics/introduction/images/upload-box.png %})
->
-> 3. Click **Paste/Fetch data**
-> 4. Paste the file addresses you want to upload here.
-> 5. Click **Start**
-> 6. Click **Close**
-{: .hands_on}
+You can, for example, import files via link:
 
+{% snippet faqs/galaxy/datasets_import_via_link.md %}
 
-Your uploaded file is now in your current history.
+Or directly upload local files:
+
+{% snippet faqs/galaxy/datasets_upload.md %}
+
+If you want to use many files, you can also use FTP:
+
+{% snippet faqs/galaxy/datasets_upload_ftp.md %}
+
+Additionally, you can also directly import files from repositories from within Galaxy:
+
+{% snippet faqs/galaxy/datasets_import_from_remote_files.md %}
+
+No matter what option you choose, the files you selected show up in your current history.
 When the file has been uploaded to Galaxy, it will turn green.
 
 > <comment-title></comment-title>
-> After this, you will see your first history item (called a "dataset") in Galaxy's right panel. It will go through
+> You will see your first history item (called a "dataset") in Galaxy's right panel. It will go through
 > the grey (preparing/queued) and yellow (running) states to become green (success). If the queue is very long, it might take some time to get green.
 >
 {: .comment}
 
-Once your dataset is green, we can continue. 
+Once the dataset is green, we can continue. 
 
 Your dataset has a different colour? Find out what it means here:
 
 {% snippet faqs/galaxy/histories_dataset_colors.md %}
 
-The contents of the file will be displayed in the central Galaxy panel. If the dataset is large, you will see a warning message which explains that only the first megabyte is shown.
-Let's take a look.
+Let's take a look at the file.
 
 > <hands-on-title>View the text files content</hands-on-title>
 > 1. Click the {% icon galaxy-eye %} (eye) icon next to the dataset name to look at the file content.
@@ -164,7 +164,7 @@ Let's take a look.
 >
 > 2. Check the datatype - is it **PDF**? Then you are all set. Otherwise, adapt the datatype.
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
+>    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="PDF" %}
 >
 {: .hands_on}
 
@@ -191,19 +191,22 @@ Once your article is ready, we can run GROBID on it.
 # Run GROBID on Galaxy
 
 Navigate to the activity bar on the left-hand side and click on {% icon tool %} tools. Enter **GROBID** in the search bar.
-Click on the search result {% tool [GROBID extract](toolshed.g2.bx.psu.edu/repos/iuc/grobid_grobid/grobid_grobid/0.9.0+galaxy0) %} (or this link) to see the tool.
+Click on the search result {% tool [GROBID](toolshed.g2.bx.psu.edu/repos/iuc/grobid_grobid/grobid_grobid/0.9.1+galaxy0) %} (not GROBID DataStet) to see the tool.
 
 Now, you can select how to process your PDF or PDFs. 
 
 > <hands-on-title>Processing files with GROBID</hands-on-title>
-> 1. Click on the dropdown menu to select **Scientific article PDF to TEI**
+> 1. For **Document processing mode** select **Scientific article PDF to TEI**
 >
-> 2. Scientific article PDF: Select the article or articles you want to process. You can select single datasets, multiple datasets and a Dataset collection.
+> 2. **Scientific article PDFs:** Select the article or articles you want to process. You can select single files, multiple files and a Dataset collection.
 >     You can use the dropdown menu or drag and drop them from your history on the right-hand side.
->     ![Screenshot of GROBID with tool parameters filled]({% link topics/digital-humanities/images/grobid.png %})
 >
-> 3. Optionally, you can click on **Advanced options** to further specify your output.
->    
+>    {% snippet faqs/galaxy/tools_select_collection.md %}
+>
+> 3. For scientific article PDFs, you can additionally click on **Full-text options** to further specify your output.
+>    Check the tool help for more details.
+>
+>    {% snippet faqs/galaxy/tools_help.md %}
 >
 > 4. Once you are done, click on the {% icon workflow-run %} **Run Tool** button at the top or bottom of the tool to run it.
 >
@@ -214,7 +217,7 @@ It will create a new dataset in your history, on top of your upload.
 The dataset will go through the grey (preparing/queued) and yellow (running) states to become green (success). 
 
 Once it is green, you can click on the  {% icon galaxy-eye %} (eye) icon next to the dataset name to look at the file content.
-In this example, we chose to convert the article to TEI.
+In this example, we convert the article to TEI.
 
 > <comment-title>What is TEI?</comment-title>
 > TEI, or the **T**ext **E**ncoding **I**nitiative is an international project to develop guidelines for "machine-actionable cultural heritage texts."
@@ -224,7 +227,7 @@ In this example, we chose to convert the article to TEI.
 
 The output of your file is an annotated TEI file.
 
-Should you notice that you made a mistake or selected the wrong input file or output format, do not worry.
+Should you notice that you forgot to select a further option, do not worry.
 It is easy to re-run jobs in Galaxy:
 
 {% snippet faqs/galaxy/tools_rerun.md %}
@@ -233,23 +236,22 @@ This allows you to see exactly which parameters you used when you ran the job be
 Make your changes, then click **Run Tool**.
 This creates a new dataset with updated parameters.
 
-In the next step, we want to extract the datasets mentioned in the scientific articles. 
-We will use GROBID DataStet to achieve this:
-Navigate to the activity bar on the left-hand side once more and click on {% icon tool %} tools. Enter **GROBID** in the search bar.
-Click on the search result {% tool [GROBID DataStet](toolshed.g2.bx.psu.edu/repos/iuc/grobid_dataset_annotate/grobid_dataset_annotate/0.8.1+galaxy0) %} (or this link).
+In the next step, we will extract the datasets mentioned in the scientific articles. 
+We will use GROBID DataStet to achieve this.
+
+# Extract metioned datasets
+
+Navigate to the activity bar on the left-hand side once more and click on {% icon tool %} tools. 
+Enter **GROBID** in the search bar.
+Click on the search result {% tool [GROBID DataStet](toolshed.g2.bx.psu.edu/repos/iuc/grobid_dataset_annotate/grobid_dataset_annotate/0.8.1+galaxy1) %}.
 
 > <hands-on-title>Using GROBID DataStet</hands-on-title>
-> 1. Scientific article PDF or TEI XML: Select the TEI output you created earlier. 
+> 1. **Input Format**: Select **TEI XML**.
+> 2. **Scientific article TEI XML files** select the TEI file created usind GROBID in the last step.
 >    If you have not renamed it, it will be called **GROBID on dataset** or something similar.
->
-> 2. Output format: Select **Enriched TEI XML** in the dropdown menu.
->     ![Screenshot of GROBID  Datastet with tool parameters filled]({% link topics/digital-humanities/images/datastet.png %}) 
->
 > 3. Click on the {% icon workflow-run %} **Run Tool** button at the top or bottom of the tool to run it.
 >
 {: .hands_on}
-
-{% snippet faqs/galaxy/tools_help.md %}
 
 The job starts running. Once it turns green, it is ready for you to inspect.
 Click on the {% icon galaxy-eye %} (eye) icon next to the dataset name to look at the new file's content.
@@ -257,4 +259,4 @@ The result is an enriched TEI XML file.
 Depending on your needs, you may already be finished or want to use additional tools to achieve your goals.
 You could now extract specific lines from this (and all the other created TEI files) by using {% tool [Select lines that match an expression](Grep1) %} or use different tools to achieve your goal.
 
-Give it a try and see how Grobid can help you mine your articles!
+Give it a try and see how GROBID can help you mine your articles!
