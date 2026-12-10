@@ -112,7 +112,6 @@ The following example file matches the above criteria and will be used in the ne
 >    https://zenodo.org/records/21371207/files/the_fox_and_the_grapes.zip
 >    ```
 >
->
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
 >    {% snippet faqs/galaxy/datasets_import_from_data_library.md %}
@@ -120,7 +119,6 @@ The following example file matches the above criteria and will be used in the ne
 > 3. Rename the datasets to a more meaningful name (optional):
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
->
 >
 >    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
 >
@@ -148,7 +146,7 @@ in our dictionary. MFA offers the Find OOVs (out-of-vocabulary words) tool to do
 > 2. **Rename** {% icon galaxy-pencil %} the output file to `oovs_found` for clarity.
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="oovs_found" %}
-
+>
 >    > <comment-title> Check the OOVs </comment-title>
 >    >
 >    > Double-check the OOVs found file and make sure that none of the OOVs are typos. To do so, click on the {% icon galaxy-eye %} icon next to the dataset name to look at the file. If you do find a typo, you must correct this in the transcription and rerun the previous steps.
@@ -187,6 +185,7 @@ Now we can generate pronunciations for each of the out-of-vocabulary words using
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="generated_pronunciations_oovs" %}
 >
 > **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
@@ -235,8 +234,8 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}
-
 >
 > **Expected output:** A merged dictionary file (single file, not a .zip) containing all entries from the built-in English US ARPA dictionary plus your newly generated pronunciations for OOV words. This is the complete dictionary your audio will be aligned against.
 >
@@ -270,6 +269,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
@@ -286,6 +286,7 @@ To see the output files, we need to unzip the output .zip file.
 >
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid" %}
 >
 {: .hands_on}
@@ -319,8 +320,9 @@ To see the output files, we need to unzip the output .zip file.
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
->    
+>
 {: .hands_on}
 
 
