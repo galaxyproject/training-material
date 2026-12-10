@@ -8,14 +8,13 @@ questions:
   - "How to find variable sites in diploid genomes?"
 objectives:
   - "Identification of genetic variations using variant calling"
-time_estimation: "3h"
+time_estimation: "1h"
 key_points:
   - "Variants versus Genotypes"
   - "Bayesian approach to variant calling"
   - "Freebayes calls variant using haplotype windows"
   - "SNPEff allows functional annotation of variants"
   - "Gemini is a flexible system for analyzing variation patterns"
-#TODO: please check contribution roles roles below and remove this line if done
 contributions:
   authorship:
     - nekrut
@@ -145,7 +144,7 @@ This makes it highly unlikely that **AA** is a true genotype of this individual.
 
 ## Calling with FreeBayes
 
-{% tool [FreeBayes](https://github.com/ekg/freebayes) %} is an open source variant caller that has been battle-tested by the 1000 Genomes community and is extensively used today (also see [bcbio](https://bcbio.wordpress.com/)). It has a number of features that simplify variant discovery workflows. These include (from FreeBayes github page):
+[FreeBayes](https://github.com/ekg/freebayes) is an open source variant caller that has been battle-tested by the 1000 Genomes community and is extensively used today (also see [bcbio](https://bcbio.wordpress.com/)). It has a number of features that simplify variant discovery workflows. These include (from FreeBayes github page):
 
 - **Indel realignment is accomplished internally** using a read-independent method, and issues resulting from discordant alignments are dramatically reduced through the direct detection of haplotypes
 - **The need for base quality recalibration is avoided** through the direct detection of haplotypes. Sequencing platform errors tend to cluster (e.g. at the ends of reads), and generate unique, non-repeating haplotypes at a given locus
@@ -219,7 +218,7 @@ This will produce a dataset in [VCF](http://www.1000genomes.org/wiki/Analysis/va
 
 # Annotating variants with SnpEff
 
-At this point we are ready to begin annotating variants using {% tool [SnpEff](http://snpeff.sourceforge.net/SnpEff.html) %}. {% tool SnpEff %} "*...annotates and predicts the effects of variants on genes (such as amino acid changes)...*" and so is critical for functional interpretation of variation data.
+At this point we are ready to begin annotating variants using [SnpEff](http://snpeff.sourceforge.net/SnpEff.html). {% tool SnpEff %} "*...annotates and predicts the effects of variants on genes (such as amino acid changes)...*" and so is critical for functional interpretation of variation data.
 
 > <hands-on-title>Annotating variants</hands-on-title>
 > 1. {% tool [SnpEff eff](toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff/5.2+galaxy0) %} with:
@@ -364,11 +363,11 @@ Let's look at some examples.
 
 ## Going further
 
-This short tutorial should give you an overall idea on how generate variant data in Galaxy and process it with GEMINI. Yet there is much more to learn. Below we list GEMINI tutorials and links to Galaxy libraries with relevant data:
+This short tutorial should give you an overall idea on how generate variant data in Galaxy and process it with {% tool GEMINI %}. Yet there is much more to learn. Below we list {% tool GEMINI %} tutorials and links to Galaxy libraries with relevant data:
 
 | Tutorial | PDF | Galaxy library | Galaxy history |
 |:---------|:---:|:--------------:|:--------------:|
-| Introduction | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Intro-To-Gemini.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F0283ca691a41c352) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-introduction) |
+| Introduction | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Intro-To-Gemini.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F0283ca691a41c352) | [{% icon galaxy-history %}](https://usegalaxy.org/u/aun1/h/gemini-introduction) |
 | Identifying *de novo* mutations underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-DeNovo-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F775008f45cbbf010) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-de-novo-mutations) |
 | Identifying autosomal recessive variants underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-Recessive-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F35b262f5ac8aa63a) | [{% icon galaxy-history %}](https://usegalaxy.org/u/aun1/h/gemini-autosomal-recessive) |
 | Identifying autosomal dominant variants underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-Dominant-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F1c4722ad56892a31) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-autosomal-dominant ) |
