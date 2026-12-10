@@ -5,13 +5,13 @@ contributions:
   funding: [spatial2galaxy]
 tags: [gtn, new tutorial, single-cell, spatial-transcriptomics, xenium, visium, new-section, spatial2galaxy]
 layout: news
-cover: "news/images/2026-12-07-spatial-transcriptomics.png"
+cover: "shared/images/logos/spatial2galaxy.png"
 coveralt: "New Visium and Xenium tutorials for the new Spatial Transcriptomics section"
 ---
 
 🚀 The Spatial2Galaxy contributions are now in the GTN! 🎉🎉
 
-![Spatial2Galaxy]({% link shared/images/logos/spatial2galaxy.png %} "Spatial2Galaxy: There is no Galaxy without Space")
+![New Visium and Xenium tutorials for the new Spatial Transcriptomics section]({% link news/images/2026-12-07-spatial-transcriptomics.png %} "New Visium and Xenium tutorials for the new Spatial Transcriptomics section")
 
 The [Spatial2Galaxy project](https://elixir-europe.org/how-we-work/scientific-programme/science/cmr/spatial2) aims to support researchers in the spatial transcriptomics field with Galaxy tools, workflows and training materials, providing insights and guidance on performing spatial transcriptomics analysis in Galaxy.
 
