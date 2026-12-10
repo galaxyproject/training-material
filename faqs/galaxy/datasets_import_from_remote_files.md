@@ -3,7 +3,7 @@ title: Importing data from repositories
 area: data upload
 box_type: tip
 layout: faq
-contributors: [bebatut,shiltemann,nsoranzo,hexylena,wm75,Quickbeasts51429,Schn-Da]
+contributors: [bebatut,shiltemann,nsoranzo,hexylena,wm75,Quickbeasts51429,Sch-Da]
 ---
 
 
