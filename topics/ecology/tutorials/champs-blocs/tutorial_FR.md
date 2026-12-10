@@ -158,7 +158,7 @@ Basé sur la proportion de blocs « tournés » et « non tournés », cet indic
 {: .tip}
 
 
-## **IVR**
+## IVR
 
 Rendez-vous sur le formulaire de l'outil **IVR**
 
@@ -200,7 +200,7 @@ Rendez-vous sur le formulaire de l'outil **IVR**
 
 # Calcul du coefficient de dissimilarité pour chaque site
 
-## **Dissimilarité**
+## Dissimilarité
 Nettoyez vos données, puis calculez le coefficient de dissimilarité.
 Utiliser l'outil {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %}
 
