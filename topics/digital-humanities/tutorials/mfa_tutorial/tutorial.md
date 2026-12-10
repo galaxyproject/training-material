@@ -118,6 +118,7 @@ The following example file matches the above criteria and will be used in the ne
 >    {% snippet faqs/galaxy/datasets_import_from_data_library.md %}
 >
 > 3. Rename the datasets to a more meaningful name (optional):
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
 >
 >
