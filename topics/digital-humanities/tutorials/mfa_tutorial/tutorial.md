@@ -332,7 +332,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >    > <comment-title> Output options </comment-title>
 >    >
 >    > New-fave can save the extracted measurements in several formats. Each format represents the formant information in a different way:
->    > 1. tracks: formant measurements sampled across the duration of each vowel, producing a vowel track, typcially used when examining the trajectory of a vowel.
+>    > 1. tracks: formant measurements sampled across the duration of each vowel, producing a vowel track, typically used when examining the trajectory of a vowel.
 >    > 2. points: formant measurements taken at specific points within each vowel duration, typcially used when a single measurement is needed to represent a vowel.
 >    > 3. param: smoothed formant trajectories represented using Discrete Cosine Transform (DCT) parameters
 >    > 4. log param: DCT parameters calculated from the log-transformed formant values.
