@@ -121,7 +121,7 @@ We will look at the quality of the nanopore reads.
 {: .question}
 
 *Optional further steps:*
-* Find out the quality of your reads using other tools such as fastp or FastQC.
+* Find out the quality of your reads using other tools such as fastp, FastQC or Falco.
 * To visualize base quality using emoji you can also use FASTQE.
 * Run FASTQE for the illumina reads. In the output, look at the mean values (the middle row)
 * Repeat FASTQE for the nanopore reads. In the tool settings, increase the maximum read length to 30000.
