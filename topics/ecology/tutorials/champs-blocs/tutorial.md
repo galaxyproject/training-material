@@ -152,10 +152,17 @@ Now let's focus on our workflow on boulder field ecological state
 > - The *ID Fiche* given to the new sorties (from 9000001) changes at each run. The ESTAMP label of the fiche is kept in the *libellé sortie* column.
 {: .details}
 
-> <tip-title>Run the whole analysis at once</tip-title>
-> The steps below are also available as a workflow, which takes the six files and runs the three tools:
-> {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
-{: .tip}
+> <hands-on-title>Run the whole analysis at once</hands-on-title>
+>
+> The steps below are also available as a workflow, which takes the six files and runs the three tools.
+>
+> 1. **Import the workflow** into Galaxy:
+>
+>    {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
+>
+> 2. Run it on your six ESTAMP files.
+>
+{: .hands_on}
 
 
 # Computing the Visual Boulder turning Indicator for each site

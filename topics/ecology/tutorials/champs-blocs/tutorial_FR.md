@@ -139,10 +139,17 @@ Concentrons-nous maintenant sur notre workflows d'analyse sur l'état écologiqu
 > - L'*ID Fiche* attribué aux nouvelles sorties (à partir de 9000001) change à chaque lancement. Le libellé ESTAMP de la fiche est conservé dans la colonne *libellé sortie*.
 {: .details}
 
-> <tip-title>Lancer toute l'analyse d'un coup</tip-title>
-> Les étapes ci-dessous sont aussi disponibles sous forme de workflow, qui prend les six fichiers et lance les trois outils :
-> {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
-{: .tip}
+> <hands-on-title>Lancer toute l'analyse d'un coup</hands-on-title>
+>
+> Les étapes ci-dessous sont aussi disponibles sous forme de workflow, qui prend les six fichiers et lance les trois outils.
+>
+> 1. **Importer le workflow** dans Galaxy :
+>
+>    {% snippet faqs/galaxy/workflows_run_trs.md path="topics/ecology/tutorials/champs-blocs/workflows/main_workflow.ga" title="Champs blocs indicators" %}
+>
+> 2. Le lancer sur vos six fichiers ESTAMP.
+>
+{: .hands_on}
 
 
 # Calcul de l'indicateur visuel de retournement de blocs pour chaque site
