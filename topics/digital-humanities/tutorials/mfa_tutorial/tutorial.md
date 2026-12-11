@@ -260,7 +260,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >
 > 2. Rename the output file for clarity:
 >
->    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid" %}
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
 >
