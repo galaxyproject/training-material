@@ -83,8 +83,6 @@ for the extension (e.g. .wav or .TextGrid). It is helpful to have the speaker ID
 prefix to the filename (e.g. JW_interview.wav, JW_interview.TextGrid), then you
 can instruct the aligner to use the corresponding number of characters (2 in the previous example) as the speaker information. This speaker ID will be retained in the output, allowing you to later identify and analyze speech patterns by speaker.
 
-These should then be compressed into one .zip file to be uploaded into Galaxy.
-
 ## Data Validation Checklist
 
 Before uploading, verify your files meet these requirements:
@@ -113,11 +111,6 @@ The following example file matches the above criteria and will be used in the ne
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
 >    {% snippet faqs/galaxy/datasets_import_from_data_library.md %}
->
-> 3. Rename the datasets to a more meaningful name (optional):
->
->    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
->
 >
 {: .hands_on}
 
@@ -260,7 +253,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
 >        - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
 >        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_Grapes.TextGrid` (Input dataset)
->    - *"Dictionary Source"*: `Upload from History`
+>    - *"Dictionary Source"*: `Upload from History (if you did not have any OOVs select built-in dictionary)`
 >        - {% icon param-file %} *"Dictionary File"*: `updated_dictionary_english_us` (output of **MFA Merge** {% icon tool %})
 >    - *"Acoustic Model Source"*: `Use a built-in MFA Model`
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
