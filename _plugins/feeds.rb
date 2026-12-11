@@ -123,6 +123,10 @@ end
 
 def generate_topic_feeds(site, topic, bucket)
   mats = bucket.select { |x| x[3].include?(topic) }
+  if mats.empty?
+    return
+  end
+
   feed_path = File.join(site.dest, 'topics', topic, 'feed.xml')
   Jekyll.logger.info "[GTN/Feeds] Generating feed for #{topic} (#{mats.length} items)"
 
