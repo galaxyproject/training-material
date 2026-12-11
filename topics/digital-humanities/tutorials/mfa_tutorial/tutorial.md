@@ -2,7 +2,7 @@
 layout: tutorial_hands_on
 title: Phonetic research using MFA, Praat, and new-fave
 level: Introductory
-zenodo_link: 'https://zenodo.org/record/2491726'
+zenodo_link: 'https://zenodo.org/records/2491726'
 questions:
   - What is forced alignment, and how can the Montreal Forced Aligner (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
@@ -46,9 +46,6 @@ into four sounds: F AA K S or /f ɑː k s/ (depending on whether you use ARPAbet
 each sound is given a precise time boundary to match it to the corresponding sound in the audio file.
 Each sound can then be analyzed individually without the need for lengthy manual segmentation. For example, researchers can then
 measure and compare each pronunciation of a certain sound in very little time.
-
-To achieve this, MFA has acoustic models and pronunciation dictionaries for numerous languages,
-which can be selected in Galaxy.
 
 To achieve this, MFA has built-in acoustic models and pronunciation dictionaries for numerous languages,
 which can be selected in Galaxy. MFA outputs an aligned TextGrid, which is then used for the input of new-fave along
@@ -120,7 +117,6 @@ The following example file matches the above criteria and will be used in the ne
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
 >
 {: .hands_on}
 
