@@ -226,7 +226,7 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >        - *"Select Dictionary"*: `English Us (ARPA)`
 >    - In *"Dictionary to add"*:
 >        - {% icon param-repeat %} *"Insert Dictionary to add"*
->            - {% icon param-file %} *"MFA dictionary"*: `corrected_pronunciations_oovs` (Corrected output of **MFA G2P** {% icon tool %})
+>            - {% icon param-file %} *"MFA dictionary"*: `corrected_oov_pronunciations` (Corrected output of **MFA G2P** {% icon tool %})
 >
 >
 > 2. Rename the output file for clarity:
