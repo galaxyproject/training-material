@@ -302,7 +302,7 @@ To see the output files, we need to unzip the output .zip file.
 >    > 4. Minor misalignment is normal, but if you have more serious or widespread errors, check your transcription or OOVs. Typos, for example, can lead to incorrect alignments.
 >    > 5. Ensure you save the results in the outputs directory, then close Praat via Praat -> Quit Praat in Praat.
 >    > ![Screenshot of how to save files and quit Praat](images/praat_save_and_quit.png)
->    > Then shut down praat by clicking on the red button.
+>    > Then shut down Praat by clicking on the red button.
 >    > ![Screenshot of shutting down Praat](images/praat_stop.png)
 >    > The container finishes and Galaxy collects the saved files into a collection. Closing the browser tab leaves the desktop running.
 >    >
