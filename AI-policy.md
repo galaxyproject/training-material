@@ -10,13 +10,18 @@ contributions:
 ---
 
 
+## The TL;DR
+
+It is ok to use generative AI for the technical parts of the GTN, but not to directly generate teaching content.
+**Rule of thumb:** whenever you are directly communicating to the learner, you should use your own words.
+
 ## Rules
 
 - It is **not permitted** to use generative AI to:
-  - create GTN content (tutorials, news posts, events, learning pathways, images, and any other user-facing content)
+  - create GTN teaching content (tutorials, news posts, events, learning pathways, images, and any other user-facing content)
   - communicate about your contribution (GitHub PR descriptions, comments, issues, reviews, chat messages, etc)
 
-- LLMs **may be used** to answer questions, analyze, distill, refine, check, suggest, review.
+- LLMs **may be used** to fix technical issues, answer questions, analyze, distill, refine, check, suggest, review.
   - However, we encourage contributors to avoid them in favour of [existing documentation](https://training.galaxyproject.org/training-material/topics/contributing/) and our [chat forum](https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im).
   - All GTN content and all communication must be in **your own words**.
 
