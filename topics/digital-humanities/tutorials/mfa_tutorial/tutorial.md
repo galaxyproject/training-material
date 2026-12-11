@@ -106,7 +106,8 @@ The following example file matches the above criteria and will be used in the ne
 >     -> `{{ page.title }}`):
 >
 >    ```
->    https://zenodo.org/records/21371207/files/the_fox_and_the_grapes.zip
+>    https://zenodo.org/records/24971726/files/the_fox_and_the_grapes.wav
+>    https://zenodo.org/records/24971726/files/the_fox_and_the_grapes.TextGrid
 >    ```
 >
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
