@@ -315,6 +315,7 @@ To see the output files, we need to unzip the output .zip file.
 >    >
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
+>
 > 2. Rename the output file for clarity:
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
