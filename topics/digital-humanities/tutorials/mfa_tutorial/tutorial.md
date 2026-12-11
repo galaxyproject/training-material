@@ -252,7 +252,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 > 1. {% tool [MFA Align](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_align/mfa_align/3.4.2+0) %} with the following parameters:
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
 >        - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
->        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_Grapes.TextGrid` (Input dataset)
+>        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_grapes.TextGrid` (Input dataset)
 >    - *"Dictionary Source"*: `Upload from History (if you did not have any OOVs select built-in dictionary)`
 >        - {% icon param-file %} *"Dictionary File"*: `updated_dictionary_english_us` (output of **MFA Merge** {% icon tool %})
 >    - *"Acoustic Model Source"*: `Use a built-in MFA Model`
@@ -260,7 +260,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >
 > 2. Rename the output file for clarity:
 >
->    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid" %}
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
 >
@@ -326,7 +326,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >
 > 1. {% tool [Vowel formant extraction](toolshed.g2.bx.psu.edu/repos/bgruening/new_fave_extract/new_fave_extract/1.3.0+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Audio input"*: `the_fox_and_the_grapes.wav` (Input dataset)
->    - {% icon param-file %} *"Aligned TextGrid, output from Praat after verification (if you skipp Praat take the output from MFA)"*: `aligned_textgrid_reviewed` (output of **Praat** {% icon tool %})
+>    - {% icon param-file %} *"Aligned TextGrid, output from Praat after verification (if you skip Praat use the aligned_textgrid from unzip)"*: `aligned_textgrid_reviewed` (output of **Praat** {% icon tool %})
 >
 >
 >    > <comment-title> Output options </comment-title>
