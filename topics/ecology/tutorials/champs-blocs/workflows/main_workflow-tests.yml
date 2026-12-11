@@ -1,0 +1,45 @@
+- doc: Boulder field indicators from the ESTAMP V2 export of 2026-12-02 (observer names and comments removed), drafts left out
+  job:
+    export.csv:
+      class: File
+      path: test-data/export.csv
+      filetype: csv
+    bloc_Q1.csv:
+      class: File
+      path: test-data/bloc_Q1.csv
+      filetype: csv
+    bloc_Q2.csv:
+      class: File
+      path: test-data/bloc_Q2.csv
+      filetype: csv
+    bloc_Q3.csv:
+      class: File
+      path: test-data/bloc_Q3.csv
+      filetype: csv
+    bloc_Q4.csv:
+      class: File
+      path: test-data/bloc_Q4.csv
+      filetype: csv
+    bloc_Q5.csv:
+      class: File
+      path: test-data/bloc_Q5.csv
+      filetype: csv
+    Include draft fiches: false
+    Last year of the data: 2026
+  outputs:
+    IVR Rdata:
+      asserts:
+        has_size:
+          min: 1000
+    Clean Rdata:
+      asserts:
+        has_size:
+          min: 100000
+    Diversity indices:
+      asserts:
+        has_n_columns:
+          n: 20
+        has_text:
+          text: ORNE_LucSurMer
+        has_text_matching:
+          expression: "EGMP_[A-Za-z]+\\.2026"
