@@ -98,7 +98,7 @@ Now let's focus on our workflow on boulder field ecological state
    - **Type de suivi** = `champs de blocs`
    - **Protocole** = `Suivi IVR+QECB national`
 
-   The other filters are optional: use them for work on specific territories or periods.
+   The other filters are optional: use them to work on specific territories or periods.
 3. Run the search, then the extraction: you get a zip archive with your files, to save on your computer.
 4. Unzip it. The folder holds 7 .csv files:
    - export.csv
@@ -145,13 +145,15 @@ Now let's focus on our workflow on boulder field ecological state
 
 > <details-title>What happens to the ESTAMP export</details-title>
 >
-> The IVR and Dissimilarity tools first convert the export to the format of the former ESTAMP export, then add it after the ESTAMP history embedded in the tools (sorties up to March 2023). The indicators therefore cover the whole series since 2014.
+> The IVR and Dissimilarity tools first convert the export to the format of the former ESTAMP export, then add it after the ESTAMP history embedded in the tools (field surveys up to March 2023). The indicators therefore cover the whole series since 2014.
 >
-> - Sorties of the export already in the embedded history (same site and date) are not added twice.
-> - Draft fiches are left out, unless *"Include draft fiches"* is checked.
-> - Sorties without habitat, extra fiches for the same habitat and date (the most complete one is kept) and blocks whose number cannot be converted are left out.
+> In ESTAMP, a *sortie* is a field survey of one site on one date, and a *fiche* is the field record filled in for it.
+>
+> - Field surveys of the export already in the embedded history (same site and date) are not added twice.
+> - Draft records are left out, unless *"Include draft fiches"* (draft records) is checked.
+> - Field surveys without habitat, extra records for the same habitat and date (the most complete one is kept) and blocks whose number cannot be converted are left out.
 > - The list of what was left out or repaired is in the job standard error: click on an output, then on {% icon details %} *Dataset details*, then on *Tool Standard Error*.
-> - The *ID Fiche* given to the new sorties (from 9000001) changes at each run. The ESTAMP label of the fiche is kept in the *libellé sortie* column.
+> - The record identifier (*ID Fiche* column) given to the new field surveys (from 9000001) changes at each run. The ESTAMP label of the record is kept in the *libellé sortie* column.
 {: .details}
 
 > <hands-on-title>Run the whole analysis at once</hands-on-title>
@@ -190,7 +192,7 @@ Go on the tool **IVR**
 >    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`
 >        - {% icon param-file %} *"ESTAMP V2 export.csv"*: `export.csv`
 >        - {% icon param-file %} *"ESTAMP V2 bloc_Q1.csv"* to *"ESTAMP V2 bloc_Q5.csv"*: `bloc_Q1.csv` to `bloc_Q5.csv`
->        - {% icon param-check %} *"Include draft fiches"*: `No`
+>        - {% icon param-check %} *"Include draft fiches"* (draft records): `No`
 >        - {% icon param-select %} *"Field separator of the CSV files"*: `Detect from the header line`
 >
 > 2. Press **Run Tool** (it can take some minutes to process it's normal if you have to wait a bit especially if your internet connection is weak)
@@ -233,7 +235,7 @@ Get the {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/c
 > 1. {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0) %} with the following parameters:
 >    - {% icon param-select %} *"Input data format"*: `ESTAMP V2 export (export.csv + bloc_Q1 to bloc_Q5)`, with the same files and options as for IVR
 >    - {% icon param-select %} *"Quality scale of the plots per site"*: `Reference scale`
->    - {% icon param-text %} *"Last year of the data"*: the year of your last sortie, for instance `2026`
+>    - {% icon param-text %} *"Last year of the data"*: the year of your last field survey, for instance `2026`
 >
 >    > <comment-title>Quality scale</comment-title>
 >    > The *Reference scale* uses the fixed thresholds of the reference series, so the colours of the plots keep the same meaning from one run to the next. *Computed from the data* recomputes the thresholds from the quartiles of the data given: they change when data are added.
@@ -259,7 +261,7 @@ Get the {% tool [Dissimilarity](toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/c
 {: .hands_on}
 
 > <comment-title>Serpules and spirorbes</comment-title>
-> The recorded abundance of serpules and spirorbes is used; when it is empty, it is computed from the five sub-counts. In the national protocol (ESTAMP V2) these species are recorded as a cover percentage, not a count, so they weigh less in the dissimilarity of the sorties made since 2023.
+> The recorded abundance of serpules and spirorbes is used; when it is empty, it is computed from the five sub-counts. In the national protocol (ESTAMP V2) these species are recorded as a cover percentage, not a count, so they weigh less in the dissimilarity of the field surveys made since 2023.
 {: .comment}
 
 ## Diversity indicators
