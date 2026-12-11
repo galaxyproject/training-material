@@ -52,7 +52,7 @@ end
 def update_tutorial(path, zenodo_id)
   # Edit the yaml header of the markdown file to update the ID
   contents = File.read(path)
-  contents.gsub!(/^zenodo_link:.*/, "zenodo_link: 'https://zenodo.org/record/#{zenodo_id}'")
+  contents.gsub!(/^zenodo_link:.*/, "zenodo_link: 'https://zenodo.org/records/#{zenodo_id}'")
   File.write(path, contents)
 end
 
@@ -77,8 +77,8 @@ def update_data_library(path, topic, tutorial, zenodo_record)
     # Example:
     # https://zenodo.org/api/records/10870107/files/elem_s2_r1.fq.gz/content
     # Needs to be
-    # https://zenodo.org/record/10870107/files/elem_s2_r1.fq.gz
-    real_link = f['links']['self'].sub(%r{/content$}, '').sub('/api/records/', '/record/')
+    # https://zenodo.org/records/10870107/files/elem_s2_r1.fq.gz
+    real_link = f['links']['self'].sub(%r{/content$}, '').sub('/api/records/', '/records/')
     # puts "Processing file: #{f['type']} #{f['links']['self']} => #{ext}"
     # puts "#{unofficial_extension} => #{@SHARED_DATATYPES.fetch(unofficial_extension, nil)}"
     # puts "#{official_extension} => #{@SHARED_DATATYPES.fetch(official_extension, nil)}"
