@@ -283,7 +283,7 @@ To see the output files, we need to unzip the output .zip file.
 {: .hands_on}
 
 
-## Verify alignments with Praat
+# Verify alignments with Praat
 
 > <hands-on-title> Verify the phone boundaries </hands-on-title>
 > Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
@@ -317,7 +317,7 @@ To see the output files, we need to unzip the output .zip file.
 {: .hands_on}
 
 
-## Extract the vowel formant measurements with new-fave
+# Extract the vowel formant measurements with new-fave
 
 Now that the audio has been aligned with the transcription, we can use new-fave to identify the vowel intervals in the alignment and extract their formant measurements from the audio.
 
