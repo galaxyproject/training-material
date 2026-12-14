@@ -25,7 +25,7 @@ It is ok to use generative AI for the technical parts of the GTN, but not to dir
   - However, we encourage contributors to avoid them in favour of [existing documentation](https://training.galaxyproject.org/training-material/topics/contributing/) and our [chat forum](https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im).
   - All GTN content and all communication must be in **your own words**.
 
-- For contributions to the **codebase** (e.g. `bin`, `_plugins`) you may be *assisted* by generative AI, under the following conditions:
+- For contributions to the **technical framework** (e.g. `bin`, `_plugins`) you may be *assisted* by generative AI, under the following conditions:
   - You must **understand and take responsibility** for every line of code in your contribution.
   - You must be able to **answer technical questions in review** and make any requested changes.
   - You must **disclose and describe** the use of generative AI in your PR description.
@@ -33,7 +33,7 @@ It is ok to use generative AI for the technical parts of the GTN, but not to dir
   - You must write the PR/issue descriptions and any other (GitHub) communications yourself.
   - See the [FAQ](#why-a-technical-codebase-exception) for rationale
 
-- Some parts of the GTN codebase are a mix of technical framework and user-facing content (e.g. _layouts folder).
+- Some parts of the GTN are a mix of technical framework and user-facing content (e.g. _layouts folder, faqs, and even tutorials).
   - Please use your best judgment to adhere to the spirit of this policy when editing these files; i.e. any time you are teaching or communicating with learners it should be in your own words, technical updates may be AI assisted under the conditions outlined above.
   - If in doubt, please contact us on [Matrix](https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im) to discuss your planned contribution with us
 
