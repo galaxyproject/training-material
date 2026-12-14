@@ -96,6 +96,7 @@ If you are using this tutorial with your own data, please verify your files meet
 The following example files match the above criteria and will be used in the next steps.
 
 ## Uploading the data
+
 > <hands-on-title> Data Upload </hands-on-title>
 >
 > 1. Create a new history for this tutorial
