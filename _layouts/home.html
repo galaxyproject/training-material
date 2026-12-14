@@ -90,7 +90,7 @@ layout: base
                     {% assign topic = site.data[topic_name] %}
                     {% if topic.type == "use" %}
                     {% if topic.name != "introduction" %}
-                    {% if topic.topic_type != "technology" %}
+                    {% if topic.topic_type != "technology" and topic.topic_type != 'communities' %}
                     {% if topic.draft != true or jekyll.environment != "production" %}
                     <tr>
                         {% assign tutorial_number = site | topic_filter_tutorial_count:topic.name %}
