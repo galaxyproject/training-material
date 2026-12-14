@@ -20,13 +20,13 @@ funding:
 
 title: "Spatial transcriptomics from novice to expert"
 description: | 
-This learning path aims to guide you through spatial transcriptomics analysis in Galaxy, starting with the basics of how to use Galaxy then into gene expression analysis and finally covers spatial transcriptomics different techniques. 
+  This learning path aims to guide you through spatial transcriptomics analysis in Galaxy, starting with the basics of how to use Galaxy then into gene expression analysis and finally covers spatial transcriptomics different techniques. 
 
-You will learn how to analyse data from imaging-based and sequencing-based spatial transcriptomics technologies and interpret gene expression in the context of tissue organisation. 
+  You will learn how to analyse data from imaging-based and sequencing-based spatial transcriptomics technologies and interpret gene expression in the context of tissue organisation. 
 
-The learning pathway will be expanded as new tutorials become available, with the aim of covering a wider range of spatial transcriptomics technologies and analytical methods. 
+  The learning pathway will be expanded as new tutorials become available, with the aim of covering a wider range of spatial transcriptomics technologies and analytical methods. 
 
-For support throughout these tutorials, join our Galaxy [single cell chat group on Matrix](https://matrix.to/#/#Galaxy-Training-Network_galaxy-single-cell:gitter.im) to ask questions!
+  For support throughout these tutorials, join our Galaxy [single cell chat group on Matrix](https://matrix.to/#/#Galaxy-Training-Network_galaxy-single-cell:gitter.im) to ask questions!
 
 pathway:
   - section:  "Module 1: Introduction to Galaxy"
