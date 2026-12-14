@@ -38,7 +38,7 @@ answer_histories:
 ---
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) ({% cite mcauliffe17_interspeech %}),
-Verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
+verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
 
 The aligner breaks down speech into its smallest possible sounds (phones) and aligns the individual
 sounds to their corresponding orthographic transcription. For example, the word 'fox' is broken down
@@ -83,9 +83,9 @@ for the extension (e.g. .wav or .TextGrid). It is helpful to have the speaker ID
 prefix to the filename (e.g. JW_interview.wav, JW_interview.TextGrid), then you
 can instruct the aligner to use the corresponding number of characters (2 in the previous example) as the speaker information. This speaker ID will be retained in the output, allowing you to later identify and analyze speech patterns by speaker.
 
-## Data Validation Checklist
+## Data validation checklist
 
-Before uploading, verify your files meet these requirements:
+If you are using this tutorial with your own data, please verify your files meet these requirements before upload:
 
 - {% icon param-check %} Audio file and TextGrid have identical base filenames (e.g., `JW_interview.wav` and `JW_interview.TextGrid`)
 - {% icon param-check %} Audio format is WAV or MP3 (WAV is best for quality)
@@ -93,7 +93,7 @@ Before uploading, verify your files meet these requirements:
 - {% icon param-check %} Transcription text matches the actual spoken content (typos will cause alignment errors)
 - {% icon param-check %} Speaker ID prefix is consistent, if present (e.g. all files start with a 2-3 character speaker code)
 
-The following example file matches the above criteria and will be used in the next steps.
+The following example files match the above criteria and will be used in the next steps.
 
 ## Uploading the data
 > <hands-on-title> Data Upload </hands-on-title>
@@ -133,7 +133,7 @@ in our dictionary. MFA offers the Find OOVs (out-of-vocabulary words) tool to do
 >    - *"Speaker Characters"*: `0`
 >
 >
-> 2. **Rename** {% icon galaxy-pencil %} the output file to `oovs_found` for clarity.
+> 2. **Rename** {% icon galaxy-pencil %} the output file  (OOV Words) to `oovs_found` for clarity.
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="oovs_found" %}
 >
@@ -253,12 +253,12 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
 >        - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
 >        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_grapes.TextGrid` (Input dataset)
->    - *"Dictionary Source"*: `Upload from History (if you did not have any OOVs select built-in dictionary)`
+>    - *"Dictionary Source"*: `Upload from History (if you did not have any OOVs, select built-in dictionary.)`
 >        - {% icon param-file %} *"MFA dictionary"*: `updated_dictionary_english_us` (output of **MFA Merge** {% icon tool %})
 >    - *"Acoustic Model Source"*: `Use a built-in MFA Model`
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
 >
-> 2. Rename the output file for clarity:
+> 2. Rename the output file (.zip) for clarity:
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
 >
@@ -285,7 +285,7 @@ To see the output files, we need to unzip the output .zip file.
 ## Verify alignments with Praat
 
 > <hands-on-title> Verify the phone boundaries </hands-on-title>
-> Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can also lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
+> Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
 > For this tutorial, checking in Praat is a bonus, but if you are using these tools for automatic alignment, this quality control is needed!
 >
 > 1. {% tool [Praat](interactive_tool_praat) %} with the following parameters:
@@ -334,7 +334,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >    > New-fave can save the extracted measurements in several formats. Each format represents the formant information in a different way:
 >    > 1. tracks: formant measurements sampled across the duration of each vowel, producing a vowel track, typically used when examining the trajectory of a vowel.
 >    > 2. points: formant measurements taken at specific points within each vowel duration, typcially used when a single measurement is needed to represent a vowel.
->    > 3. param: smoothed formant trajectories represented using Discrete Cosine Transform (DCT) parameters
+>    > 3. param: smoothed formant trajectories represented using Discrete Cosine Transform (DCT) parameters.
 >    > 4. log param: DCT parameters calculated from the log-transformed formant values.
 >    > 5. textgrid: the TextGrid containing the vowel intervals used for the extraction.
 >    > The choice of output depends on what you want to do with the measurements. For example, points are useful when you want a compact set of measurements for statistical analysis, whereas tracks preserve more information about how the formants change over the course of a vowel.
