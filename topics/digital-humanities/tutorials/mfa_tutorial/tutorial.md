@@ -124,7 +124,7 @@ in our dictionary. MFA offers the Find OOVs (out-of-vocabulary words) tool to do
 
 > <hands-on-title> Find out-of-vocabulary words </hands-on-title>
 >
-> 1. {% tool [MFA Find OOVs](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_find_oovs/mfa_find_oovs/3.4.2+0) %} with the following parameters:
+> 1. {% tool [MFA Find OOVs](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_find_oovs/mfa_find_oovs/3.4.4+0) %} with the following parameters:
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
 >        - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
 >        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_grapes.TextGrid` (Input dataset)
@@ -168,7 +168,7 @@ Now we can generate pronunciations for each of the out-of-vocabulary words using
 
 > <hands-on-title> Generate pronunciations with G2P </hands-on-title>
 >
-> 1. {% tool [MFA G2P](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_g2p/mfa_g2p/3.4.2+0) %} with the following parameters:
+> 1. {% tool [MFA G2P](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_g2p/mfa_g2p/3.4.4+0) %} with the following parameters:
 >    - *"Input Mode"*: `Word List (Text File)`
 >        - {% icon param-file %} *"Word List"*: `oovs_found` (output of **MFA Find OOVs** {% icon tool %})
 >    - *"G2P Model Source"*: `Use a built-in MFA Model`
@@ -215,7 +215,7 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 
 > <hands-on-title> Add new words to your dictionary </hands-on-title>
 >
-> 1. {% tool [MFA Merge](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_merge/mfa_merge/3.4.2+0) %} with the following parameters:
+> 1. {% tool [MFA Merge](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_merge/mfa_merge/3.4.4+0) %} with the following parameters:
 >    - *"Dictionary Source"*: `Use a built-in MFA Dictionary`
 >        - *"Select Dictionary"*: `English Us (ARPA)`
 >    - In *"Dictionary to add"*:
@@ -249,12 +249,12 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 
 > <hands-on-title> Align Audio and Pronunciation </hands-on-title>
 >
-> 1. {% tool [MFA Align](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_align/mfa_align/3.4.2+0) %} with the following parameters:
+> 1. {% tool [MFA Align](toolshed.g2.bx.psu.edu/repos/bgruening/mfa_align/mfa_align/3.4.4+0) %} with the following parameters:
 >    - *"Corpus Source"*: `Single Audio + Transcript Files`
 >        - {% icon param-file %} *"Audio File"*: `the_fox_and_the_grapes.wav` (Input dataset)
 >        - {% icon param-file %} *"Transcript File"*: `the_fox_and_the_grapes.TextGrid` (Input dataset)
 >    - *"Dictionary Source"*: `Upload from History (if you did not have any OOVs select built-in dictionary)`
->        - {% icon param-file %} *"Dictionary File"*: `updated_dictionary_english_us` (output of **MFA Merge** {% icon tool %})
+>        - {% icon param-file %} *"MFA dictionary"*: `updated_dictionary_english_us` (output of **MFA Merge** {% icon tool %})
 >    - *"Acoustic Model Source"*: `Use a built-in MFA Model`
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
 >
@@ -326,7 +326,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >
 > 1. {% tool [Vowel formant extraction](toolshed.g2.bx.psu.edu/repos/bgruening/new_fave_extract/new_fave_extract/1.3.0+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Audio input"*: `the_fox_and_the_grapes.wav` (Input dataset)
->    - {% icon param-file %} *"Aligned TextGrid, output from Praat after verification (if you skip Praat use the aligned_textgrid from unzip)"*: `aligned_textgrid_reviewed` (output of **Praat** {% icon tool %})
+>    - {% icon param-file %} *"Aligned TextGrid, output from Praat after verification (if you skip Praat, use the aligned_textgrid from unzip)"*: `aligned_textgrid_reviewed` (output of **Praat** {% icon tool %})
 >
 >
 >    > <comment-title> Output options </comment-title>
