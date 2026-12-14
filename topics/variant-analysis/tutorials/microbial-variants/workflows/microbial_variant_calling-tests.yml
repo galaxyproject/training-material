@@ -1,16 +1,35 @@
----
-- doc: Test sample data for Microbial variant calling workflow
-  job: microbial_variant_calling-job.yml
+- doc: Test outline for Microbial-Variant-Calling
+  job:
+    wildtype.fna:
+      class: File
+      location: https://zenodo.org/record/582600/files/wildtype.fna
+      filetype: fasta
+    wildtype.gbk:
+      class: File
+      location: https://zenodo.org/record/582600/files/wildtype.gbk
+      filetype: genbank
+    mutant_R1.fastq:
+      class: File
+      location: https://zenodo.org/record/582600/files/mutant_R1.fastq
+      filetype: fastqsanger
+    mutant_R2.fastq:
+      class: File
+      location: https://zenodo.org/record/582600/files/mutant_R2.fastq
+      filetype: fastqsanger
+    wildtype.gff:
+      class: File
+      location: https://zenodo.org/record/582600/files/wildtype.gff
+      filetype: gff3
   outputs:
-    jbrowse_html:
+    output:
       asserts:
         has_text:
           text: "JBrowseDefaultMainPage"
-    snippy_fasta:
+    snpalign:
       asserts:
         has_line:
-          line: '>Wildtype Staphylococcus aureus strain WT.'
-    snippy_tabular:
+          line: '>Wildtype'
+    snpsum:
       asserts:
         has_n_columns:
           n: 2
