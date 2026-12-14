@@ -110,7 +110,7 @@ We have an annotated reference and so will use it in this case.
 
 > <hands-on-title>Run Snippy</hands-on-title>
 >
-> 1. {% tool [`Snippy`](toolshed.g2.bx.psu.edu/repos/iuc/snippy/snippy/4.6.0+galaxy2) %} with the following parameters:
+> 1. {% tool [Snippy](toolshed.g2.bx.psu.edu/repos/iuc/snippy/snippy/4.6.0+galaxy2) %} with the following parameters:
 >   - *"Will you select a reference genome from your history or use a built-in index?"*: `Use a genome from history and build index`
 >       - *"Use the following dataset as the reference sequence"*: `wildtype.gbk` (if the genbank file is not selectable, make sure to change its datatype to `genbank`)
 >   - *"Input type"*: `Paired end reads`
@@ -201,7 +201,7 @@ We could go through all of the variants like this and read them out of a text ta
 >            - *"Autogenerate SNP track"*: `No`
 >            - *Leave the other track features as default*
 >          
->     <comment-title>Tracks</comment-title>
+>     > <comment-title>Tracks</comment-title>
 >     >
 >     > We will now set up three different tracks - these are datasets displayed underneath the reference sequence (which is displayed as nucleotides in FASTA format). We will choose to display the sequence reads (the .bam file), the variants found by snippy (the .gff file) and the annotated reference genome (the wildtype.gff)
 >     >
@@ -230,11 +230,10 @@ We could go through all of the variants like this and read them out of a text ta
 >                - *"JBrowse style.label"*: `product`
 >                - *"JBrowse style.description"*: `product`
 >            - *"Track Visibility"*: `On for new users`
->
-> 2. A new dataset will be created in your history, containing the {% tool JBrowse %} interactive visualisation. We will now view its contents and play with it by clicking the {% icon galaxy-eye %} (eye) icon of the `JBrowse on data XX and data XX - Complete` dataset. The {% tool JBrowse %} window will appear in the centre Galaxy panel.
 > 
 {: .hands_on}
 
+A new dataset will be created in your history, containing the {% tool JBrowse %} interactive visualisation. We will now view its contents and play with it by clicking the {% icon galaxy-eye %} (eye) icon of the `JBrowse on data XX and data XX - Complete` dataset. The {% tool JBrowse %} window will appear in the centre Galaxy panel.
 
 > <hands-on-title>Inspecting the SNPs using JBrowse</hands-on-title>
 > 1. Display all the tracks and practice maneuvering around
