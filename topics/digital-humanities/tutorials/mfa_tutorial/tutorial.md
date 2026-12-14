@@ -33,8 +33,8 @@ contributions:
     - eu
 answer_histories:
   - label: "UseGalaxy.eu"
-    history: https://usegalaxy.eu/histories/view?id=11ac94870d0bb33ab1afe4c27a4e8e37
-    date: 2026-12-07
+    history: https://usegalaxy.eu/published/history?id=11ac94870d0bb33ac637f752d2026592
+    date: 2026-12-014
 ---
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) ({% cite mcauliffe17_interspeech %}),
