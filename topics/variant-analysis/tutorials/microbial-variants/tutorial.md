@@ -26,6 +26,8 @@ contributions:
     - annasyme
     - slugger70
     - tseemann
+  editing:
+    - tflowers15
   funding:
     - unimelb
     - melbournebioinformatics
@@ -44,11 +46,11 @@ Variant calling is the process of identifying differences between two genome sam
 
 Imagine that you have been asked to find the differences between a sample that has been sequenced and a known genome. For example: You have a new sample from a patient and you want to see if it has any differences from a well known reference genome of the same species. Typically, you would have a couple of fastq read files sent back to you from the sequencing provider and either an annotated or non annotated reference genome.
 
-In this tutorial, we will use the tool “Snippy” (see [author development repository](https://github.com/tseemann/snippy)) to find high confidence differences (indels or SNPs) between our known genome and our reads. Snippy uses one tool to align the reads to the reference genome, and another tool to decide (“call”) if any of the resulting discrepancies are real variants or technical artifacts that can be ignored. Finally, Snippy uses another tool to check what effect these differences have on the predicted genes - truncation, frame shift or if the changes are synonymous.
+In this tutorial, we will use the tool {% tool Snippy %} (see [author development repository](https://github.com/tseemann/snippy)) to find high confidence differences (indels or SNPs) between our known genome and our reads. {% tool Snippy %} uses one tool to align the reads to the reference genome, and another tool to decide (“call”) if any of the resulting discrepancies are real variants or technical artifacts that can be ignored. Finally, {% tool Snippy %} uses another tool to check what effect these differences have on the predicted genes - truncation, frame shift or if the changes are synonymous.
 
-For the read alignment (read mapping) step, Snippy uses BWA MEM with a custom set of settings which are very suitable to aligning reads for microbial type data. For the variant calling step, Snippy uses Freebayes with a custom set of settings. snpeff is then used to describe what the predicted changes do in terms of the genes themselves.
+For the read alignment (read mapping) step, {% tool Snippy %} uses {% tool BWA MEM %} with a custom set of settings which are very suitable to aligning reads for microbial type data. For the variant calling step, {% tool Snippy %} uses {% tool Freebayes %} with a custom set of settings. {% tool SnpEff %} is then used to describe what the predicted changes do in terms of the genes themselves.
 
-The Galaxy wrapper for Snippy has the ability to change some of the underlying tool settings in the advanced section but it is not recommended.
+The Galaxy wrapper for {% tool Snippy %} has the ability to change some of the underlying tool settings in the advanced section but it is not recommended.
 
 Read more about SNP calling [at Wikipedia](https://en.wikipedia.org/wiki/SNV_calling_from_NGS_data).
 
@@ -83,11 +85,6 @@ The files we will be using are:
 > <hands-on-title>Get the data</hands-on-title>
 >
 > 1. Import all of the following files into a new history:
->     - [mutant_R1.fastq](https://zenodo.org/record/582600/files/mutant_R1.fastq)
->     - [mutant_R2.fastq](https://zenodo.org/record/582600/files/mutant_R2.fastq)
->     - [wildtype.fna](https://zenodo.org/record/582600/files/wildtype.fna)
->     - [wildtype.gbk](https://zenodo.org/record/582600/files/wildtype.gbk)
->     - [wildtype.gff](https://zenodo.org/record/582600/files/wildtype.gff)
 >
 >    ```
 >    https://zenodo.org/record/582600/files/mutant_R1.fastq
@@ -103,28 +100,29 @@ The files we will be using are:
 
 # Find variants with Snippy
 
-We will now run the Snippy tool on our reads, comparing it to the reference.
+We will now run the {% tool Snippy %} tool on our reads, comparing it to the reference.
 
-Snippy is a tool for rapid bacterial SNP calling and core genome alignments. Snippy finds SNPs between a haploid reference genome and your NGS sequence reads. It will find both substitutions (snps) and insertions/deletions (indels).
+{% tool Snippy %} is a tool for rapid bacterial SNP calling and core genome alignments. {% tool Snippy %} finds SNPs between a haploid reference genome and your NGS sequence reads. It will find both substitutions (snps) and insertions/deletions (indels).
 
-If we give Snippy an annotated reference, it will silently run a tool called SnpEff which will figure out the effect of any changes on the genes and other features. If we just give Snippy the reference sequence alone without the annotations, it will not run SnpEff.
+If we give {% tool Snippy %} an annotated reference, it will silently run a tool called {% tool SnpEff %} which will figure out the effect of any changes on the genes and other features. If we just give {% tool Snippy %} the reference sequence alone without the annotations, it will not run {% tool SnpEff %}.
 
 We have an annotated reference and so will use it in this case.
 
 > <hands-on-title>Run Snippy</hands-on-title>
 >
-> 1. **Snippy** {% icon tool %} with the following parameters
->   - "Reference File" to the `wildtype.gbk` file (if the genbank file is not selectable, make sure to change its datatype to 'genbank')
->   - "Single or Paired-end reads" to `Paired`
->   - "Select first set of reads" to `mutant_R1.fastq`
->   - "Select second set of reads" to `mutant_R2.fastq`
+> 1. {% tool [Snippy](toolshed.g2.bx.psu.edu/repos/iuc/snippy/snippy/4.6.0+galaxy2) %} with the following parameters:
+>   - *"Will you select a reference genome from your history or use a built-in index?"*: `Use a genome from history and build index`
+>       - *"Use the following dataset as the reference sequence"*: `wildtype.gbk` (if the genbank file is not selectable, make sure to change its datatype to `genbank`)
+>   - *"Input type"*: `Paired end reads`
+>       - *"Select first set of reads"*: `mutant_R1.fastq`
+>       - *"Select second set of reads"*: `mutant_R2.fastq`
 >   - Select all outputs
 >
 {: .hands_on}
 
 # Examine Snippy output
 
-Snippy has taken the reads, mapped them against the reference using BWA MEM, looked through the resulting BAM file and found differences using some fancy Bayesian statistics (Freebayes), filtered the differences for sensibility and finally checked what effect these differences will have on the predicted genes and other features in the genome.
+{% tool Snippy %} has taken the reads, mapped them against the reference using {% tool BWA MEM %}, looked through the resulting BAM file and found differences using some fancy Bayesian statistics ({% tool Freebayes %}), filtered the differences for sensibility and finally checked what effect these differences will have on the predicted genes and other features in the genome.
 
 It produces quite a bit of output, there can be up to 10 output files.
 
@@ -180,49 +178,50 @@ Wildtype    190866  del GTT GT  GT:18 GTT:0 CDS -   28/1356 10/451  frameshift_v
 
 # View Snippy output in JBrowse
 
-We could go through all of the variants like this and read them out of a text table, but this is onerous and doesn't really give the context of the changes very well. It would be much nicer to have a visualisation of the SNPs and the other relevant data. In Galaxy we can use a tool called JBrowse.
+We could go through all of the variants like this and read them out of a text table, but this is onerous and doesn't really give the context of the changes very well. It would be much nicer to have a visualisation of the SNPs and the other relevant data. In Galaxy we can use a tool called {% tool JBrowse %}.
 
 > <hands-on-title>Run JBrowse</hands-on-title>
 >
-> 1. **JBrowse** {% icon tool %} with the following parameters
->    - "Reference genome to display" to `Use a genome from history`
->    - "Select the reference genome" to `wildtype.fna`
->
->       This sequence will be the reference against which annotations are displayed
->
+> 1. {% tool [JBrowse genome browser](toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1) %}:
+>    - *"Reference genome to display"*: `Use a genome from history`
+>        - *"Select a reference genome"*: `wildtype.fna` (This sequence will be the reference against which annotations are displayed)
 >    - *"Output JBrowse"*: `Minimal for viewing (Documentation removed)`
->    - "Genetic Code" to `11: The Bacterial, Archaeal and Plant Plastid Code`
->    - "JBrowse-in-Galaxy Action" to `New JBrowse Instance`
->    - "Track Group"
->
->        We will now set up three different tracks - these are datasets displayed underneath the reference sequence (which is displayed as nucleotides in FASTA format). We will choose to display the sequence reads (the .bam file), the variants found by snippy (the .gff file) and the annotated reference genome (the wildtype.gff)
->
->       - **Track 1 - sequence reads**: Click on `Insert Track Group` and fill it with
->           - "Track Category" to `sequence reads`
->           - Click on `Insert Annotation Track` and fill it with
->               - "Track Type" to `BAM Pileups`
->               - "BAM Track Data" to `snippy bam file`
->               - "Autogenerate SNP Track" to `Yes`
->               - "Track Visibility" to `On for new users`
->       - **Track 2 - variants**: Click on `Insert Track Group` and fill it with
->           - "Track Category" to `variants`
->           - Click on `Insert Annotation Track` and fill it with
->               - "Track Type" to `GFF/GFF3/BED Features`
->               - "GFF/GFF3/BED Track Data" to `snippy snps gff file`
->               - "Track Visibility" to `On for new users`
->       - **Track 3 - annotated reference**: Click on `Insert Track Group` and fill it with
->           - "Track Category" to `annotated reference`
->           - Click on `Insert Annotation Track` and fill it with
->               - "Track Type" to `GFF/GFF3/BED Features`
->               - "GFF/GFF3/BED Track Data" to `wildtype.gff`
->               - "JBrowse Track Type [Advanced]" to `Canvas Features`
->               - Click on "JBrowse Styling Options [Advanced]"
->               - "JBrowse style.label" to `product`
->               - "JBrowse style.description" to `product`
->               - "Track Visibility" to `On for new users`
+>    - *"Genetic Code"*: `11. The Bacterial, Archaeal and Plant Plastid Code`
+>    - *"JBrowse-in-Galaxy Action"*: `New JBrowse instance`
+>          
+>     > <comment-title>Tracks</comment-title>
+>     >
+>     > We will now set up three different tracks - these are datasets displayed underneath the reference sequence (which is displayed as nucleotides in FASTA format). We will choose to display the sequence reads (the `.bam` file), the variants found by snippy (the `.gff` file) and the annotated reference genome (the `wildtype.gff`)
+>     >
+>     {: .comment}
+>    
+>    - *"Track Group"*: `+ Insert Track Group`
+>        - *"Track Category"*: `sequence reads`
+>        - *"Annotation Track"*: `+ Insert Annotation Track`
+>            - *"Track Type"*: `BAM Pileups`
+>            - *"BAM Track Data"*: `mapped reads (bam)` (BAM output from {% tool Snippy %})
+>            - *"Autogenerate SNP track"*: `Yes`
+>            - *"Track Visibility"*: `On for new users`
+>    - *"Track Group"*: `+ Insert Track Group`
+>        - *"Track Category"*: `variants`
+>        - *"Annotation Track"*: `+ Insert Annotation Track`
+>            - *"Track Type"*: `GFF/GFF3/BED Features`
+>            - *"GFF/GFF3/BED Track Data"*: `snps gff` (GFF3 output from {% tool Snippy %})
+>            - *"Track Visibility"*: `On for new users`
+>    - *"Track Group"*: `+ Insert Track Group`
+>        - *"Track Category"*: `annotated reference`
+>        - *"Annotation Track"*: `+ Insert Annotation Track`
+>            - *"Track Type"*: `GFF/GFF3/BED Features`
+>            - *"GFF/GFF3/BED Track Data"*: `wildtype.gff`
+>            - *"JBrowse Track Type [Advanced]"*: `Canvas Features`
+>            - *"JBrowse Styling Options [Advanced]"*:
+>                - *"JBrowse style.label"*: `product`
+>                - *"JBrowse style.description"*: `product`
+>            - *"Track Visibility"*: `On for new users`
+> 
 {: .hands_on}
 
-A new dataset will be created in your history, containing the JBrowse interactive visualisation. We will now view its contents and play with it by clicking the {% icon galaxy-eye %} (eye) icon of the `JBrowse on data XX and data XX - Complete` dataset. The JBrowse window will appear in the centre Galaxy panel.
+A new dataset will be created in your history, containing the {% tool JBrowse %} interactive visualisation. We will now view its contents and play with it by clicking the {% icon galaxy-eye %} (eye) icon of the `JBrowse on data XX and data XX - Complete` dataset. The {% tool JBrowse %} window will appear in the centre Galaxy panel.
 
 > <hands-on-title>Inspecting the SNPs using JBrowse</hands-on-title>
 > 1. Display all the tracks and practice maneuvering around
@@ -255,4 +254,4 @@ A new dataset will be created in your history, containing the JBrowse interactiv
 
 # Conclusion
 
-By running a tool such as Snippy on your read files and reference genome, we can find where the biologically important changes between genomes of different strains occur and perhaps what they mean to the phenotype.
+By running a tool such as {% tool Snippy %} on your read files and reference genome, we can find where the biologically important changes between genomes of different strains occur and perhaps what they mean to the phenotype.
