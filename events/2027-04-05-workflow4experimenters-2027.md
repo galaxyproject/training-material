@@ -55,7 +55,7 @@ mode: onsite
 registration:
   link: https://grist.numerique.gouv.fr/o/docs/forms/oFpHdejt6BsbHQUTW2mj7w/55
   deadline: 2027-01-08
-  open: false
+  open: true
 
 location:
   name: Pole Numerique Rennes Beaulieu (PNRB)
