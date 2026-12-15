@@ -7,7 +7,6 @@ type: use
 topics:
   - single-cell
 
-# Confirm editorial board membership before submission.
 editorial_board:
 - khaled196
 - poterlowicz-lab
