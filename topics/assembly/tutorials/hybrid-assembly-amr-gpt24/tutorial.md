@@ -34,6 +34,7 @@ A repeat is a DNA sequence that occurs in more than one location, sometimes on b
 
 For **antimicrobial resistance (AMR)** surveillance, the location of a resistance gene can be as informative as its identity. When the same resistance gene is detected in multiple isolates, its surrounding sequence can help investigators distinguish between the spread of a resistant bacterial lineage and the movement of a resistance-carrying plasmid between lineages. A hybrid assembly can provide evidence that a gene is carried on a plasmid or on the chromosome. Establishing transmission requires comparing multiple isolates and considering the epidemiological evidence.
 
+
 > <agenda-title></agenda-title>
 >
 > In this tutorial, we will cover:
@@ -45,9 +46,10 @@ For **antimicrobial resistance (AMR)** surveillance, the location of a resistanc
 
 # General introduction
 
-In this tutorial, we will use paired-end Illumina and Oxford Nanopore Technologies (ONT) reads from *Escherichia coli* isolate **GPT24-02** ([BioSample SAMEA117852473](https://www.ncbi.nlm.nih.gov/biosample/49875565)) as an example. We will assess the quality of the raw reads and screen for potential contamination. We will then trim adapters, filter the reads, and build a hybrid assembly with **Unicycler**.
+In this tutorial, we will use paired-end Illumina and Oxford Nanopore Technologies (ONT) reads from *Escherichia coli* isolate **GPT24-02** ([BioSample SAMEA117852473](https://www.ncbi.nlm.nih.gov/biosample/49875565)) as an example. We will assess the quality of the raw reads and screen for potential contamination. We will then trim adapters, filter the reads, and build a hybrid assembly with {% tool Unicycler %}.
 
 After assembly, we will inspect the assembly graph, assess assembly quality, and estimate genome completeness and contamination. Finally, we will screen the assembled genome for AMR determinants and examine what the contigs and assembly graph can tell us about where detected resistance genes are located.
+
 
 # Let's get started
 
@@ -69,7 +71,7 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz
 >    ```
->
+>    
 >    ***Full Oxford Nanopore reads***
 >
 >    ```
@@ -91,14 +93,16 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >
 {: .hands_on}
 
-## Subsample the Oxford Nanopore reads with **seqtk_sample**
+
+
+## Subsample the Oxford Nanopore reads with seqtk_sample
 
 The full *E. coli* GPT24-02 ONT dataset contains ~1.45 Gbp of sequence.
 We will randomly retain approximately 20% of the reads to reduce the
 amount of data processed during the training. We will use a fixed random
 seed so that the same input and settings produce a reproducible subset.
 
-> <hands-on-title>Create a 20% subset of the E. coli GPT24-02 ONT reads</hands-on-title>
+> <hands-on-title>Create a 20% subset of the *E. coli* GPT24-02 ONT reads</hands-on-title>
 >
 > 1. Run {% tool [seqtk_sample](toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_sample/1.5+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Input FASTA/Q file"*: `Ecoli_ONT_full`
@@ -107,14 +111,14 @@ seed so that the same input and settings produce a reproducible subset.
 >
 > 2. Rename the output `Ecoli_ONT_subset`.
 >
-> 3. Use this FASTQ as the input for **NanoPlot** in the next section.
+> 3. Use this FASTQ as the input for {% tool NanoPlot %} in the next section.
 >
 {: .hands_on}
 
 > <tip-title>Using the pre-subsampled Zenodo file?</tip-title>
 >
 > If you imported `Ecoli_ONT_subset` from Zenodo, continue
-> directly to **NanoPlot**. Sampling that file again at `0.2` would retain
+> directly to {% tool NanoPlot %}. Sampling that file again at `0.2` would retain
 > about 4% of the original reads.
 >
 {: .tip}
@@ -123,12 +127,12 @@ seed so that the same input and settings produce a reproducible subset.
 >
 > The full ONT dataset contains 1,447,257,134 bases. If you retain 20% of
 > the reads, approximately how many bases do you expect? Compare your
-> estimate with the total bases reported by **NanoPlot** for the subset.
+> estimate with the total bases reported by NanoPlot for the subset.
 >
 > > <solution-title></solution-title>
 > >
-> > We expect about **289.45 Mbp**. **NanoPlot** reported **289.06 Mbp** for the `Ecoli_ONT_subset`.
-> > The values differ slightly because seqtk_sample selects whole reads
+> > We expect about **289.45 Mbp**. {% tool NanoPlot %} reported **289.06 Mbp** for the `Ecoli_ONT_subset`.
+> > The values differ slightly because {% tool seqtk_sample %} selects whole reads
 > > and ONT reads vary in length.
 > >
 > {: .solution}
@@ -172,10 +176,7 @@ In this tutorial, we will use Galaxy to:
 > 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
 >    - {% icon param-files %} *"Raw read data from your current history"*: `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 >
-> 2. Repeat the step with `Ecoli_Illumina_R2`.
->
-> 3. Open the **Webpage** output from each FastQC run and compare the R1 and R2
-> reports.
+> 2. Open the {% tool FastQC %} **Webpage** outputs from each dataset and compare the R1 and R2 reports.
 >
 {: .hands_on}
 
@@ -215,7 +216,7 @@ In this tutorial, we will use Galaxy to:
 > > Bases with scores **above Q30** are generally considered high-quality calls.
 > > 3. GC content represents the proportion of guanine (G) and cytosine (C) bases
 > > in the sequencing reads.
-> > In **FastQC**, examine the **Per Sequence GC Content** plot and compare the
+> > In {% tool FastQC %}, examine the **Per Sequence GC Content** plot and compare the
 > > observed distribution with the expected GC content of the organism being
 > > sequenced.
 > > A distribution that is substantially shifted from the expected GC content,
@@ -225,7 +226,7 @@ In this tutorial, we will use Galaxy to:
 > > Technical biases introduced during library preparation or sequencing.
 > >
 > > Investigate unusual profiles using taxonomic classification tools such as
-> > **Kraken2** and **Bracken**, alongside reference mapping and sample metadata.
+> > {% tool Kraken2 %} and {% tool Bracken %}, alongside reference mapping and sample metadata.
 > > It is also a good idea to look into [QCwatch](https://www.qc.watch/species/)
 > > for standard GC content of specific species to use as a reference.
 > >
@@ -235,11 +236,11 @@ In this tutorial, we will use Galaxy to:
 
 ### **MultiQC**: summarize Illumina QC reports
 
-When working with multiple samples, inspecting individual **FastQC** reports
-one by one can be time-consuming. **MultiQC** collects
+When working with multiple samples, inspecting individual {% tool FastQC %}  reports
+one by one can be time-consuming. {% tool MultiQC %} collects
 results from supported tools and presents them in a combined report.
 
-In this exercise, you will use **MultiQC** to compare the **FastQC** results for
+In this exercise, you will use {% tool MultiQC %} to compare the {% tool FastQC %} results for
 `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` side by side. In a larger
 surveillance project, the same approach can help you compare read quality
 across isolates or sequencing batches.
@@ -251,7 +252,7 @@ across isolates or sequencing batches.
 >        - *"Which tool was used generate logs?"*: `FastQC`
 >        - *"FastQC output"*: `+ Insert FastQC Output`
 >            - *"Type of FastQC output?"*: `Raw data`
->            - *"FastQC output"*: the {% tool FastQC %} **RawData** outputs from `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
+>            - *"FastQC output"*: the {% tool FastQC %} `RawData` outputs from `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
 >
 > 2. Open the {% tool MultiQC %} HTML report. Check that both mates are listed,
 >    then compare their **sequence counts**, **per-base sequence quality**,
@@ -314,26 +315,26 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 
 > <question-title> Interpret the fastp report </question-title>
 >
-> 1. Each **FastQC** report lists 998,943 sequences. Why does fastp report
+> 1. Each {% tool FastQC %} report lists 998,943 sequences. Why does the {% tool fastp %} report
 >    1,997,886 total reads? How many read pairs does that represent?
 > 2. How many reads and bases did fastp remove? What percentage of bases
 >    reached Q30 after filtering?
 > 3. Why is sequencing coverage important for bacterial genome assembly, and how
-> can it be measured?
+>    can it be measured?
 >
 > > <solution-title></solution-title>
 > >
-> > 1. **FastQC** reports R1 and R2 separately. fastp counts both mates together,
+> > 1. {% tool FastQC %} reports R1 and R2 separately. {% tool fastp %} counts both mates together,
 > >    so 998,943 R1 reads plus 998,943 R2 reads give 1,997,886 reads,
 > >    representing **998,943 read pairs**.
-> > 2. **fastp** removed **zero reads and zero bases** in this run. The before
+> > 2. {% tool fastp %} removed **zero reads and zero bases** in this run. The before
 > >    and after totals were identical at 1,997,886 reads and 295,680,581
 > >    bases. After filtering, **83.45% of bases** had a quality score
 > >    of Q30 or higher, the same percentage as before filtering.
 > > 3. Sequencing coverage describes how many times a position in the reference
-> > genome is represented by sequencing reads. Adequate coverage is important for
-> > reliable genome assembly, variant detection, and identifying AMR-associated
-> > genomic features.
+> >    genome is represented by sequencing reads. Adequate coverage is important for
+> >    reliable genome assembly, variant detection, and identifying AMR-associated
+> >    genomic features.
 > >
 > > To calculate coverage, use [SAMtools](https://www.htslib.org/). Reads must
 > > first be mapped to a suitable reference genome (of high quality and
@@ -347,8 +348,7 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 > >
 > > # Summarise coverage across the reference
 > > samtools coverage sample.sorted.bam
-> >```
-> >
+> > ```
 > >
 > {: .solution}
 >
@@ -356,22 +356,22 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 
 ### **FastQC** and **MultiQC**: assess processed Illumina reads
 
-After preprocessing, run **FastQC** on the processed R1 and R2 files from
-fastp. Then use **MultiQC** to summarize the two reports and compare them
+After preprocessing, run {% tool FastQC %} on the processed R1 and R2 files from
+fastp. Then use {% tool MultiQC %} to summarize the two reports and compare them
 with the results from the raw reads.
 
 > <hands-on-title> Check Illumina read quality after fastp </hands-on-title>
 >
 > 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
 >    - {% icon param-files %} *"Raw read data from your current history"*: cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` from {% tool fastp %}. If the files are inside the cleaned paired collection `Ecoli_Illumina_cleaned`, expand the collection to find each mate.
->
+> 
 > 2. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}.
 >    - *"1: Results"*:
 >        - *"Which tool was used generate logs?"*: `FastQC`
 >        - *"FastQC output"*: `+ Insert FastQC Output`
 >            - *"Type of FastQC output?"*: `Raw data`
->            - *"FastQC output"*: the {% tool FastQC %} **RawData** outputs from cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
->
+>            - *"FastQC output"*: the {% tool FastQC %} `RawData` outputs from cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
+> 
 > 3. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
 >    processed R2 with raw R2. Check **sequence counts**,
 >    **per-base sequence quality**, and **adapter content**.
@@ -384,38 +384,40 @@ with the results from the raw reads.
 
 ONT sequencing generates reads with a wide range of lengths. Long reads can span repeats and help produce more contiguous bacterial genome assemblies. To understand what the reads can contribute to the assembly, examine both their length and quality.
 
-**NanoPlot** summarizes read lengths and quality scores and shows how these two measurements relate to each other.
+{% tool NanoPlot %} summarizes read lengths and quality scores and shows how these two measurements relate to each other.
 
 > <hands-on-title>Run NanoPlot ONT subset</hands-on-title>
 >
 > 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} with the following parameters:
 >    - *"Select multifile mode"*: `batch`
 >    - *"Type of the file(s) to work on"*: `fastq`
->    - {% icon param-file %} **Input FASTQ**: `Ecoli_ONT_subset`, either the output from **seqtk_sample** or the pre-subsampled file from Zenodo.
+>    - {% icon param-file %} *"files"*: `Ecoli_ONT_subset`, either the output from {% tool seqtk_sample %} or the pre-subsampled file from Zenodo.
 >    - In *"Options for filtering or transforming input prior to plotting"*:
 >        - *"Logarithmic scaling of lengths in plots."*: `Yes`
 >    - Leave NanoPlot's filtering and downsampling options unset.
 >
-> 2. Open the NanoPlot report. Record the read count, total bases,
+> 2. Open the {% tool NanoPlot %} HTML report. Record the read count, total bases,
 >    read N50, and mean read quality. Keep the report for comparison
 >    after trimming and filtering.
 >
 {: .hands_on}
 
-**Interpret the NanoPlot report**
-
-| Metric | What it shows | Why it matters |
-| --- | --- | --- |
-| Number of reads | Number of reads in the input FASTQ | Shows how many reads are available for the next step. |
-| Total bases | Sum of all read lengths | Dividing this value by the estimated genome size gives an estimate of sequencing depth. |
-| Read length distribution | How read lengths vary across the dataset | Shows the range of read lengths available to span repeats. |
-| Read N50 | Read length at which reads of that length or longer account for at least half of all sequenced bases | Summarizes read length by weighting each read by the number of bases it contributes. |
-| Mean read quality | Average of the per-read quality scores | Gives an overview of read quality across the dataset. |
-| Quality versus read length | How read quality varies with read length | Helps you assess whether the longest reads also have usable quality. |
+> <comment-title>Interpret the NanoPlot report</comment-title>
+>
+> | Metric | What it shows | Why it matters |
+> | --- | --- | --- |
+> | Number of reads | Number of reads in the input FASTQ | Shows how many reads are available for the next step. |
+> | Total bases | Sum of all read lengths | Dividing this value by the estimated genome size gives an estimate of sequencing depth. |
+> | Read length distribution | How read lengths vary across the dataset | Shows the range of read lengths available to span repeats. |
+> | Read N50 | Read length at which reads of that length or longer account for at least half of all sequenced bases | Summarizes read length by weighting each read by the number of bases it contributes. |
+> | Mean read quality | Average of the per-read quality scores | Gives an overview of read quality across the dataset. |
+> | Quality versus read length | How read quality varies with read length | Helps you assess whether the longest reads also have usable quality. |
+> 
+{: .comment}
 
 > <question-title>Estimate ONT depth before trimming</question-title>
 >
-> **NanoPlot** reported **289,062,596 bases** for the GPT24-02 subset.
+> {% tool NanoPlot %} reported **289,062,596 bases** for the GPT24-02 subset.
 > Assuming a **5.0 Mbp** genome, what is the estimated ONT depth?
 >
 > > <solution-title></solution-title>
@@ -423,11 +425,13 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 > > Divide **289,062,596 sequenced bases** by **5,000,000 bases**.
 > > The estimated depth is **57.8×** before trimming and filtering.
 > > Repeat the calculation with the total bases from the post-filtering
-> > **NanoPlot** report to estimate the depth going into assembly.
+> > {% tool NanoPlot %} report to estimate the depth going into assembly.
 > >
 > {: .solution}
 >
 {: .question}
+
+
 
 ### Preprocessing of ONT reads using **fastplong** and **Filtlong**
 
@@ -460,6 +464,7 @@ ONT reads are generally longer than Illumina reads, and their length and quality
 >
 {: .hands_on}
 
+
 ### **Filtlong**: select ONT reads for downstream assembly
 
 After {% tool fastplong %}, we use {% tool Filtlong %} to apply additional read selection. {% tool Filtlong %} can prioritize reads based on quality and length and can be configured using minimum thresholds or a target amount of data.
@@ -484,7 +489,7 @@ For this exercise, we will apply a minimum read length of 2,000 bases. Choose a 
 > 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} with the following parameters:
 >    - *"Select multifile mode"*: `batch`
 >    - *"Type of the file(s) to work on"*: `fastq`
->    - {% icon param-file %} *"files"*: the **filtered FASTQ** from {% tool Filtlong %}
+>    - {% icon param-file %} *"files"*: the `filtered FASTQ` from {% tool Filtlong %}
 >    - *"Options for filtering or transforming input prior to plotting"*:
 >        - *"Logarithmic scaling of lengths in plots."*: `Yes`
 >    - Leave NanoPlot's filtering and downsampling options unset.
@@ -505,12 +510,13 @@ report to estimate species abundance for the Illumina reads.
 > <hands-on-title> Classify the raw Illumina reads with Kraken2 </hands-on-title>
 >
 > 1. Run {% tool [Kraken2](toolshed.g2.bx.psu.edu/repos/iuc/kraken2/kraken2/2.17.2+galaxy0) %} with the following settings:
->    - *"Single or paired reads"*: choose the paired option and select the raw **Ecoli_Illumina_paired**.
+>    - *"Single or paired reads"*: `Paired` 
+>        - *"Input sequences"*: the raw `Ecoli_Illumina_paired`.
 >    - *"Select a Kraken2 database"*: `PlusPF-16`
 >    - *"Print a report with aggregate counts/clade to file"*: `Yes`.
 >    - Leave the Kraken 1 MPA format and minimizer data options off.
 >
-> 2. Open the **Report** output and find the *Escherichia coli* row.
+> 2. Open the `Report` output and find the *Escherichia coli* row.
 >    Record the most abundant assignments and the unclassified fraction.
 >
 {: .hands_on}
@@ -518,7 +524,7 @@ report to estimate species abundance for the Illumina reads.
 > <hands-on-title> Estimate species abundance with Bracken </hands-on-title>
 >
 > 1. Run {% tool [Bracken](toolshed.g2.bx.psu.edu/repos/iuc/bracken/est_abundance/3.1+galaxy0) %} with the following settings:
->    - *"Kraken report file"*: the **Report** output from {% tool Kraken2 %}.
+>    - *"Kraken report file"*: the `Report` output from {% tool Kraken2 %}.
 >    - *"Select a Kmer distribution"*: `PlusPF-16` from the same database build used in {% tool Kraken2 %}. If Galaxy lists multiple read lengths for that build, select the `150 bp` distribution.
 >    - *"Level"*: `Species`.
 >
@@ -563,12 +569,12 @@ graph. Both read sets must come from the same isolate.
 > 1. Run {% tool [Create assemblies with Unicycler](toolshed.g2.bx.psu.edu/repos/iuc/unicycler/unicycler/0.5.1+galaxy1) %} with the following parameters:
 >    - *"Paired or Single end data?"*: `Paired Collection`
 >        - {% icon param-collection %} *"Select a paired collection"*: `Ecoli_Illumina_cleaned` (output of {% tool fastp %})
->    - {% icon param-file %} *"Select long reads. If there are no long reads, leave this empty"*: the **filtered GPT24-02 ONT FASTQ** from {% tool Filtlong %}
+>    - {% icon param-file %} *"Select long reads. If there are no long reads, leave this empty"*: the `Filtered FASTQ` from {% tool Filtlong %} (filtered GPT24-02 ONT reads)
 >    - *"Select Bridging mode"*: `Normal`
 >    - Leave the other settings at their defaults.
 >
-> 2. When the job finishes, locate the **Assembly FASTA** and the
->    **Final Assembly Graph (GFA)**. If the outputs are in collections,
+> 2. When the job finishes, locate the `Assembly FASTA` and the
+>    `Final Assembly Graph` (`.gfa`). If the outputs are in collections,
 >    expand them to find the GPT24-02 datasets.
 >
 {: .hands_on}
@@ -584,8 +590,8 @@ graph. Both read sets must come from the same isolate.
 > >
 > > 1. A long read that spans the repeat and reaches unique sequence
 > >    on both sides can help identify which flanking regions are connected.
-> > 2. Use the **Final Assembly Graph (GFA)** for {% tool Bandage %} to visualize
-> >    connections between segments. Use the **Assembly FASTA** for
+> > 2. Use the `Final Assembly Graph` for {% tool Bandage %} to visualize
+> >    connections between segments. Use the `Assembly FASTA` for
 > >    {% tool QUAST %}, {% tool CheckM2 %}, and {% tool StarAMR %}, which analyze the assembled sequences.
 > >
 > {: .solution}
@@ -599,7 +605,7 @@ An assembly graph shows sequence segments as nodes and connections between them 
 > <hands-on-title> Draw the assembly graph with Bandage </hands-on-title>
 >
 > 1. Run {% tool [Bandage Image](toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/2022.09+galaxy4) %} with the following parameter:
->    - {% icon param-collection %} *"Graphical Fragment Assembly"*: **Final Assembly Graph** (`gfa`) from {% tool Unicycler %}
+>    - {% icon param-collection %} *"Graphical Fragment Assembly"*: `Final Assembly Graph` (`gfa`) from {% tool Unicycler %}
 >    - Leave the other settings at their defaults.
 >
 > 2. When the job finishes, open the image output. Look for separate
@@ -609,7 +615,7 @@ An assembly graph shows sequence segments as nodes and connections between them 
 
 > <tip-title>Choose the graph output</tip-title>
 >
-> Use the **Final Assembly Graph** for {% tool Bandage %}. Keep the **Assembly FASTA**
+> Use the `Final Assembly Graph` for {% tool Bandage %}. Keep the `Assembly FASTA`
 > for {% tool QUAST %}, {% tool CheckM2 %}, and {% tool StarAMR %}. Galaxy labels the two formats `gfa` and
 > `fasta`, respectively.
 >
@@ -642,7 +648,7 @@ a reference genome to describe the contiguity of the *E. coli* GPT24-02 assembly
 > 1. Run {% tool [Quast](toolshed.g2.bx.psu.edu/repos/iuc/quast/quast/5.3.0+galaxy3) %} with the following parameters:
 >    - *"Assembly mode?"*: `Individual assembly (1 contig file per sample)`
 >        - *"Use customized names for the input files?"*: `No, use dataset names`
->            - {% icon param-collection %} *"Contigs/scaffolds file"*: **Assembly FASTA** from {% tool Unicycler %}
+>            - {% icon param-collection %} *"Contigs/scaffolds file"*: `Assembly FASTA` from {% tool Unicycler %}
 >        - *"Reads options"*: `Disabled`
 >    - *"Type of assembly"*: `Genome`
 >        - *"Use a reference genome?"*: `No`
@@ -686,12 +692,12 @@ different aspects of the same assembly.
 > <hands-on-title>Run CheckM2 on the assembly</hands-on-title>
 >
 > 1. Run {% tool [CheckM2](toolshed.g2.bx.psu.edu/repos/iuc/checkm2/checkm2/1.1.0+galaxy1) %} with the following parameters:
->    - {% icon param-collection %} *"Input MAG/SAG datasets"*: the full **Assembly FASTA** from {% tool Unicycler %}.
->    - *"Select reference genome"*: select the installed **CheckM2 DIAMOND database**.
+>    - {% icon param-collection %} *"Input MAG/SAG datasets"*: the full `Assembly FASTA` from {% tool Unicycler %}.
+>    - *"Select reference genome"*: select the installed `CheckM2 DIAMOND database`.
 >    - *"Treat input files as protein files"*: `No`.
->    - *"Model options"*: `None` to let **CheckM2** choose the model.
+>    - *"Model options"*: `None` to let {% tool CheckM2 %} choose the model.
 >
-> 2. Open the **Quality Report** and record the **Completeness** and
+> 2. Open the `Quality Report` and record the **Completeness** and
 >    **Contamination** estimates. Compare the genome size and contig
 >    count with the {% tool QUAST %} report.
 >
@@ -729,12 +735,12 @@ flanking sequences, making its genomic location easier to infer.
 > <hands-on-title> Antimicrobial resistance gene screening </hands-on-title>
 >
 > 1. Run {% tool [StarAMR](toolshed.g2.bx.psu.edu/repos/iuc/staramr/staramr_search/0.12.3+galaxy0) %} with the following parameters:
->    - {% icon param-collection %} *"Input assembly"*: the full **Assembly FASTA** from {% tool Unicycler %}
+>    - {% icon param-collection %} *"Input assembly"*: the full `Assembly FASTA` from {% tool Unicycler %}
 >    - *"Enable scanning for point mutations using the PointFinder database"*: `Escherichia coli (escherichia_coli)`
 >    - In *"Advanced options"*:
->        - *"Exclude certain AMR genes from the results"*: `Do not exclude any AMR genes`. This option tells **StarAMR** to omit hits whose reference IDs appear in `genes_to_exclude.tsv`. The list can include entries from **ResFinder**, **PointFinder**, and **PlasmidFinder**. Because StarAMR matches exact reference IDs, other variants in the same gene family can still be reported. Choose `Do not exclude any AMR genes` to disable the exclusion list.
+>        - *"Exclude certain AMR genes from the results"*: `Do not exclude any AMR genes`. This option tells {% tool StarAMR %} to omit hits whose reference IDs appear in `genes_to_exclude.tsv`. The list can include entries from **ResFinder**, **PointFinder**, and **PlasmidFinder**. Because {% tool StarAMR %} matches exact reference IDs, other variants in the same gene family can still be reported. Choose `Do not exclude any AMR genes` to disable the exclusion list.
 >
-> 2. Open the **Detailed Summary**. For each acquired AMR gene reported
+> 2. Open the `Detailed Summary`. For each acquired AMR gene reported
 >    as **Resistance**, record the gene name and its **Contig** ID.
 >    Then find the plasmid replicon hits reported as **Plasmid** and
 >    compare their contig IDs with those of the AMR genes.
@@ -743,13 +749,13 @@ flanking sequences, making its genomic location easier to infer.
 
 > <question-title>Locate AMR genes in the E. coli GPT24-02 assembly</question-title>
 >
-> 1. Which AMR genes did **StarAMR** detect, and on which contigs?
+> 1. Which AMR genes did {% tool StarAMR %} detect, and on which contigs?
 > 2. Compare the contig IDs for the AMR genes with those for the plasmid
 >    replicons. Which genes have evidence of a plasmid location?
 >
 > > <solution-title></solution-title>
 > >
-> > 1. **StarAMR** detected four acquired AMR genes. Contig **3** contains
+> > 1. {% tool StarAMR %} detected four acquired AMR genes. Contig **3** contains
 > >    `aph(3'')-Ib`, `aph(6)-Id`, and `blaTEM-1C`. Contig **5**
 > >    contains `mcr-1.1`.
 > >
@@ -772,26 +778,26 @@ flanking sequences, making its genomic location easier to infer.
 > **Illumina paired-end reads**
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R1.fastq.gz?download=1
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R2.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R1.fastq.gz
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R2.fastq.gz
 > ```
 >
 > **Pre-subsampled ONT reads**
 >
-> Use this **10% subset** to start directly at NanoPlot.
+> Use this **10% subset** to start directly at {% tool NanoPlot %}.
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT_subsample.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT_subsample.fastq.gz
 > ```
 >
 > **Full ONT reads**
 >
-> Use this file to practise subsampling. In `seqtk_sample`, set the
+> Use this file to practise subsampling. In {% tool seqtk_sample %}, set the
 > fraction to `0.10` and the random seed to `42`, then assess the
-> subset with NanoPlot.
+> subset with {% tool NanoPlot %}.
 >
 > ```text
-> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT.fastq.gz?download=1
+> https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT.fastq.gz
 > ```
 >
 > After assembly, compare your GPT24-06 results with GPT24-02. What
@@ -803,10 +809,10 @@ flanking sequences, making its genomic location easier to infer.
 # Bottom line
 
 We used Illumina and Oxford Nanopore reads from *E. coli*
-GPT24-02 to build a hybrid assembly with **Unicycler**. Comparing the reads
+GPT24-02 to build a hybrid assembly with {% tool Unicycler %}. Comparing the reads
 before and after preprocessing helped us see how filtering affected
-the amount and length of sequence available for assembly. **Bandage**,
-**QUAST**, and **CheckM2** then helped us assess the assembly's structure,
+the amount and length of sequence available for assembly. {% tool Bandage %},
+{% tool QUAST %}, and {% tool CheckM2 %} then helped us assess the assembly's structure,
 contiguity, estimated completeness, and contamination.
 
 For AMR surveillance, detecting a resistance gene is the first step.
