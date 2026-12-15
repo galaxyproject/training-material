@@ -27,6 +27,7 @@ contributions:
     - IvoLeist
   testing:
     - Sch-Da
+    - IvoLeist
   funding:
     - nfditextplus
     - ai4social
@@ -267,7 +268,7 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >
 {: .hands_on}
 
-## Unzip the aligned_textgrids
+## Unzip the aligned textgrids
 To see the output files, we need to unzip the output .zip file.
 > <hands-on-title> Unzipping your file </hands-on-title>
 >
@@ -343,7 +344,7 @@ New-fave uses the phone boundaries in the aligned TextGrid to determine when eac
 >
 {: .hands_on}
 
-# Next Steps and Use Cases
+# Next steps and use cases
 
 Once you have extracted the vowel formant measurements, the following could be the next steps for extending your analysis.
 
