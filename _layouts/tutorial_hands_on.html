@@ -429,7 +429,7 @@ download.file("{{ site.url }}{{ site.baseurl }}/{{ page.path | replace: ".md", "
                     <ol>
                         <li id="citation-text">
                             {% assign c = page.contributions.authorship | default: page.contributors %}
-                            {%- include _includes/contributor-list.html contributors=c sep=", " -%}, {{ page.last_modified_at | date: "%Y" }} <b>{{ page.title }} (Galaxy Training Materials)</b>. <a href="{{ site.url }}{{ site.baseurl }}{{page.url}}">{{ site.url }}{{ site.baseurl }}{{page.url}}</a> Online; accessed TODAY
+                            {%- include _includes/contributor-list.html contributors=c sep=", " -%}, {{ page.last_modified_at | date: "%Y" }} <b>{{ page.title }} (Galaxy Training Materials)</b>. <a href="{% if page.short_id %}https://gxy.io/GTN:{{page.short_id}}{% else %}{{ site.url }}{{ site.baseurl }}{{page.url}}{% endif %}">{% if page.short_id %}https://gxy.io/GTN:{{page.short_id}}{% else %}{{ site.url }}{{ site.baseurl }}{{page.url}}{% endif %}</a> Online; accessed TODAY
                         </li>
                         <li>
                         Hiltemann, Saskia, Rasche, Helena et al., 2023 <b>Galaxy Training: A Powerful Framework for Teaching!</b> PLOS Computational Biology <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010752">10.1371/journal.pcbi.1010752</a>
@@ -461,8 +461,8 @@ download.file("{{ site.url }}{{ site.baseurl }}/{{ page.path | replace: ".md", "
 	year = "{{ page.last_modified_at | date: "%Y"}}",
 	month = "{{ page.last_modified_at | date: "%m"}}",
 	day = "{{ page.last_modified_at | date: "%d" }}",
-	url = "{% raw %}\url{{% endraw %}{{ site.url }}{{ site.baseurl }}{{page.url}}{% raw %}}{% endraw %}",
-	note = "[Online; accessed TODAY]"
+	url = "{% raw %}\url{{% endraw %}{% if page.short_id %}https://gxy.io/GTN:{{page.short_id}}{% else %}{{ site.url }}{{ site.baseurl }}{{page.url}}{% endif %}{% raw %}}{% endraw %}",
+	note = "[Online; accessed TODAY]"}
 }
 @article{Hiltemann_2023,
 	doi = {10.1371/journal.pcbi.1010752},
@@ -478,6 +478,7 @@ download.file("{{ site.url }}{{ site.baseurl }}/{{ page.path | replace: ".md", "
 	title = {Galaxy Training: A powerful framework for teaching!},
 	journal = {PLoS Comput Biol}
 }
+
 </code>
                    </pre></div></div>
                    </p>
