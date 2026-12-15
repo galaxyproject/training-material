@@ -34,7 +34,6 @@ A repeat is a DNA sequence that occurs in more than one location, sometimes on b
 
 For **antimicrobial resistance (AMR)** surveillance, the location of a resistance gene can be as informative as its identity. When the same resistance gene is detected in multiple isolates, its surrounding sequence can help investigators distinguish between the spread of a resistant bacterial lineage and the movement of a resistance-carrying plasmid between lineages. A hybrid assembly can provide evidence that a gene is carried on a plasmid or on the chromosome. Establishing transmission requires comparing multiple isolates and considering the epidemiological evidence.
 
-
 > <agenda-title></agenda-title>
 >
 > In this tutorial, we will cover:
@@ -49,7 +48,6 @@ For **antimicrobial resistance (AMR)** surveillance, the location of a resistanc
 In this tutorial, we will use paired-end Illumina and Oxford Nanopore Technologies (ONT) reads from *Escherichia coli* isolate **GPT24-02** ([BioSample SAMEA117852473](https://www.ncbi.nlm.nih.gov/biosample/49875565)) as an example. We will assess the quality of the raw reads and screen for potential contamination. We will then trim adapters, filter the reads, and build a hybrid assembly with {% tool Unicycler %}.
 
 After assembly, we will inspect the assembly graph, assess assembly quality, and estimate genome completeness and contamination. Finally, we will screen the assembled genome for AMR determinants and examine what the contigs and assembly graph can tell us about where detected resistance genes are located.
-
 
 # Let's get started
 
@@ -71,7 +69,7 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
 >    https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz
 >    ```
->    
+>
 >    ***Full Oxford Nanopore reads***
 >
 >    ```
@@ -87,9 +85,14 @@ Your first hybrid assembly might feel like a big task, but you’ll build it one
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
 > 3. Rename the datasets `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`. Name the ONT dataset `Ecoli_ONT_full` or `Ecoli_ONT_subset`, depending on the file you imported.
+>
 > 4. After the uploads finish, check that Galaxy recognized each dataset as FASTQ.
 >
 >    {% snippet faqs/galaxy/datasets_change_datatype.md %}
+>
+> 5. Create a **List of Paired Datasets** from the `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` datasets and name the collection `Ecoli_Illumina_paired`. Check that `Ecoli_Illumina_R1` is **forward** and `Ecoli_Illumina_R2` is **reverse**.
+>
+>    {% snippet faqs/galaxy/collections_build_list_paired.md %}
 >
 {: .hands_on}
 
@@ -161,7 +164,7 @@ In this tutorial, we will use Galaxy to:
 
 > <details-title> With Illumina paired-end reads </details-title>
 >
-> We will examine R1 and R2 separately because the two read directions can have different quality profiles.
+> We will examine the quality reports for R1 and R2 separately because the two read directions can have different quality profiles. Flattening the collection creates a list of individual datasets for quality assessment without merging the reads. Keep the original paired collection for preprocessing.
 >
 {: .details}
 
@@ -173,10 +176,13 @@ In this tutorial, we will use Galaxy to:
 
 > <hands-on-title> Run FastQC </hands-on-title>
 >
-> 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
->    - {% icon param-files %} *"Raw read data from your current history"*: `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
+> 1. Run {% tool [Flatten collection](__FLATTEN__) %} with the following parameters:
+>    - {% icon param-collection %} *"Input Collection"*: `Ecoli_Illumina_paired`
 >
-> 2. Open the {% tool FastQC %} **Webpage** outputs from each dataset and compare the R1 and R2 reports.
+> 2. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
+>    - {% icon param-collection %} *"Raw read data from your current history"*: output of running {% tool [Flatten collection](__FLATTEN__) %} on the `Ecoli_Illumina_paired` collection
+>
+> 3. Open the {% tool FastQC %} **Webpage** outputs for each dataset and compare the R1 and R2 reports.
 >
 {: .hands_on}
 
@@ -252,7 +258,7 @@ across isolates or sequencing batches.
 >        - *"Which tool was used generate logs?"*: `FastQC`
 >        - *"FastQC output"*: `+ Insert FastQC Output`
 >            - *"Type of FastQC output?"*: `Raw data`
->            - *"FastQC output"*: the {% tool FastQC %} `RawData` outputs from `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
+>            - {% icon param-collection %} *"FastQC output"*: the `RawData` output collection from {% tool FastQC %}
 >
 > 2. Open the {% tool MultiQC %} HTML report. Check that both mates are listed,
 >    then compare their **sequence counts**, **per-base sequence quality**,
@@ -289,16 +295,9 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 >
 {: .details}
 
-> <hands-on-title> Create a paired collection and run fastp </hands-on-title>
+> <hands-on-title> Run fastp </hands-on-title>
 >
-> 1. Select `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` in your Galaxy history.
->    Create a **List of Paired Datasets** containing one pair. Check that
->    `Ecoli_Illumina_R1` is **forward** and `Ecoli_Illumina_R2` is **reverse**.
->    Name the collection `Ecoli_Illumina_paired`.
->
->    {% snippet faqs/galaxy/collections_build_list_paired.md %}
->
-> 2. Run {% tool [fastp](toolshed.g2.bx.psu.edu/repos/iuc/fastp/fastp/1.4.0+galaxy0) %} with the following parameters:
+> 1. Run {% tool [fastp](toolshed.g2.bx.psu.edu/repos/iuc/fastp/fastp/1.4.0+galaxy0) %} with the following parameters:
 >    - *"Single-end or paired reads"*: `Paired Collection`
 >        - {% icon param-collection %} *"Select paired collection(s)"*: `Ecoli_Illumina_paired`
 >    - In *"Duplicated Reads Options"*:
@@ -306,10 +305,10 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 >    - Leave the other settings at their defaults. Keep read merging off
 >      so the output contains separate forward and reverse FASTQ files.
 >
-> 3. Open the {% tool fastp %} HTML report. Under **Summary**, compare **total reads**
+> 2. Open the {% tool fastp %} HTML report. Under **Summary**, compare **total reads**
 >    and **total bases** before and after filtering.
 >
-> 4. Rename the cleaned paired collection `Ecoli_Illumina_cleaned` and keep it for the {% tool Unicycler %} step.
+> 3. Rename the cleaned paired collection `Ecoli_Illumina_cleaned` and keep it for the {% tool Unicycler %} step.
 >
 {: .hands_on}
 
@@ -362,17 +361,20 @@ with the results from the raw reads.
 
 > <hands-on-title> Check Illumina read quality after fastp </hands-on-title>
 >
-> 1. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
->    - {% icon param-files %} *"Raw read data from your current history"*: cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2` from {% tool fastp %}. If the files are inside the cleaned paired collection `Ecoli_Illumina_cleaned`, expand the collection to find each mate.
-> 
-> 2. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}.
+> 1. Run {% tool [Flatten collection](__FLATTEN__) %} with the following parameters:
+>    - {% icon param-collection %} *"Input Collection"*: `Ecoli_Illumina_cleaned`
+>
+> 2. Run {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1) %} with the following parameters:
+>    - {% icon param-collection %} *"Raw read data from your current history"*: output of running {% tool [Flatten collection](__FLATTEN__) %} on the `Ecoli_Illumina_cleaned` collection
+>
+> 3. Run {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1) %}.
 >    - *"1: Results"*:
 >        - *"Which tool was used generate logs?"*: `FastQC`
 >        - *"FastQC output"*: `+ Insert FastQC Output`
 >            - *"Type of FastQC output?"*: `Raw data`
->            - *"FastQC output"*: the {% tool FastQC %} `RawData` outputs from cleaned `Ecoli_Illumina_R1` and `Ecoli_Illumina_R2`
-> 
-> 3. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
+>            - {% icon param-collection %} *"FastQC output"*: the `RawData` output collection from {% tool FastQC %}
+>
+> 4. Open the {% tool MultiQC %} HTML report. Compare processed R1 with raw R1, and
 >    processed R2 with raw R2. Check **sequence counts**,
 >    **per-base sequence quality**, and **adapter content**.
 >
@@ -412,7 +414,7 @@ ONT sequencing generates reads with a wide range of lengths. Long reads can span
 > | Read N50 | Read length at which reads of that length or longer account for at least half of all sequenced bases | Summarizes read length by weighting each read by the number of bases it contributes. |
 > | Mean read quality | Average of the per-read quality scores | Gives an overview of read quality across the dataset. |
 > | Quality versus read length | How read quality varies with read length | Helps you assess whether the longest reads also have usable quality. |
-> 
+>
 {: .comment}
 
 > <question-title>Estimate ONT depth before trimming</question-title>
@@ -489,7 +491,7 @@ For this exercise, we will apply a minimum read length of 2,000 bases. Choose a 
 > 1. Run {% tool [NanoPlot](toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0) %} with the following parameters:
 >    - *"Select multifile mode"*: `batch`
 >    - *"Type of the file(s) to work on"*: `fastq`
->    - {% icon param-file %} *"files"*: the `filtered FASTQ` from {% tool Filtlong %}
+>    - {% icon param-file %} *"files"*: the `Filtered FASTQ` from {% tool Filtlong %}
 >    - *"Options for filtering or transforming input prior to plotting"*:
 >        - *"Logarithmic scaling of lengths in plots."*: `Yes`
 >    - Leave NanoPlot's filtering and downsampling options unset.
@@ -510,7 +512,7 @@ report to estimate species abundance for the Illumina reads.
 > <hands-on-title> Classify the raw Illumina reads with Kraken2 </hands-on-title>
 >
 > 1. Run {% tool [Kraken2](toolshed.g2.bx.psu.edu/repos/iuc/kraken2/kraken2/2.17.2+galaxy0) %} with the following settings:
->    - *"Single or paired reads"*: `Paired` 
+>    - *"Single or paired reads"*: `Paired`
 >        - *"Input sequences"*: the raw `Ecoli_Illumina_paired`.
 >    - *"Select a Kraken2 database"*: `PlusPF-16`
 >    - *"Print a report with aggregate counts/clade to file"*: `Yes`.
