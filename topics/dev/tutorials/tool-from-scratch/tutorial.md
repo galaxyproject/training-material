@@ -27,6 +27,7 @@ contributions:
     - astrovsky01
     - davebx
     - bernt-matthias
+  editing:
     - lissandrakruse
 
 recordings:
