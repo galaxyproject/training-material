@@ -48,7 +48,7 @@ recordings:
   youtube_id: B8pIQZPf21Y
   speakers:
   - abretaud
-- youtube_id: TODO
+- youtube_id: 00Dq4TrZvAM
   length: 23M
   galaxy_version: 26.1.3.dev0
   date: '2026-11-27'
