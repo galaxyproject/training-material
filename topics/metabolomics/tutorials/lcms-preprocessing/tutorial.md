@@ -22,12 +22,6 @@ contributions:
     - jfrancoismartin
     - lecorguille
     - workflow4metabolomics
-contributions:
-  authorship:
-    - melpetera
-    - jfrancoismartin
-    - lecorguille
-    - workflow4metabolomics
   editing: []
   funding:
     - elixir-europe

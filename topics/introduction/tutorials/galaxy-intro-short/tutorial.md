@@ -389,7 +389,7 @@ Where is your first history, called "My Analysis"?
 
 > <hands-on-title>View histories in <i>History Multiview</i></hands-on-title>
 > One of the ways to view multiple histories at once in Galaxy is through the **History Multiview**
-> 1. There are multiple ways to get to the multview:
+> 1. There are multiple ways to get to the multiview:
 >    - Click the {% icon galaxy-multihistory %} **History Multiview** activity in the activity bar
 >    - Or, click {% icon galaxy-history-options %} (**History options**) and then click the {% icon galaxy-columns %} **Show Histories side-by-side** option
 >    ![History options menu dropdown showing you have 163 histories, and a show histories side-by-side button.](../../images/galaxy_interface_history_switch.png){:width="320px"}

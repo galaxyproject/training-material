@@ -13,8 +13,9 @@ key_points:
 contributions:
   authorship:
     - mvdbeek
-    - hexylena
     - lldelisle
+    - hexylena
+    - natefoo
 subtopic: features
 requirements:
   - type: "internal"

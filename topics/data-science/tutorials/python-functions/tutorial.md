@@ -32,6 +32,7 @@ subtopic: python-modular
 contributions:
   authorship:
     - carpentries
+  editing:
     - hexylena
     - dirowa
     - bazante1

@@ -34,6 +34,7 @@ contributions:
     - hexylena
     - bazante1
     - dirowa
+  funding:
     - avans-atgm
 abbreviations:
   SciWMS: Scientific Workflow Management System

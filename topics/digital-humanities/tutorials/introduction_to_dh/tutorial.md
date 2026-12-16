@@ -170,7 +170,7 @@ The contents of the file will be displayed in the central Galaxy panel. If the d
 >
 > 2. Check the datatype - is it **txt**? Then you are all set. Otherwise, adapt the datatype.
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
+>    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="txt" %}
 >
 > 3. **Add a tag** to each dataset, corresponding to the file's origin.
 >    - One saying `#cheap` for the file from the cheap repository (SoY_Cheap_Repo_Source.txt)

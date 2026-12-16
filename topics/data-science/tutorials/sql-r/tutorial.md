@@ -33,7 +33,9 @@ key_points:
 contributions:
   authorship:
     - carpentries
+  editing:
     - hexylena
+  funding:
     - avans-atgm
 subtopic: sql
 

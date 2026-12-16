@@ -17,6 +17,9 @@ contributions:
     - natefoo
     - nsoranzo
     - hexylena
+  editing:
+    - martenson
+    - mvdbeek
 subtopic: features
 tags:
   - authentication

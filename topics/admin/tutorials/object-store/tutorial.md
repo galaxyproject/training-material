@@ -16,6 +16,10 @@ contributions:
     - natefoo
     - hexylena
     - gmauro
+  editing:
+    - jmchilton
+    - elichad
+    - lopiola
 subtopic: data
 tags:
   - ansible

@@ -54,9 +54,11 @@ key_points:
 contributions:
   authorship:
     - carpentries
+  editing:
     - hexylena
     - dirowa
     - bazante1
+  funding:
     - avans-atgm
 subtopic: sql
 

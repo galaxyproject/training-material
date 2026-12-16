@@ -27,6 +27,7 @@ key_points:
 contributions:
   authorship:
     - hexylena
+  editing:
     - tomasvondrak
 requirements:
   - type: "internal"

@@ -9,9 +9,9 @@ slack_channel:  gta_digitalhumanities
 
 contributions:
     organisers:
-        - sch-da
+        - Sch-Da
     instructors:
-        - sch-da
+        - Sch-Da
 
 program:
   - section: "Digital Humanities"

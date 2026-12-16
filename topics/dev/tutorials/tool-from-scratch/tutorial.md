@@ -21,6 +21,7 @@ key_points:
   - Anyone can write and deploy a tool wrapper!
 subtopic: tooldev
 
+#TODO: please check contribution roles roles below and remove this line if done
 contributions:
   authorship:
     - astrovsky01
