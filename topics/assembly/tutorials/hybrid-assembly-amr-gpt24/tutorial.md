@@ -740,7 +740,7 @@ flanking sequences, making its genomic location easier to infer.
 >    - {% icon param-collection %} *"Input assembly"*: the full `Assembly FASTA` from {% tool Unicycler %}
 >    - *"Enable scanning for point mutations using the PointFinder database"*: `Escherichia coli (escherichia_coli)`
 >    - In *"Advanced options"*:
->        - *"Exclude certain AMR genes from the results"*: `Do not exclude any AMR genes`. This option tells {% tool StarAMR %} to omit hits whose reference IDs appear in `genes_to_exclude.tsv`. The list can include entries from **ResFinder**, **PointFinder**, and **PlasmidFinder**. Because {% tool StarAMR %} matches exact reference IDs, other variants in the same gene family can still be reported. Choose `Do not exclude any AMR genes` to disable the exclusion list.
+>        - *"Exclude certain AMR genes from the results"*: `Do not exclude any AMR genes`. This disables the gene exclusion list, allowing comprehensive AMR screening without excluding detected resistance genes based on this list.
 >
 > 2. Open the `Detailed Summary`. For each acquired AMR gene reported
 >    as **Resistance**, record the gene name and its **Contig** ID.
