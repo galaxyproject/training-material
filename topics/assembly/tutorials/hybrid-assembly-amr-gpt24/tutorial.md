@@ -335,19 +335,19 @@ After assessing the raw Illumina data, we can perform preprocessing. {% tool fas
 > >    reliable genome assembly, variant detection, and identifying AMR-associated
 > >    genomic features.
 > >
-> > To calculate coverage, use [SAMtools](https://www.htslib.org/). Reads must
+> > To calculate coverage, use the [SAMtools](https://www.htslib.org/) Galaxy tool {% tool Samtools coverage %}. Reads must
 > > first be mapped to a suitable reference genome (of high quality and
 > > completeness) and the resulting BAM file must be sorted.
 > >
-> > Two useful commands are:
+> > Two useful {% tool Samtools %} Galaxy tools are:
 > >
-> > ```bash
-> > # Calculate per-position sequencing depth
-> > samtools depth -a sample.sorted.bam
+> > 1. {% tool [Samtools depth](toolshed.g2.bx.psu.edu/repos/iuc/samtools_depth/samtools_depth/1.22+galaxy1) %} (calculate per-position sequencing depth):
+> >   - *"BAM files"*: `Sorted BAM`
+> >   - *"Output all positions"*: `Output all positions (including those with zero depth) (-a)`
 > >
-> > # Summarise coverage across the reference
-> > samtools coverage sample.sorted.bam
-> > ```
+> > 2. {% tool [Samtools coverage](toolshed.g2.bx.psu.edu/repos/iuc/samtools_coverage/samtools_coverage/1.22+galaxy3) %}: (summarise coverage across the reference)
+> >   - *"Are you pooling bam files?"*: `No`
+> >       - *"BAM file"*: `Sorted BAM`
 > >
 > {: .solution}
 >
