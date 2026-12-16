@@ -40,7 +40,7 @@ contributions:
   - melbournebioinformatics
   - AustralianBioCommons
 recordings:
-- youtube_id: TODO
+- youtube_id: GgoV1HxdYhI
   length: 41M
   galaxy_version: 26.1.3.dev0
   date: '2026-11-27'
