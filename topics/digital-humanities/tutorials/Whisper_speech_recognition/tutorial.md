@@ -83,8 +83,11 @@ You can upload data in various ways. Here are some examples:
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
 > 4. Check the Datatype
+>     
+>     If it is *mp4* or another format WhisperX can work with, you are all set. 
+>     Otherwise, change the datatype to **mp4**.
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
+>    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="mp4" %}
 >
 {: .hands_on}
 
@@ -103,12 +106,10 @@ But how can you watch the video? If you try to access it via the view option, a 
 But you do not need to download the file - you can watch it directly within Galaxy:
 
 > <hands-on-title> Watch the Video </hands-on-title>
->
-1. In the **Activity bar**, click on **Visualisations** {% icon galaxy-visualise %}.
-2. Search for **Media Player** and **click on it**.
-3. In the drop-down menu, select `1960_kennedy-nixon_1.mp4`. A black screen appears.
-4. Click on the **Play icon** in the middle and take a look at the video.
->
+> 1. In the **Activity bar**, click on **Visualisations** {% icon galaxy-visualise %}.
+> 2. Search for **Media Player** and **click on it**.
+> 3. In the drop-down menu, select `1960_kennedy-nixon_1.mp4`. A black screen appears.
+> 4. Click on the **Play icon** in the middle and take a look at the video.
 {: .hands_on}
 
 > <question-title></question-title>
