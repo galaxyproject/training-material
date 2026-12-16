@@ -1,1 +1,476 @@
-{"a_galaxy_workflow": "true", "annotation": "Compute indicators for Champs blocs", "format-version": "0.1", "name": "Champs blocs indicators", "steps": {"0": {"annotation": "", "content_id": null, "errors": null, "id": 0, "input_connections": {}, "inputs": [{"description": "", "name": "champbloc_ivr_val.csv"}], "label": "champbloc_ivr_val.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 217.671875, "height": 82.171875, "left": 386, "right": 586, "top": 135.5, "width": 200, "x": 386, "y": 135.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "eeb5efda-5d7d-4220-8e0f-2587fdf3ad7d", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "5fcbefd3-c2d2-4e85-8b90-8f1227afbd62"}]}, "1": {"annotation": "", "content_id": null, "errors": null, "id": 1, "input_connections": {}, "inputs": [{"description": "", "name": "champbloc_ivr.csv"}], "label": "champbloc_ivr.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 305.671875, "height": 82.171875, "left": 383, "right": 583, "top": 223.5, "width": 200, "x": 383, "y": 223.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "5a645b0a-9709-45d2-84d2-a334316ca860", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "4580be50-8a61-4930-b031-e63701223b3b"}]}, "2": {"annotation": "", "content_id": null, "errors": null, "id": 2, "input_connections": {}, "inputs": [{"description": "", "name": "ficheterrain_val.csv"}], "label": "ficheterrain_val.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 400.671875, "height": 82.171875, "left": 380, "right": 580, "top": 318.5, "width": 200, "x": 380, "y": 318.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "dad7d6cf-b728-4e05-bf85-437bb84d71cd", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "16a16950-c439-4f47-9d23-e433152ac9e3"}]}, "3": {"annotation": "", "content_id": null, "errors": null, "id": 3, "input_connections": {}, "inputs": [{"description": "", "name": "ficheterrain.csv"}], "label": "ficheterrain.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 481.28125, "height": 61.78125, "left": 380, "right": 580, "top": 419.5, "width": 200, "x": 380, "y": 419.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "82b42eb2-7530-4b90-884e-5f837b027dc7", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "ba5ad2d3-b368-45ad-8a68-f4150f74b505"}]}, "4": {"annotation": "", "content_id": null, "errors": null, "id": 4, "input_connections": {}, "inputs": [{"description": "", "name": "champbloc_qecb_val.csv"}], "label": "champbloc_qecb_val.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 579.671875, "height": 82.171875, "left": 379, "right": 579, "top": 497.5, "width": 200, "x": 379, "y": 497.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "34ec646b-ef25-4263-94db-d082e546a69f", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "5a2619ce-3765-47c8-9d22-11903e0552a4"}]}, "5": {"annotation": "", "content_id": null, "errors": null, "id": 5, "input_connections": {}, "inputs": [{"description": "", "name": "champbloc_qecb.csv"}], "label": "champbloc_qecb.csv", "name": "Input dataset", "outputs": [], "position": {"bottom": 680.671875, "height": 82.171875, "left": 379, "right": 579, "top": 598.5, "width": 200, "x": 379, "y": 598.5}, "tool_id": null, "tool_state": "{\"optional\": false, \"tag\": \"\"}", "tool_version": null, "type": "data_input", "uuid": "cb4cf37d-788d-42e5-9810-77b2ca4d190e", "workflow_outputs": [{"label": null, "output_name": "output", "uuid": "b1b2286a-a7af-4b5a-9ea0-c9ea60a48ba0"}]}, "6": {"annotation": "", "content_id": "cb_ivr", "errors": null, "id": 6, "input_connections": {"fiche_term": {"id": 3, "output_name": "output"}, "fiche_val": {"id": 2, "output_name": "output"}, "input_data": {"id": 0, "output_name": "output"}, "input_data2": {"id": 1, "output_name": "output"}}, "inputs": [{"description": "runtime parameter for tool IVR", "name": "fiche_term"}, {"description": "runtime parameter for tool IVR", "name": "fiche_val"}, {"description": "runtime parameter for tool IVR", "name": "input_data"}, {"description": "runtime parameter for tool IVR", "name": "input_data2"}], "label": null, "name": "IVR", "outputs": [{"name": "plots", "type": "input"}, {"name": "output_rds", "type": "input"}, {"name": "output_ivr", "type": "tabular"}], "position": {"bottom": 392.625, "height": 245.125, "left": 1079, "right": 1279, "top": 147.5, "width": 200, "x": 1079, "y": 147.5}, "post_job_actions": {}, "tool_id": "cb_ivr", "tool_state": "{\"fiche_term\": {\"__class__\": \"RuntimeValue\"}, \"fiche_val\": {\"__class__\": \"RuntimeValue\"}, \"input_data\": {\"__class__\": \"RuntimeValue\"}, \"input_data2\": {\"__class__\": \"RuntimeValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}", "tool_version": "0.0.0", "type": "tool", "uuid": "7a3c6336-6af4-4122-82a9-2b1476f471bd", "workflow_outputs": [{"label": null, "output_name": "plots", "uuid": "81408705-3fb8-41af-b329-fc9fbd360f52"}, {"label": null, "output_name": "output_rds", "uuid": "e2dc091a-bb27-4132-9196-95a44ef78597"}, {"label": null, "output_name": "output_ivr", "uuid": "60b6f4c5-a080-4daf-9f28-0c03132d42f2"}]}, "7": {"annotation": "", "content_id": "cb_qecb", "errors": null, "id": 7, "input_connections": {"fiche_term": {"id": 3, "output_name": "output"}, "fiche_val": {"id": 2, "output_name": "output"}, "input_data": {"id": 4, "output_name": "output"}, "input_data2": {"id": 5, "output_name": "output"}}, "inputs": [{"description": "runtime parameter for tool QECB", "name": "fiche_term"}, {"description": "runtime parameter for tool QECB", "name": "fiche_val"}, {"description": "runtime parameter for tool QECB", "name": "input_data"}, {"description": "runtime parameter for tool QECB", "name": "input_data2"}], "label": null, "name": "QECB", "outputs": [{"name": "plots", "type": "input"}, {"name": "output_rds", "type": "input"}, {"name": "output_qecb", "type": "tabular"}], "position": {"bottom": 663.625, "height": 245.125, "left": 1092, "right": 1292, "top": 418.5, "width": 200, "x": 1092, "y": 418.5}, "post_job_actions": {}, "tool_id": "cb_qecb", "tool_state": "{\"fiche_term\": {\"__class__\": \"RuntimeValue\"}, \"fiche_val\": {\"__class__\": \"RuntimeValue\"}, \"input_data\": {\"__class__\": \"RuntimeValue\"}, \"input_data2\": {\"__class__\": \"RuntimeValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}", "tool_version": "0.0.0", "type": "tool", "uuid": "615551d9-0f93-4801-9a53-645448ee83db", "workflow_outputs": [{"label": null, "output_name": "plots", "uuid": "3f823485-3454-4b57-a9f0-5071ae870aa0"}, {"label": null, "output_name": "output_rds", "uuid": "6ba691f4-0a10-46c2-8737-1a7405becf8f"}, {"label": null, "output_name": "output_qecb", "uuid": "de7b3d96-08d8-4f9e-884a-d1eefde7a670"}]}, "8": {"annotation": "", "content_id": "cb_eco", "errors": null, "id": 8, "input_connections": {"input_data": {"id": 7, "output_name": "output_rds"}}, "inputs": [{"description": "runtime parameter for tool Ecology", "name": "input_data"}], "label": "Champs blocs indicators", "name": "Ecology", "outputs": [{"name": "plots", "type": "input"}, {"name": "output_rds", "type": "input"}, {"name": "output_eco", "type": "tabular"}], "position": {"bottom": 659.84375, "height": 174.34375, "left": 1404, "right": 1604, "top": 485.5, "width": 200, "x": 1404, "y": 485.5}, "post_job_actions": {}, "tool_id": "cb_eco", "tool_state": "{\"input_data\": {\"__class__\": \"RuntimeValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}", "tool_version": "0.0.0", "type": "tool", "uuid": "d4897790-0e61-425a-a7d8-3120e653de81", "workflow_outputs": [{"label": null, "output_name": "plots", "uuid": "6ba51e6e-8183-478d-a1f6-adee124a18aa"}, {"label": null, "output_name": "output_rds", "uuid": "14901eab-4866-4d92-ac9e-e79390cd6b4d"}, {"label": null, "output_name": "output_eco", "uuid": "ef6de5cf-0d90-47f1-bda9-0f44a7837555"}]}}, "tags": ["ecology"], "uuid": "d662eed2-858e-49e0-b885-24aa54c468e2", "version": 1}
+{
+    "a_galaxy_workflow": "true",
+    "format-version": "0.1",
+    "name": "Champs blocs indicators",
+    "annotation": "Boulder field indicators (IVR, QECB dissimilarity, diversity) from an ESTAMP V2 export (export.csv and bloc_Q1 to bloc_Q5). The export is converted to the ESTAMP V1 format and added after the V1 history embedded in the tools, so the indicators cover the whole series since 2014.",
+    "creator": [
+        {
+            "class": "Organization",
+            "name": "Geomatys"
+        }
+    ],
+    "tags": [
+        "ecology"
+    ],
+    "version": 1,
+    "uuid": "6c1992a6-d293-42be-8a49-41fc819e9aab",
+    "steps": {
+        "0": {
+            "id": 0,
+            "type": "data_input",
+            "label": "export.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: one row per fiche (export.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: one row per fiche (export.csv)",
+                    "name": "export.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 0
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "38878509-b470-4ec0-97f2-882b67a208b2",
+            "workflow_outputs": []
+        },
+        "1": {
+            "id": 1,
+            "type": "data_input",
+            "label": "bloc_Q1.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: blocks of quadrat 1 (bloc_Q1.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: blocks of quadrat 1 (bloc_Q1.csv)",
+                    "name": "bloc_Q1.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 110
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "93485629-0985-457a-aed3-0de2952e8e83",
+            "workflow_outputs": []
+        },
+        "2": {
+            "id": 2,
+            "type": "data_input",
+            "label": "bloc_Q2.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: blocks of quadrat 2 (bloc_Q2.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: blocks of quadrat 2 (bloc_Q2.csv)",
+                    "name": "bloc_Q2.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 220
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "96a5f859-6904-47d9-8028-fd4d1463d74e",
+            "workflow_outputs": []
+        },
+        "3": {
+            "id": 3,
+            "type": "data_input",
+            "label": "bloc_Q3.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: blocks of quadrat 3 (bloc_Q3.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: blocks of quadrat 3 (bloc_Q3.csv)",
+                    "name": "bloc_Q3.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 330
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "109d16e5-d1ab-4d29-80b4-eff62783b635",
+            "workflow_outputs": []
+        },
+        "4": {
+            "id": 4,
+            "type": "data_input",
+            "label": "bloc_Q4.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: blocks of quadrat 4 (bloc_Q4.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: blocks of quadrat 4 (bloc_Q4.csv)",
+                    "name": "bloc_Q4.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 440
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "996fee92-b072-4824-9c24-2ef9dbf3d5fc",
+            "workflow_outputs": []
+        },
+        "5": {
+            "id": 5,
+            "type": "data_input",
+            "label": "bloc_Q5.csv",
+            "name": "Input dataset",
+            "annotation": "ESTAMP V2 export: blocks of quadrat 5 (bloc_Q5.csv)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "ESTAMP V2 export: blocks of quadrat 5 (bloc_Q5.csv)",
+                    "name": "bloc_Q5.csv"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 550
+            },
+            "tool_state": "{\"optional\": false, \"format\": [\"csv\"], \"tag\": null}",
+            "uuid": "a31971eb-5fa9-46b5-846e-74f04f12d5ea",
+            "workflow_outputs": []
+        },
+        "6": {
+            "id": 6,
+            "type": "parameter_input",
+            "label": "Include draft fiches",
+            "name": "Input parameter",
+            "annotation": "Include the fiches in the Brouillon state (left out by default, with a warning)",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "Include the fiches in the Brouillon state (left out by default, with a warning)",
+                    "name": "Include draft fiches"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 660
+            },
+            "tool_state": "{\"default\": false, \"parameter_type\": \"boolean\", \"optional\": false}",
+            "uuid": "66a51b27-e751-4849-924d-047fde8808a5",
+            "workflow_outputs": []
+        },
+        "7": {
+            "id": 7,
+            "type": "parameter_input",
+            "label": "Last year of the data",
+            "name": "Input parameter",
+            "annotation": "Last year of the data, end of the date axis of the dissimilarity plots per site",
+            "content_id": null,
+            "tool_id": null,
+            "tool_version": null,
+            "errors": null,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "Last year of the data, end of the date axis of the dissimilarity plots per site",
+                    "name": "Last year of the data"
+                }
+            ],
+            "outputs": [],
+            "position": {
+                "left": 0,
+                "top": 770
+            },
+            "tool_state": "{\"default\": 2026, \"parameter_type\": \"integer\", \"optional\": false}",
+            "uuid": "d67c950b-220c-4377-a7ce-3e25f321a81a",
+            "workflow_outputs": []
+        },
+        "8": {
+            "id": 8,
+            "type": "tool",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_ivr/cb_ivr/0.1.0+galaxy0",
+            "tool_version": "0.1.0+galaxy0",
+            "name": "IVR",
+            "label": "IVR",
+            "annotation": "Visual boulder turning indicator (IVR), ESTAMP V2 export converted with the V1 history",
+            "errors": null,
+            "input_connections": {
+                "source|export": {
+                    "id": 0,
+                    "output_name": "output"
+                },
+                "source|include_drafts": {
+                    "id": 6,
+                    "output_name": "output"
+                },
+                "source|bloc_q1": {
+                    "id": 1,
+                    "output_name": "output"
+                },
+                "source|bloc_q2": {
+                    "id": 2,
+                    "output_name": "output"
+                },
+                "source|bloc_q3": {
+                    "id": 3,
+                    "output_name": "output"
+                },
+                "source|bloc_q4": {
+                    "id": 4,
+                    "output_name": "output"
+                },
+                "source|bloc_q5": {
+                    "id": 5,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [],
+            "position": {
+                "left": 400,
+                "top": 0
+            },
+            "outputs": [
+                {
+                    "name": "output_ivr",
+                    "type": "rdata"
+                },
+                {
+                    "name": "plots",
+                    "type": "input"
+                },
+                {
+                    "name": "output_report",
+                    "type": "input"
+                }
+            ],
+            "post_job_actions": {},
+            "tool_state": "{\"source\": {\"format\": \"v2\", \"__current_case__\": 1, \"include_drafts\": {\"__class__\": \"ConnectedValue\"}, \"sep\": \"auto\", \"export\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q1\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q2\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q3\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q4\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q5\": {\"__class__\": \"ConnectedValue\"}}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+            "uuid": "822ce52f-e644-4a6c-b80c-15c1bea4629f",
+            "workflow_outputs": [
+                {
+                    "label": "IVR Rdata",
+                    "output_name": "output_ivr",
+                    "uuid": "004cb3a4-6e8b-4762-98fd-9760af9548d7"
+                },
+                {
+                    "label": "IVR plots",
+                    "output_name": "plots",
+                    "uuid": "aa0a4f38-c652-4a01-91c9-e124ffb74e24"
+                },
+                {
+                    "label": "IVR reports",
+                    "output_name": "output_report",
+                    "uuid": "094bcfe1-dcbf-4959-9439-b3601651ee03"
+                }
+            ]
+        },
+        "9": {
+            "id": 9,
+            "type": "tool",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_dissim/cb_dissim/0.1.0+galaxy0",
+            "tool_version": "0.1.0+galaxy0",
+            "name": "QECB-Dissimilarity",
+            "label": "QECB-Dissimilarity",
+            "annotation": "Dissimilarity indicator (QECB), reference quality scale",
+            "errors": null,
+            "input_connections": {
+                "source|export": {
+                    "id": 0,
+                    "output_name": "output"
+                },
+                "source|include_drafts": {
+                    "id": 6,
+                    "output_name": "output"
+                },
+                "source|bloc_q1": {
+                    "id": 1,
+                    "output_name": "output"
+                },
+                "source|bloc_q2": {
+                    "id": 2,
+                    "output_name": "output"
+                },
+                "source|bloc_q3": {
+                    "id": 3,
+                    "output_name": "output"
+                },
+                "source|bloc_q4": {
+                    "id": 4,
+                    "output_name": "output"
+                },
+                "source|bloc_q5": {
+                    "id": 5,
+                    "output_name": "output"
+                },
+                "choice_date": {
+                    "id": 7,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [],
+            "position": {
+                "left": 400,
+                "top": 450
+            },
+            "outputs": [
+                {
+                    "name": "output_qecb",
+                    "type": "rdata"
+                },
+                {
+                    "name": "output_eco",
+                    "type": "rdata"
+                },
+                {
+                    "name": "output_matri",
+                    "type": "rdata"
+                },
+                {
+                    "name": "plots_bf",
+                    "type": "input"
+                },
+                {
+                    "name": "plots_bm",
+                    "type": "input"
+                },
+                {
+                    "name": "plots",
+                    "type": "input"
+                }
+            ],
+            "post_job_actions": {},
+            "tool_state": "{\"source\": {\"format\": \"v2\", \"__current_case__\": 1, \"include_drafts\": {\"__class__\": \"ConnectedValue\"}, \"sep\": \"auto\", \"export\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q1\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q2\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q3\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q4\": {\"__class__\": \"ConnectedValue\"}, \"bloc_q5\": {\"__class__\": \"ConnectedValue\"}}, \"choice\": \"Y\", \"choice_date\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+            "uuid": "b5c12eb9-837a-4ab4-9677-eec3ade7fb5d",
+            "workflow_outputs": [
+                {
+                    "label": "Clean Rdata",
+                    "output_name": "output_qecb",
+                    "uuid": "f35fe71a-9cd1-4d27-83de-c1cc338849da"
+                },
+                {
+                    "label": "Bret Rdata",
+                    "output_name": "output_eco",
+                    "uuid": "2107f897-103b-4fa4-abfd-7acef9428107"
+                },
+                {
+                    "label": "Matrice full Rdata",
+                    "output_name": "output_matri",
+                    "uuid": "e9ac81f4-2c3d-4399-a1a4-94cd50b17827"
+                },
+                {
+                    "label": "Fixed and mobile blocks upper face plots",
+                    "output_name": "plots_bf",
+                    "uuid": "46acecce-75e1-45d9-aad1-876f40ff7e83"
+                },
+                {
+                    "label": "Mobile blocks upper and lower face plots",
+                    "output_name": "plots_bm",
+                    "uuid": "4ac17c18-4606-4361-b6f2-8b342e673dbc"
+                },
+                {
+                    "label": "Distance plots",
+                    "output_name": "plots",
+                    "uuid": "7095ecdf-6265-46d5-bc0a-618214bc07f2"
+                }
+            ]
+        },
+        "10": {
+            "id": 10,
+            "type": "tool",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/ecology/cb_div/cb_div/0.1.0+galaxy0",
+            "tool_version": "0.1.0+galaxy0",
+            "name": "Diversity",
+            "label": "Diversity",
+            "annotation": "Diversity indices per block face",
+            "errors": null,
+            "input_connections": {
+                "input_data": {
+                    "id": 9,
+                    "output_name": "output_qecb"
+                }
+            },
+            "inputs": [],
+            "position": {
+                "left": 800,
+                "top": 450
+            },
+            "outputs": [
+                {
+                    "name": "output_div",
+                    "type": "tabular"
+                },
+                {
+                    "name": "output_rdata",
+                    "type": "rdata"
+                },
+                {
+                    "name": "plots",
+                    "type": "input"
+                }
+            ],
+            "post_job_actions": {},
+            "tool_state": "{\"input_data\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+            "uuid": "75407028-384d-42f5-bc62-ee4b01c06c6a",
+            "workflow_outputs": [
+                {
+                    "label": "Diversity indices",
+                    "output_name": "output_div",
+                    "uuid": "1098b87d-1c0e-45e5-b801-e31e47c325ff"
+                },
+                {
+                    "label": "Diversity Rdata",
+                    "output_name": "output_rdata",
+                    "uuid": "e93c6e8f-fe38-4253-8a1a-e32f086d6774"
+                },
+                {
+                    "label": "Diversity plots",
+                    "output_name": "plots",
+                    "uuid": "10bde55a-79c6-4a62-ade9-999cfde1c56f"
+                }
+            ]
+        }
+    },
+    "license": "MIT",
+    "release": "0.2"
+}
