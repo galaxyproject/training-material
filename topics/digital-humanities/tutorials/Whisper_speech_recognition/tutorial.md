@@ -83,8 +83,11 @@ You can upload data in various ways. Here are some examples:
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
 > 4. Check the Datatype
+>     
+>     If it is *mp4* or another format WhisperX can work with, you are all set. 
+>     Otherwise, change the datatype to **mp4**.
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
+>    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="mp4" %}
 >
 {: .hands_on}
 
