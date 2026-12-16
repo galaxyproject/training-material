@@ -10,17 +10,22 @@ contributions:
 ---
 
 
+## The TL;DR
+
+It is ok to use generative AI for the technical parts of the GTN, but not to directly generate teaching content.
+**Rule of thumb:** whenever you are directly communicating to the learner, you should use your own words.
+
 ## Rules
 
 - It is **not permitted** to use generative AI to:
-  - create GTN content (tutorials, news posts, events, learning pathways, images, and any other user-facing content)
+  - create GTN teaching content (tutorials, news posts, events, learning pathways, images, and any other user-facing content)
   - communicate about your contribution (GitHub PR descriptions, comments, issues, reviews, chat messages, etc)
 
-- LLMs **may be used** to answer questions, analyze, distill, refine, check, suggest, review.
+- LLMs **may be used** to fix technical issues, answer questions, analyze, distill, refine, check, suggest, review.
   - However, we encourage contributors to avoid them in favour of [existing documentation](https://training.galaxyproject.org/training-material/topics/contributing/) and our [chat forum](https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im).
   - All GTN content and all communication must be in **your own words**.
 
-- For contributions to the **codebase** (e.g. `bin`, `_plugins`) you may be *assisted* by generative AI, under the following conditions:
+- For contributions to the **technical framework** (e.g. `bin`, `_plugins`) you may be *assisted* by generative AI, under the following conditions:
   - You must **understand and take responsibility** for every line of code in your contribution.
   - You must be able to **answer technical questions in review** and make any requested changes.
   - You must **disclose and describe** the use of generative AI in your PR description.
@@ -28,7 +33,7 @@ contributions:
   - You must write the PR/issue descriptions and any other (GitHub) communications yourself.
   - See the [FAQ](#why-a-technical-codebase-exception) for rationale
 
-- Some parts of the GTN codebase are a mix of technical framework and user-facing content (e.g. _layouts folder).
+- Some parts of the GTN are a mix of technical framework and user-facing content (e.g. _layouts folder, faqs, and even tutorials).
   - Please use your best judgment to adhere to the spirit of this policy when editing these files; i.e. any time you are teaching or communicating with learners it should be in your own words, technical updates may be AI assisted under the conditions outlined above.
   - If in doubt, please contact us on [Matrix](https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im) to discuss your planned contribution with us
 
