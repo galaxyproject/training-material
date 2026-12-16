@@ -8,19 +8,24 @@ questions:
   - "How to find variable sites in diploid genomes?"
 objectives:
   - "Identification of genetic variations using variant calling"
-time_estimation: "3h"
+time_estimation: "1h"
 key_points:
   - "Variants versus Genotypes"
   - "Bayesian approach to variant calling"
   - "Freebayes calls variant using haplotype windows"
   - "SNPEff allows functional annotation of variants"
   - "Gemini is a flexible system for analyzing variation patterns"
-#TODO: please check contribution roles roles below and remove this line if done
 contributions:
   authorship:
     - nekrut
     - nsoranzo
     - khaled196
+  editing:
+    - tflowers15
+  funding:
+    - unimelb
+    - melbournebioinformatics
+    - AustralianBioCommons
 ---
 
 Today we hear a lot about personalized medicine. Yet the *personalization* is defined by the genetic make up of the individual. In this tutorial we will discuss how this information can be uncovered from the genomic sequencing data.
@@ -146,7 +151,7 @@ This makes it highly unlikely that **AA** is a true genotype of this individual.
 - **Variant quality recalibration is avoided** by incorporating a number of metrics, such as read placement bias and allele balance, directly into the Bayesian model
 - **Ability to incorporate non-diploid cases** such as pooled datasets or data from polyploid samples.
 
-Freebayes is a *haplotype-based* variant caller. This implies that instead of looking at an individual positions within an alignment of reads to the reference genome, it looks at a haplotype window, length of which is dynamically determined (see section 3.2. in [FreeBayes manuscript](https://arxiv.org/pdf/1207.3907v2.pdf)):
+{% tool Freebayes %} is a *haplotype-based* variant caller. This implies that instead of looking at an individual positions within an alignment of reads to the reference genome, it looks at a haplotype window, length of which is dynamically determined (see section 3.2. in [FreeBayes manuscript](https://arxiv.org/pdf/1207.3907v2.pdf)):
 
 ![Haplotype-based calling](../../images/freebayes.png "Looking at a haplotype window makes misalignments tolerable. In this case a low complexity poly(A) stretch is misaligned. As a result looking at individual positions will result in calling multiple spurious variants. In the case of FreeBayes looking at a haplotype identifies two alleles (this is a diploid example) A(7) and A(6), while A(8) is likely an error. Image by Erik Garrison")
 
@@ -166,11 +171,20 @@ Yet for a quick tutorial these datasets are way too big, so we created a [downsa
 >
 >    {% snippet faqs/galaxy/histories_create_new.md %}
 >
-> 2. Import the files named `GIAB-Ashkenazim-Trio.txt` (tabular format) and `GIAB-Ashkenazim-Trio-hg19` (BAM format) from [Zenodo](https://doi.org/10.5281/zenodo.60520) or a data library:
-> 3. Specify the used genome for mapping:
->     1. Click on the {% icon galaxy-pencil %} **pencil icon** for the BAM dataset to edit its attributes
->     2. Select `Human Feb 2009` on **Database/Build**
->     3. Click the **Save** button
+> 2. Import from [Zenodo](https://doi.org/10.5281/zenodo.60520) or a data library.
+>
+>    ```
+>    https://zenodo.org/records/60520/files/GIAB-Ashkenazim-Trio-hg19.gz
+>    https://zenodo.org/records/60520/files/GIAB-Ashkenazim-Trio.txt
+>    ```
+>
+>    {% snippet faqs/galaxy/datasets_import_via_link.md %}
+>
+> 3. Use the {% icon dataset-question %} next to the database indicator to specify database/build (dbkey) to the genome used for mapping from the drop down list:
+>    - `Human Feb. 2009 (GRCh37/hg19) (h19)`
+>
+>    {% snippet faqs/galaxy/datasets_change_dbkey.md %}
+>    
 {: .hands_on}
 
 ### Generating and post-processing FreeBayes calls
@@ -183,7 +197,7 @@ Yet for a quick tutorial these datasets are way too big, so we created a [downsa
 >    - *"Using reference genome"*: `Human (Homo sapiens): hg19`
 >    - *"Choose parameter selection level"*: `5. Full list of options`
 >    - *"Algorithmic features"*: `Set algorithmic features`
->    - *"Calculate the marginal probability of genotypes and report as GQ in each sample field in the VCF output"*: `Yes` (This would help us evaluating the quality of genotype calls)
+>        - *"Calculate the marginal probability of genotypes and report as GQ in each sample field in the VCF output"*: `Yes` (This would help us evaluating the quality of genotype calls)
 {: .hands_on}
 
 This will produce a dataset in [VCF](http://www.1000genomes.org/wiki/Analysis/variant-call-format) format containing 35 putative variants. Before we can continue, we need to post-process this dataset by breaking compound variants into multiple independent variants.
@@ -196,7 +210,7 @@ This will produce a dataset in [VCF](http://www.1000genomes.org/wiki/Analysis/va
 >    - *"Maintain genotype-level annotations when decomposing"*: `Yes`
 {: .hands_on}
 
-{% tool [VcfAllelicPrimitives](toolshed.g2.bx.psu.edu/repos/devteam/vcfallelicprimitives/vcfallelicprimitives/1.0.0_rc3+galaxy0) %} generates a VCF files containing 37 records (the input VCF only contained 35). This is because a multiple nucleotide polymorphism (`TAGG|CAGA`) at position 618851 have been converted to two:
+{% tool VcfAllelicPrimitives %} generates a VCF files containing 37 records (the input VCF only contained 35). This is because a multiple nucleotide polymorphism (`TAGG|CAGA`) at position 618851 have been converted to two:
 
 | Before | After |
 |--------|---------|
@@ -204,11 +218,11 @@ This will produce a dataset in [VCF](http://www.1000genomes.org/wiki/Analysis/va
 
 # Annotating variants with SnpEff
 
-At this point we are ready to begin annotating variants using [**SnpEff**](http://snpeff.sourceforge.net/SnpEff.html). SnpEff "*...annotates and predicts the effects of variants on genes (such as amino acid changes)...*" and so is critical for functional interpretation of variation data.
+At this point we are ready to begin annotating variants using [SnpEff](http://snpeff.sourceforge.net/SnpEff.html). {% tool SnpEff %} "*...annotates and predicts the effects of variants on genes (such as amino acid changes)...*" and so is critical for functional interpretation of variation data.
 
 > <hands-on-title>Annotating variants</hands-on-title>
 > 1. {% tool [SnpEff eff](toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff/5.2+galaxy0) %} with:
->    - *"Sequence changes (SNPs, MNPs, InDels)"*: the VCF output of **VcfAllelicPrimitives** {% icon tool %}
+>    - *"Sequence changes (SNPs, MNPs, InDels)"*: the VCF output of {% tool VcfAllelicPrimitives %}
 >    - *"Genome source"*: `Download on demand`
 >    - *"Snpff Genome Version Name"*: `GRCh37.75`
 {: .hands_on}
@@ -232,7 +246,7 @@ Now that we have an annotated VCF file it is time to peek inside our variation d
 
 ## Loading data into GEMINI
 
-The first step is to convert a VCF file we would like to analyze into a GEMINI database. For this we will use **GEMINI Load** tool. GEMINI takes as input a VCF file and a [PED](https://www.cog-genomics.org/plink2/formats#ped) file describing the relationship between samples. In our case the PED file looks like this (second imported file):
+The first step is to convert a VCF file we would like to analyze into a GEMINI database. For this we will use {% tool GEMINI Load %} tool. {% tool GEMINI %} takes as input a VCF file and a [PED](https://www.cog-genomics.org/plink2/formats#ped) file describing the relationship between samples. In our case the PED file looks like this (second imported file):
 
 | #family_id | sample_id | paternal_id | maternal_id | sex | phenotype | ethnicity |
 |------------|-----------|-------------|-------------|-----|-----------|-----------|
@@ -244,20 +258,20 @@ The first step is to convert a VCF file we would like to analyze into a GEMINI d
 > <hands-on-title>Loading data into GEMINI</hands-on-title>
 >
 > 1. {% tool [GEMINI load](toolshed.g2.bx.psu.edu/repos/iuc/gemini_load/gemini_load/0.20.1+galaxy2) %} with:
->    - *"VCF file to be loaded in the GEMINI database"*: the VCF output of **SnpEff** {% icon tool %}
->    - *"Sample information file in PED+ format"*: the uploaded `GIAB-Ashkenazim-Trio.txt` tabular
+>    - *"VCF file to be loaded in the GEMINI database"*: the VCF output of {% tool SnpEff %}
+>    - *"Sample information file in PED format"*: the uploaded `GIAB-Ashkenazim-Trio.txt` tabular
 >    - *"Choose a gemini annotation database"*: the most recent available release
 >
 >    This will create an SQLite database in your history.
 > 2. Run {% tool [GEMINI database info](toolshed.g2.bx.psu.edu/repos/iuc/gemini_db_info/gemini_db_info/0.20.1) %} to see the content of the database:
->    - *"GEMINI database"*: the output of **GEMINI load** {% icon tool %}
+>    - *"GEMINI database"*: the output of {% tool GEMINI load %}
 >
 >    This produces a list of all database tables and their columns according to the [latest version of the GEMINI database schema](https://gemini.readthedocs.org/en/latest/content/database_schema.html).
 {: .hands_on}
 
 ## Querying the GEMINI database
 
-The GEMINI database can be queried using the versatile [SQL language](https://swcarpentry.github.io/sql-novice-survey). In Galaxy this is done using the **GEMINI query** tool. Within this tool SQL commands are typed directly into the **The query to be issued to the database** text box. Let's begin getting information from some of the tables we discovered using the **GEMINI db_info** tool above.
+The GEMINI database can be queried using the versatile [SQL language](https://swcarpentry.github.io/sql-novice-survey). In Galaxy this is done using the {% tool GEMINI query %} tool. Within this tool SQL commands are typed directly into the **The query to be issued to the database** text box. Let's begin getting information from some of the tables we discovered using the {% tool GEMINI database info %} tool above.
 
 > <comment-title>GEMINI tutorials</comment-title>
 >
@@ -267,8 +281,8 @@ The GEMINI database can be queried using the versatile [SQL language](https://sw
 > <hands-on-title>Selecting "novel" variants that are not annotated in dbSNP database</hands-on-title>
 >
 > 1. {% tool [GEMINI query](toolshed.g2.bx.psu.edu/repos/iuc/gemini_query/gemini_query/0.20.1+galaxy2) %} with:
->    - *"GEMINI database"*: the output of {% tool [GEMINI load](toolshed.g2.bx.psu.edu/repos/iuc/gemini_load/gemini_load/0.20.1+galaxy2) %}
->    - *"Build GEMINI query using"*: Advanced query constructor
+>    - *"GEMINI database"*: the output of {% tool GEMINI load %}
+>    - *"Build GEMINI query using"*: `Advanced query constructor`
 >    - *"The query to be issued to the database"*: `SELECT count(*) FROM variants WHERE in_dbsnp == 0`
 >
 >    As we can see in the output dataset, there are 21 variants that are not annotated in dbSNP.
@@ -277,8 +291,8 @@ The GEMINI database can be queried using the versatile [SQL language](https://sw
 > <hands-on-title>Find variants within the POLRMT gene</hands-on-title>
 >
 > 1. {% tool [GEMINI query](toolshed.g2.bx.psu.edu/repos/iuc/gemini_query/gemini_query/0.20.1+galaxy2) %} with:
->    - *"GEMINI database"*: the output of **GEMINI load** {% icon tool %}
->    - *"Build GEMINI query using"*: Advanced query constructor
+>    - *"GEMINI database"*: the output of {% tool GEMINI load %}
+>    - *"Build GEMINI query using"*: `Advanced query constructor`
 >    - *"The query to be issued to the database"*: `SELECT rs_ids, aaf_esp_ea, impact, clinvar_disease_name, clinvar_sig FROM variants WHERE filter is NULL and gene = 'POLRMT'`
 >
 >    Since the `variants` table has a large number of columns, in the query above we had to select only the most interesting columns. The output shows the variants found within the *POLRMT* gene.
@@ -301,16 +315,25 @@ GEMINI provides access to genotype, sequencing depth, genotype quality, and geno
 > 3. List genotypes for father and son where they have non-reference alleles.
 >
 > > <solution-title></solution-title>
-> > 1. To answer this question you can run the **GEMINI query** {% icon tool %} tool with:
+> > 1. To answer this question you can run the {% tool GEMINI query %} tool with:
+> >    - *"GEMINI database"*: the output of {% tool GEMINI load %}
+> >    - *"Build GEMINI query using"*: `Advanced query constructor`
 > >    - *"The query to be issued to the database"*: `SELECT * from variants`
-> >    - *"Restrictions to apply to genotype values"*: `gt_types.HG002_NA24385_son <> HOM_REF`
-> > 2. To answer this question you can run the **GEMINI query** {% icon tool %} tool with:
+> >    - *"Genotype filter expression"*: `+ Insert Genotype filter expression`
+> >        - *"Restrictions to apply to genotype values"*: `gt_types.HG002_NA24385_son <> HOM_REF`
+> > 2. To answer this question you can run the {% tool GEMINI query %} tool with:
+> >    - *"GEMINI database"*: the output of {% tool GEMINI load %}
+> >    - *"Build GEMINI query using"*: `Advanced query constructor`
 > >    - *"The query to be issued to the database"*: `SELECT * from variants`
-> >    - *"Restrictions to apply to genotype values"*: `(gt_types.HG002_NA24385_son <> HOM_REF AND gt_types.HG003_NA24149_father <> HOM_REF)`
-> > 3. To answer this question you can run the **GEMINI query** {% icon tool %} tool with:
+> >    - *"Genotype filter expression"*: `+ Insert Genotype filter expression`
+> >        - *"Restrictions to apply to genotype values"*: `(gt_types.HG002_NA24385_son <> HOM_REF AND gt_types.HG003_NA24149_father <> HOM_REF)`
+> > 3. To answer this question you can run the {% tool GEMINI query %} tool with:
+> >    - *"GEMINI database"*: the output of {% tool GEMINI load %}
+> >    - *"Build GEMINI query using"*: `Advanced query constructor`
 > >    - *"The query to be issued to the database"*: `SELECT gts.HG002_NA24385_son, gts.HG003_NA24149_father from variants`
-> >    - *"Restrictions to apply to genotype values"*: `(gt_types.HG002_NA24385_son <> HOM_REF AND gt_types.HG003_NA24149_father <> HOM_REF)`
-> {: .solution }
+> >    - *"Genotype filter expression"*: `+ Insert Genotype filter expression`
+> >        - *"Restrictions to apply to genotype values"*: `(gt_types.HG002_NA24385_son <> HOM_REF AND gt_types.HG003_NA24149_father <> HOM_REF)`
+> {: .solution}
 {: .question}
 
 ## Using wildcards
@@ -329,7 +352,7 @@ Let's look at some examples.
 >
 > > <solution-title></solution-title>
 > >
-> > To answer this question you can run the {% tool [GEMINI query](toolshed.g2.bx.psu.edu/repos/iuc/gemini_query/gemini_query/0.20.1+galaxy2) %} tool with:
+> > To answer this question you can run the {% tool GEMINI query %} tool with:
 > > - *"The query to be issued to the database"*: `SELECT chrom, start, end, ref, alt, gene, impact, (gts).(*) FROM variants`
 > > - *"Restrictions to apply to genotype values"*: `(gt_types).(*).(==HET).(all)`
 > >
@@ -340,33 +363,37 @@ Let's look at some examples.
 
 ## Going further
 
-This short tutorial should give you an overall idea on how generate variant data in Galaxy and process it with GEMINI. Yet there is much more to learn. Below we list GEMINI tutorials and links to Galaxy libraries with relevant data:
+This short tutorial should give you an overall idea on how generate variant data in Galaxy and process it with {% tool GEMINI %}. Yet there is much more to learn. Below we list {% tool GEMINI %} tutorials and links to Galaxy libraries with relevant data:
 
 | Tutorial | PDF | Galaxy library | Galaxy history |
 |:---------|:---:|:--------------:|:--------------:|
-| Introduction | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Intro-To-Gemini.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F0283ca691a41c352) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-introduction) |
+| Introduction | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Intro-To-Gemini.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F0283ca691a41c352) | [{% icon galaxy-history %}](https://usegalaxy.org/u/aun1/h/gemini-introduction) |
 | Identifying *de novo* mutations underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-DeNovo-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F775008f45cbbf010) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-de-novo-mutations) |
 | Identifying autosomal recessive variants underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-Recessive-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F35b262f5ac8aa63a) | [{% icon galaxy-history %}](https://usegalaxy.org/u/aun1/h/gemini-autosomal-recessive) |
 | Identifying autosomal dominant variants underlying Mendelian disease | [{% icon references %}](https://s3.amazonaws.com/gemini-tutorials/Gemini-Dominant-Tutorial.pdf) | [{% icon galaxy-library %}](https://usegalaxy.org/library/folders/F1c4722ad56892a31) | [{% icon galaxy-history %}]( https://usegalaxy.org/u/aun1/h/gemini-autosomal-dominant ) |
 
 ### How to use these tutorials?
 
-* Right click on the **PDF** {% icon references %} icon and open tutorial in a new browser tab
-* Right click on **Galaxy history** {% icon galaxy-history %} icon and open Galaxy history in another new browser tab
-* When the Galaxy history interface opens, you will need to click the **Import history** link highlighted with a red outline in the following figure:
+- Right click on the **PDF** {% icon references %} icon and open the tutorial in a new browser tab
+- Right click on **Galaxy history** {% icon galaxy-history %} icon and open Galaxy history in another new browser tab
+- When the Galaxy history interface opens, you will need to **Import the history**:
 
-  ![Import history](../../images/import_history.png)
+  {% snippet faqs/galaxy/histories_import.md %}
 
-* If you have a wide screen arrange browsers tabs side by side:
-
-  ![Arranging browsers side by side](../../images/side-by-side.png)
-
-* Proceed with the tutorial. For example, to repeat the following command from GEMINI tutorial:
+- Proceed with the tutorial. For example, to repeat the following command from GEMINI tutorial:
 
   ![GEMINI query command](../../images/gemini_command.png)
 
-  use Galaxy's {% tool [GEMINI query](toolshed.g2.bx.psu.edu/repos/iuc/gemini_query/gemini_query/0.20.1+galaxy2) %} tool as below:
+  ```
+  gemini query -q "SELECT * FROM variants" \
+               --gt-filter "gt_types.1805 <> HOM_REF AND \
+                            gt_types.4805 <> HOM_REF" \
+               chr22.db \
+  | wc -l
+  ```
 
-  ![GEMINI_query tool interface](../../images/galaxy_command.png)
+  use Galaxy's {% tool GEMINI query %} tool as below:
 
-* and so on....
+  ![GEMINI_query tool interface]({% link topics/variant-analysis/images/galaxy_command_26.1.3.dev0.png %})
+
+- and so on....

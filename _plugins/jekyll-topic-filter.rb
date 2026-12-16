@@ -1623,7 +1623,11 @@ module Jekyll
       end
 
       def topic_filter_tutorial_count(site, topic_name)
-        Gtn::TopicFilter.topic_filter(site, topic_name).length
+        Gtn::TopicFilter.list_materials_structured(site, topic_name)
+        .values
+        .flat_map { |entry| entry['materials'] }
+        .uniq { |material| material['id'] }
+        .length
       end
 
       def identify_contributors(materials, site)
