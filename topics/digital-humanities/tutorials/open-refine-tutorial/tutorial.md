@@ -100,7 +100,7 @@ We suggest that you download the data from the Zenodo record as explained below.
 > 3. Ensure that the datatype of "phm_collection_adapted" is "tsv". Otherwise, use convert datatype.
 > 4. Verify that the datatype of "stopwords-en" is "txt". If not, convert the datatype.
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
+>    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="tsv / txt respectively" %}
 >
 {: .hands_on}
 
