@@ -35,6 +35,11 @@ contributions:
   - wm75
   editing:
   - VerenaMoo
+  - tflowers15
+  funding:
+  - unimelb
+  - melbournebioinformatics
+  - AustralianBioCommons
 
 ---
 
@@ -165,10 +170,9 @@ downsampled though to include only the reads from human chromosomes 5, 12 and
 >    > <comment-title>Shortcut</comment-title>
 >    > You can skip this step if the Galaxy server you are working on offers
 >    > a `hg19` version of the human reference genome with prebuilt indexes for
->    > *bwa-mem* **and** *samtools* (ask your instructor, or check the tools
->    > **Map with BWA-MEM** {% icon tool %} and **VarScan Somatic**
->    > {% icon tool %} if they list a `hg19` version as an option under
->    > *"(Using) reference genome"*).
+>    > {% tool bwa-mem %} **and** {% tool samtools %} (ask your instructor, or check the tools
+>    > {% tool Map with BWA-MEM %} and {% tool VarScan Somatic %} if they list
+>    > a `hg19` version as an option under *"(Using) reference genome"*).
 >    {: .comment}
 >
 >    Alternatively, load the dataset from a shared data library.
@@ -195,18 +199,21 @@ human reference genome because knowing the genomic positions that the bases of
 a read provide evidence for is, of course, a prerequisite for variant calling.
 
 > <comment-title>More on quality control and mapping</comment-title>
+>
 > If you would like to explore the topics of quality control and read mapping
 > in detail, you should take a look at the separate
 > [Quality Control]({% link topics/sequence-analysis/tutorials/quality-control/tutorial.md %})
 > and [Mapping]({% link topics/sequence-analysis/tutorials/mapping/tutorial.md %})
 > tutorials.
+> 
 > Here, we will only illustrate the concrete steps necessary for quality
 > control and read mapping of our particular datasets.
+> 
 {: .comment}
 
 ## Quality control
 
-To perform quality control, we will use [Falco](https://falco.readthedocs.io/en/latest/) an efficiency-optimized rewrite of [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
+To perform quality control, we will use {% tool Falco %} ([documentation](https://falco.readthedocs.io/en/latest/)) an efficiency-optimized rewrite of {% tool FastQC %} ([documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)).
 
 > <hands-on-title>Quality control of the input datasets</hands-on-title>
 > 1. Run {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} on each of your four fastq datasets
@@ -223,8 +230,7 @@ To perform quality control, we will use [Falco](https://falco.readthedocs.io/en/
 >        - *"Which tool was used generate logs?"*: `FastQC` (no matter whether FastQC or Falco was used)
 >        - In *"FastQC output"*
 >           - *"Type of FastQC output?"*: `Raw data`
->           - {% icon param-files %} *"FastQC output"*: all four *RawData*
->             outputs of **Falco** {% icon tool %})
+>           - {% icon param-files %} *"FastQC output"*: all four `RawData` outputs of {% tool Falco %})
 >
 > 3. Inspect the *Webpage* output produced by the tool
 >
@@ -240,14 +246,15 @@ To perform quality control, we will use [Falco](https://falco.readthedocs.io/en/
 >    > >    discernible systematic problems with it.
 >    > >
 >    > >    Even the reverse reads, which are typically of somewhat poorer
->    > >    quality than the corresponding forward reads, look good on average. 
->    > > 2. The GC content plots of the forward and the reverse reads from both
+>    > >    quality than the corresponding forward reads, look good on average.
+>    > >    
+>    > > 3. The GC content plots of the forward and the reverse reads from both
 >    > >    samples reveal a very peculiar bimodal distribution.
 >    > >
 >    > >    Typically, a non-normal distribution of the GC content of the reads
 >    > >    from a sample is considered to hint at possible contamination.
 >    > >    Here, however, we are dealing with sequencing data from captured
->    > >    exomes, *i.e*, the reads are not representing random sequences from
+>    > >    exomes, *i.e.* the reads are not representing random sequences from
 >    > >    a genome, but rather an arbitrary selection.
 >    > >    In fact, the samples at hand were prepared using Agilent's
 >    > >    SureSelect V5 technology for exome enrichment, and bimodal GC
@@ -257,38 +264,29 @@ To perform quality control, we will use [Falco](https://falco.readthedocs.io/en/
 >    > >    ).
 >    > >
 >    > {: .solution}
+>    > 
 >    {: .question}
+>    
 {: .hands_on}
 
 ## Read trimming and filtering
+
 Although the raw reads used in this tutorial are of relatively good overall
 quality already, we will apply read trimming and filtering to see if we can
 improve things still a bit, but also to demonstrate the general concept.
 
 > <hands-on-title>Read trimming and filtering of the normal tissue reads</hands-on-title>
-> 1. Run {% tool [Trimmomatic](toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.5) %} to trim and filter the normal tissue reads
->    - *"Single-end or paired-end reads?"*: `Paired-end (two separate
->      input files)`
->      
->      This makes the tool treat the forward and reverse reads simultaneously.
->
->      - {% icon param-file %} *"Input FASTQ file (R1/first of pair)"*: the
->        forward reads (r1) dataset of the normal tissue sample
->      - {% icon param-file %} *"Input FASTQ file (R2/second of pair)"*: the
->        reverse reads (r2) dataset of the normal tissue sample
->
+> 1. Run {% tool [Trimmomatic](toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.6) %} to trim and filter the normal tissue reads
+>    - *"Single-end or paired-end reads?"*: `Paired-end (two separate input files)` (This makes the tool treat the forward and reverse reads simultaneously.)
+>      - {% icon param-file %} *"Input FASTQ file (R1/first of pair)"*: the forward reads (r1) dataset of the normal tissue sample
+>      - {% icon param-file %} *"Input FASTQ file (R2/second of pair)"*: the reverse reads (r2) dataset of the normal tissue sample
 >    - *"Perform initial ILLUMINACLIP step?"*: `Yes`
 >       - *"Select standard adapter sequences or provide custom?"*: `Standard`
->          - *"Adapter sequences to use"*: `TruSeq3 (paired-ended, for MiSeq and
->          HiSeq)`
->       - *"Maximum mismatch count which will still allow a full match to be
->        performed"*: `2`
->       - *"How accurate the match between the two 'adapter ligated' reads must
->        be for PE palindrome read alignment"*: `30`
->       - *"How accurate the match between any adapter etc. sequence must be
->        against a read"*: `10`
->       - *"Minimum length of adapter that needs to be detected (PE specific/
->        palindrome mode)"*: `8`
+>          - *"Adapter sequences to use"*: `TruSeq3 (paired-ended, for MiSeq and HiSeq)`
+>       - *"Maximum mismatch count which will still allow a full match to be performed"*: `2`
+>       - *"How accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment"*: `30`
+>       - *"How accurate the match between any adapter etc. sequence must be against a read"*: `10`
+>       - *"Minimum length of adapter that needs to be detected (PE specific/palindrome mode)"*: `8`
 >       - *"Always keep both reads (PE specific/palindrome mode)?"*: `Yes`
 >
 >       These parameters are used to cut ILLUMINA-specific adapter sequences
@@ -296,18 +294,15 @@ improve things still a bit, but also to demonstrate the general concept.
 >
 >    - In *"Trimmomatic Operation"*
 >       - In *"1: Trimmomatic Operation"*
->           -  *"Select Trimmomatic operation to perform"*: `Cut the specified number
->       of bases from the start of the read (HEADCROP)`
+>           -  *"Select Trimmomatic operation to perform"*: `Cut the specified number of bases from the start of the read (HEADCROP)`
 >              - *"Number of bases to remove from the start of the read"*: `3`
 >       - {% icon param-repeat %} "Insert Trimmomatic Operation"*
 >       - In *"2: Trimmomatic Operation"*
->           -  *"Select Trimmomatic operation to perform"*: `Cut bases off the end of
->       a read, if below a threshold quality (TRAILING)`
+>           -  *"Select Trimmomatic operation to perform"*: `Cut bases off the end of a read, if below a threshold quality (TRAILING)`
 >              - *"Minimum quality required to keep a base"*: `10`
 >       - {% icon param-repeat %} "Insert Trimmomatic Operation"*
 >       - In *"3: Trimmomatic Operation"*
->           - *"Select Trimmomatic operation to perform"*: `Drop reads below a
->       specified length (MINLEN)`
+>           - *"Select Trimmomatic operation to perform"*: `Drop reads below a specified length (MINLEN)`
 >              - *"Minimum quality required to keep a base"*: `25`
 >
 >       These three trimming and filtering operations will be applied to the
@@ -316,9 +311,9 @@ improve things still a bit, but also to demonstrate the general concept.
 {: .hands_on}
 
 Running this job will generate four output datasets:
-- two for the trimmed forward and reverse reads that still have a proper
+- Two for the trimmed forward and reverse reads that still have a proper
   mate in the other dataset
-- two more datasets of orphaned forward and reverse reads, for which the
+- Two more datasets of orphaned forward and reverse reads, for which the
   corresponding mate got dropped because of insufficient length after
   trimming; when you inspect these two files, however, you should find
   that they are empty because none of our relatively high quality reads
@@ -326,23 +321,27 @@ Running this job will generate four output datasets:
   your history more compact.
 
 > <details-title>More on handling unpaired reads in paired-end data</details-title>
+>
 > Splitting out potential unpaired reads into separate datasets like this
 > is important because read mappers, typically, expect reads in forward
 > and reverse input datasets to be arranged in proper pairs, and reads
 > in one of the datasets without a counterpart in the other would destroy
 > that expected structure. Therefor, when your data is paired-end data
-> always make sure you use Trimmomatic in paired-end mode, too!
+> always make sure you use {% tool Trimmomatic %} in paired-end mode, too!
+> 
 {: .details}
 
 > <hands-on-title>Read trimming and filtering of the tumor tissue reads</hands-on-title>
-> 2. Trim and filter the **tumor tissue** reads following the same steps as above, just change the two input datasets to treat the tumor tissue reads with identical settings.
 >
-> 3. Check that the two unpaired reads datasets are empty, and delete them.   
+> 1. Trim and filter the **tumor tissue** reads following the same steps as above, just change the two input datasets to treat the tumor tissue reads with identical settings.
+>
+> 2. Check that the two unpaired reads datasets are empty, and delete them.
+>  
 {: .hands_on}
 
 > <hands-on-title>Exercise: Quality control of the polished datasets</hands-on-title>
-> Use {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} and {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} like before,
-> but using the four trimmed datasets produced by Trimmomatic as input.
+>
+> Use {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} and {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} like before, but using the four trimmed datasets produced by {% tool Trimmomatic %} as input.
 >
 >    > <question-title></question-title>
 >    >
@@ -355,7 +354,9 @@ Running this job will generate four output datasets:
 >    > > adapter removal is visible though.
 >    > >
 >    > {: .solution}
+>    > 
 >    {: .question}
+>
 {: .hands_on}
 
 ## Read Mapping
@@ -366,20 +367,17 @@ Running this job will generate four output datasets:
 >        - *"Using reference genome"*: `Human: hg19` (or a similarly named option)
 > 
 >      > <comment-title>Using the imported `hg19` sequence</comment-title>
->      > If you have imported the `hg19` sequence as a fasta dataset into your
->      > history instead:
+>      >
+>      > If you have imported the `hg19` sequence as a fasta dataset into your history instead:
 >      >   - *"Will you select a reference genome from your history or use a
 >      >     built-in index?"*: `Use a genome from history and build index`
 >      >      - {% icon param-file %} *"Use the following dataset as the reference sequence"*: your imported `hg19` fasta dataset.
+>      > 
 >      {: .comment}
 >
 >    - *"Single or Paired-end reads"*: `Paired`
->       - {% icon param-file %} *"Select first set of reads"*: the trimmed 
->         forward reads (r1) dataset of the **normal tissue** sample; output of
->         **Trimmomatic** {% icon tool %}
->       - {% icon param-file %} *"Select second set of reads"*: the trimmed
->         reverse reads (r2) dataset of the **normal tissue** sample; output of
->         **Trimmomatic** {% icon tool %}
+>       - {% icon param-file %} *"Select first set of reads"*: the trimmed forward reads (r1) dataset of the **normal tissue** sample; output of {% tool Trimmomatic %}
+>       - {% icon param-file %} *"Select second set of reads"*: the trimmed reverse reads (r2) dataset of the **normal tissue** sample; output of {% tool Trimmomatic %}
 >    - *"Set read groups information?"*: `Set read groups (SAM/BAM specification)`
 >      - *"Auto-assign"*: `No`
 >        - *"Read group identifier (ID)"*: `231335` (this value being taken
@@ -388,10 +386,12 @@ Running this job will generate four output datasets:
 >        - *"Read group sample name (SM)"*: `Normal`
 >
 >    > <comment-title>More on read group identifiers and sample names</comment-title>
+>    >
 >    > In general, you are free to choose ID and SM values to your liking,
 >    > but the ID should unambiguously identify the sequencing run that
 >    > produced the reads, while the SM value should identify the
 >    > biological sample.
+>    > 
 >    {: .comment}
 >
 > 2. Use {% tool [Map with BWA-MEM](toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.7.17.1) %} to map the reads from the **tumor tissue** sample,
@@ -401,12 +401,8 @@ Running this job will generate four output datasets:
 >      Adjust these settings as before if you are using the imported reference
 >      genome.
 >    - *"Single or Paired-end reads"*: `Paired`
->       - {% icon param-file %} *"Select first set of reads"*: the trimmed
->         forward reads (r1) dataset of the **tumor tissue** sample; output of
->         **Trimmomatic** {% icon tool %}
->       - {% icon param-file %} *"Select second set of reads"*: the reverse
->         reads (r2) dataset of the **tumor tissue** sample; output of
->         **Trimmomatic** {% icon tool %}
+>       - {% icon param-file %} *"Select first set of reads"*: the trimmed forward reads (r1) dataset of the **tumor tissue** sample; output of {% tool Trimmomatic %}
+>       - {% icon param-file %} *"Select second set of reads"*: the reverse reads (r2) dataset of the **tumor tissue** sample; output of {% tool Trimmomatic %}
 >    - *"Set read groups information?"*: `Set read groups (SAM/BAM specification)`
 >      - *"Auto-assign"*: `No`
 >        - *"Read group identifier (ID)"*: `231336` (this value, again, being
@@ -418,8 +414,7 @@ Running this job will generate four output datasets:
 
 # Mapped reads postprocessing
 
-To ensure that we base our variant analysis only on unambiguous, high-quality
-read mappings we will do some postprocessing next.
+To ensure that we base our variant analysis only on unambiguous, high-quality read mappings we will do some postprocessing next.
 
 ## Filtering on mapped reads properties
 
@@ -429,22 +424,20 @@ and for which the mate read has also been mapped:
 
 > <hands-on-title>Filtering for mapping status and quality</hands-on-title>
 >
-> 1. Run {% tool [Filter BAM datasets on a variety of attributes](toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/2.4.1) %} with the following parameters:
->   - {% icon param-files %} *"BAM dataset(s) to filter"*: mapped reads
->     datasets from the normal *and* the tumor tissue data, outputs of
->     **Map with BWA-MEM** {% icon tool %}
+> 1. Run {% tool [Filter BAM datasets on a variety of attributes](toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/2.5.3+galaxy0) %} with the following parameters:
+>   - {% icon param-files %} *"BAM dataset(s) to filter"*: mapped reads datasets from the normal *and* the tumor tissue data, outputs of {% tool Map with BWA-MEM %}
 >   - In *"Condition"*:
 >     - In *"1: Condition"*:
 >       - In *"Filter"*:
 >         - In *"1: Filter"*:
->           - *"Select BAM property to filter on"*: `mapQuality`
+>           - *"Select BAM property to filter on"*: `Mapping quality`
 >             - *"Filter on read mapping quality (phred scale)"*: `>=1`
 >         - In *"2: Filter"*:
->           - *"Select BAM property to filter on"*: `isMapped`
+>           - *"Select BAM property to filter on"*: `Mapped`
 >             - *"Selected mapped reads"*: `Yes`
 >         - Click on *"Insert Filter"*
 >         - In *"3: Filter"*:
->           - *"Select BAM property to filter on"*: `isMateMapped`
+>           - *"Select BAM property to filter on"*: `Mate Mapped`
 >             - *"Select reads with mapped mate"*: `Yes`
 >
 >       When you configure multiple filters within one condition, reads have
@@ -453,7 +446,7 @@ and for which the mate read has also been mapped:
 >       mapped.
 >
 >       Note that filtering for a minimal mapping quality is not strictly
->       necessary. Most variant callers (including **VarScan somatic, which we
+>       necessary. Most variant callers (including {% tool VarScan somatic %}, which we
 >       will be using later) have an option for using only reads above a
 >       certain mapping quality. In this section, however, we are going to
 >       process the retained reads further rather extensively so it pays off
@@ -590,7 +583,7 @@ To remove such reads from the data:
 
 > <hands-on-title>Eliminating reads with undefined mapping quality</hands-on-title>
 >
-> 1. Run {% tool [Filter BAM datasets on a variety of attributes](toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/2.4.1) %} with the following parameters:
+> 1. Run {% tool [Filter BAM datasets on a variety of attributes](toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/2.5.3+galaxy0) %} with the following parameters:
 >   - {% icon param-files %} *"BAM dataset(s) to filter"*: the recalibrated
 >     datasets from the normal and the tumor tissue data; the outputs of
 >     **CalMD** {% icon tool %}
@@ -598,7 +591,7 @@ To remove such reads from the data:
 >     - In *"1: Condition"*:
 >       - In *"Filter"*:
 >         - In *"1: Filter"*:
->           - *"Select BAM property to filter on"*: `mapQuality`
+>           - *"Select BAM property to filter on"*: `Mapping quality`
 >             - *"Filter on read mapping quality (phred scale)"*: `<=254`
 >
 {: .hands_on}
