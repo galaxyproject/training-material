@@ -201,12 +201,12 @@ Outputs:
 
 Tools used:
 * Nanoplot
-* FastQC
+* Falco
 * MultiQC
 
 Workflow steps:
 * Long reads are analysed by Nanoplot.
-* Short reads (R1 and R2) are analysed by FastQC
+* Short reads (R1 and R2) are analysed by Falco
 * the resulting reports are processed by MultiQC
 
 Options:
@@ -249,9 +249,9 @@ Options:
 > * [Nanoplot on Github](https://github.com/wdecoster/NanoPlot)
 > * [Example nanoplots](https://gigabaseorgigabyte.wordpress.com/2017/06/01/example-gallery-of-nanoplot/)
 >
-> More about FastQC results:
-> * [FastQC webpage](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
-> * [FastQC tips](https://timkahlke.github.io/LongRead_tutorials/QC_F.html)
+> More about Falco results:
+> * [Falco webpage](https://github.com/smithlabcode/falco)
+> * Falco paper: {% cite deSenaBrandine2021 %}
 {: .comment}
 
 # Determine genome characteristics

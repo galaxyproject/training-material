@@ -121,22 +121,22 @@ Before doing any assembly, the first questions you should ask about your input r
 - Do I need to ask for a new sequencing run?
 - Is it suitable for the analysis I need to do?
 
-We will evaluate the input reads using the FastQC tool. This tool runs a standard series of tests on your read set and returns a relatively easy-to-interpret report. We will use it to evaluate the quality of our FASTQ files and combine the results with MultiQC.
+We will evaluate the input reads using the Falco tool. This tool runs a standard series of tests on your read set and returns a relatively easy-to-interpret report. We will use it to evaluate the quality of our FASTQ files and combine the results with MultiQC.
 
-> <hands-on-title>FastQC on a fastq file</hands-on-title>
+> <hands-on-title>Falco on a fastq file</hands-on-title>
 >
-> 1. {% tool [FastQC](toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.73+galaxy0) %} with the following parameters:
+> 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %} with the following parameters:
 >    - {% icon param-files %} *"Raw read data from your current history"*:  `mutant_R1.fastq` and `mutant_R2.fastq`
 >
 >    {% snippet faqs/galaxy/tools_select_multiple_datasets.md %}
 >  
 > 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.11+galaxy1) %} with the following parameters:
 >    - *"Results: Which tool was used to generate logs?"*: `FastQC`
->    - *Click "Insert FastQC output"*
->    - *"Type of FastQC output?"*: `multiple datasets, select the raw data files from FastQC`
+>    - *Click "Insert FastQC or Falco output"*
+>    - *"Type of FastQC or Falco output?"*: `multiple datasets, select the raw data files from FastQC or Falco`
 {: .hands_on}
 
-MultiQC generates a webpage combining reports for FastQC on both datasets. It includes these graphs and tables:
+MultiQC generates a webpage combining reports for FastQC or Falco on both datasets. It includes these graphs and tables:
 
 - General statistics
 
@@ -196,6 +196,7 @@ MultiQC generates a webpage combining reports for FastQC on both datasets. It in
 > <comment-title></comment-title>
 >
 > For a fuller discussion of FastQC outputs and warnings, see the [FastQC website link](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), including the section on each of the output [reports](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/), and examples of ["good"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html) and ["bad"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html) Illumina data.
+> For more details on Falco, see [Falco GitHub page](https://github.com/smithlabcode/falco) or Falco manuscript {% cite deSenaBrandine2021 %}.
 {: .comment}
 
 We won't be doing anything to these data to clean it up as there isn't much need. Therefore we will get on with the assembly!
