@@ -225,9 +225,9 @@ To perform quality control, we will use {% tool Falco %} ([documentation](https:
 >    data, another one with an html report of the findings for each input
 >    dataset) will get added to your history.
 >
-> 2. Use {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} to aggregate the raw **Falco** data of all four input datasets into one report
+> 2. Use {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} to aggregate the raw {% tool Falco %} data of all four input datasets into one report
 >      - In *"Results"*
->        - *"Which tool was used generate logs?"*: `FastQC` (no matter whether FastQC or Falco was used)
+>        - *"Which tool was used generate logs?"*: `FastQC` (no matter whether {% tool FastQC %} or {% tool Falco %} was used)
 >        - In *"FastQC output"*
 >           - *"Type of FastQC output?"*: `Raw data`
 >           - {% icon param-files %} *"FastQC output"*: all four `RawData` outputs of {% tool Falco %})
@@ -460,15 +460,16 @@ and for which the mate read has also been mapped:
 This will result in two new datasets, one for each of the normal and tumor data.
 
 > <details-title>Tools for filtering BAM datasets</details-title>
+>
 > The related tutorial on variant detection from exome-seq data, demonstrates
-> nearly identical filtering of BAM datasets using the tool **Filter BAM
-> datasets on a variety of attributes** {% icon tool %}.
+> nearly identical filtering of BAM datasets using the tool {% tool Filter BAM
+> datasets on a variety of attributes %}.
 >
 > These two tools offer very similar functionality and can often be used
-> interchangeably. Under the hood, **Filter SAM or BAM, output SAM or BAM**
-> {% icon tool %} uses the `samtools view` command line tool, while **Filter
-> BAM datasets on a variety of attributes** {% icon tool %} uses `bamtools
-> filter`. Whatever the BAM filtering task, you should be able to perform it in
+> interchangeably. Under the hood, {% tool Filter SAM or BAM, output SAM or BAM %}
+> uses the `samtools view` command line tool, while {% tool Filter
+> BAM datasets on a variety of attributes %} uses `bamtools filter`.
+> Whatever the BAM filtering task, you should be able to perform it in
 > Galaxy with one of these two tools.
 >
 {: .details}
@@ -478,16 +479,13 @@ This will result in two new datasets, one for each of the normal and tumor data.
 > <hands-on-title>Remove duplicates</hands-on-title>
 >
 > 1. Run {% tool [RmDup](toolshed.g2.bx.psu.edu/repos/devteam/samtools_rmdup/samtools_rmdup/2.0.1) %} with the following parameters:
->   - {% icon param-files %} *"BAM file"*: filtered reads datasets from
->     the normal *and* the tumor tissue data; the outputs of
->     **Filter SAM or BAM**
+>   - {% icon param-files %} *"BAM file"*: filtered reads datasets from the normal *and* the tumor tissue data; the outputs of {% Filter BAM %}
 >   - *"Is this paired-end or single end data"*: `BAM is paired-end`
 >     - *"Treat as single-end"*: `No`
 >
 {: .hands_on}
 
-Again, this will produce two new datasets, one for each of the normal and
-tumor data.
+Again, this will produce two new datasets, one for each of the normal and tumor data.
 
 ## Left-align reads around indels
 
@@ -495,19 +493,18 @@ tumor data.
 >
 > 1. Run {% tool [BamLeftAlign](toolshed.g2.bx.psu.edu/repos/devteam/freebayes/bamleftalign/1.3.1) %} with the following parameters:
 >    - *"Choose the source for the reference genome"*: `Locally cached`
->      - {% icon param-files %} *"BAM dataset to re-align"*: your
->        filtered and deduplicated reads datasets from the normal *and* the tumor
->        tissue data; the outputs of **RmDup**
->      - *"Using reference genome"*: `Human: hg19` (or a similarly
->        named choice)
+>      - {% icon param-files %} *"BAM dataset to re-align"*: your filtered and deduplicated reads datasets from the normal *and* the tumor tissue data; the outputs of {% tool RmDup %}
+>      - *"Using reference genome"*: `Human: hg19` (or a similarly named choice)
 >    - *"Maximum number of iterations"*: `5`
 >
 > > <comment-title>Using the imported `hg19` sequence</comment-title>
-> > If you have imported the `hg19` sequence as a fasta dataset into your
-> > history instead:
+> >
+> > If you have imported the `hg19` sequence as a fasta dataset into your history instead:
 > >   - *"Choose the source for the reference genome"*: `History`
 > >      - {% icon param-file %} *"Using reference file"*: your imported `hg19` fasta dataset
+> > 
 > {: .comment}
+> 
 {: .hands_on}
 
 As before, this will generate two new datasets, one for each of the normal and tumor data.
@@ -517,9 +514,7 @@ As before, this will generate two new datasets, one for each of the normal and t
 > <hands-on-title>Recalibrate read quality scores</hands-on-title>
 >
 > 1. Run {% tool [CalMD](toolshed.g2.bx.psu.edu/repos/devteam/samtools_calmd/samtools_calmd/2.0.2) %} with the following parameters:
->    - {% icon param-files %} *"BAM file to recalculate"*: the left-aligned
->      datasets from the normal and the tumor tissue data; the outputs of
->      **BamLeftAlign** {% icon tool %}
+>    - {% icon param-files %} *"BAM file to recalculate"*: the left-aligned datasets from the normal and the tumor tissue data; the outputs of {% tool BamLeftAlign %}
 >    - *"Choose the source for the reference genome"*: `Use a built-in genome`
 >      - *"Using reference genome"*: `Human: hg19` (or a similarly named choice)
 >
@@ -535,13 +530,14 @@ As before, this will generate two new datasets, one for each of the normal and t
 >      The *VarScan somatic* tool that we are going to use for calling variants at
 >      the next step is typically used in combination with unadjusted base quality
 >      scores because the general opinion is that the base quality downgrades
->      performed by *CalMD* and other tools from the *samtools* suite of tools
->      are too severe for *VarScan* to retain good sensitivity. We are sticking
+>      performed by {% tool CalMD %} and other tools from the *samtools* suite of tools
+>      are too severe for {% tool VarScan %} to retain good sensitivity. We are sticking
 >      with this practice in this tutorial.
 >
 >      > <comment-title>Using adjusted base quality scores</comment-title>
+>      >
 >      > If, for your own data, you would like to experiment with adjusted base
->      > quality scores, it is important to understand that *VarScan somatic* will
+>      > quality scores, it is important to understand that {% tool VarScan somatic %} will
 >      > only make use of the adjusted scores if they are incorporated directly into
 >      > the read base qualities of a BAM input dataset, but not if they are written
 >      > to the dataset separately. 
@@ -562,9 +558,9 @@ As before, this will generate two new datasets, one for each of the normal and t
 >      - *"Change identical bases to '='"*: `No`
 >      - *"Coefficient to cap mapping quality of poorly mapped reads"*: `50`
 >
->        This last setting is the real reason why we use CalMD at this point.
+>        This last setting is the real reason why we use {% tool CalMD %} at this point.
 >        It is an empirical, but well-established finding that the mapping
->        quality of reads mapped with *bwa* should be capped this way before
+>        quality of reads mapped with {% tool BWA %} should be capped this way before
 >        variant calling.
 >
 {: .hands_on}
@@ -574,7 +570,7 @@ and tumor data.
 
 ## Refilter reads based on mapping quality
 
-During recalibration of read mapping qualities **CalMD** may have set some
+During recalibration of read mapping qualities {% tool CalMD %} may have set some
 mapping quality scores to 255. This special value is reserved for *undefined*
 mapping qualities and is used by the tool when a recalibrated mapping quality
 would drop below zero. In other words, a value of 255 does not indicate a
@@ -584,9 +580,7 @@ To remove such reads from the data:
 > <hands-on-title>Eliminating reads with undefined mapping quality</hands-on-title>
 >
 > 1. Run {% tool [Filter BAM datasets on a variety of attributes](toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/2.5.3+galaxy0) %} with the following parameters:
->   - {% icon param-files %} *"BAM dataset(s) to filter"*: the recalibrated
->     datasets from the normal and the tumor tissue data; the outputs of
->     **CalMD** {% icon tool %}
+>   - {% icon param-files %} *"BAM dataset(s) to filter"*: the recalibrated datasets from the normal and the tumor tissue data; the outputs of {% tool CalMD %}
 >   - In *"Condition"*:
 >     - In *"1: Condition"*:
 >       - In *"Filter"*:
@@ -600,7 +594,7 @@ To remove such reads from the data:
 # Variant calling and classification
 
 Having generated a high-quality set of mapped read pairs, we can proceed to
-variant calling. The tool **VarScan somatic** is a dedicated solution for
+variant calling. The tool {% tool VarScan somatic %} is a dedicated solution for
 somatic variant calling that:
 
 - detects variant alleles in tumor/normal sample pairs
