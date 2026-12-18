@@ -27,7 +27,7 @@ The event is a asynchronous, online, and self-paced learning event for learners 
 Please check out the last yeas program:
 - 2024 [program]({% link events/galaxy-academy-2024.md %}#monday-introduction)
 - 2025 [program]({% link events/2025-05-12-galaxy-academy-2025.md %}#monday-introduction)
-- 2026 [program]({% link events/2026-05-18-galaxy-academy-2025.md %}#monday-introduction)
+- 2026 [program]({% link events/2026-05-18-galaxy-academy.md %}#monday-introduction)
 
 
 
@@ -35,7 +35,7 @@ Please check out the last yeas program:
 
 Join us to empower and inspire, as your expertise and passion can transform enthusiasm into excellence, making a real difference in the lives of those eager to learn and grow!
 
-% ![Chart showing: banner for the call for trainer, including the GTA logo, the GTN logo with a person shouting. And text asking for trainers and helpers for the GTA]({% link news/images/GTA2025_call_trainer_banner.png %})
+![Chart showing: banner for the call for trainer, including the GTA logo, the GTN logo with a person shouting. And text asking for trainers and helpers for the GTA]({% link news/images/GTA2027_Call_trainer.png %})
 
 Please let us know how you would like to support the event by filling out this Google [form](https://forms.gle/tvZmsZRbXBm1z6aY9) until the 3th of February.
 
