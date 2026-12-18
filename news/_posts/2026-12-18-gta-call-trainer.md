@@ -27,7 +27,7 @@ The event is a asynchronous, online, and self-paced learning event for learners 
 Please check out the last yeas program:
 - 2024 [program]({% link events/galaxy-academy-2024.md %}#monday-introduction)
 - 2025 [program]({% link events/2025-05-12-galaxy-academy-2025.md %}#monday-introduction)
-- 2026 [program]({% link events/2026-05-18-galaxy-academy.md %}#monday-introduction)
+- 2026 [program]({% link events/2026-05-18-galaxy-academy.md %}#monday-galaxy-introduction)
 
 
 
