@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>Hands-on: Bacterial hybrid genome assembly for AMR surveillance / Bacterial hybrid genome assembly for AMR surveillance / Assembly</title>
+        
+            <meta name="google-site-verification" content="9mOXn2JL833-i7-aioCCEuIdG4_tb6qjwUozB5GJnPQ" />
+
+<!-- JavaScript Error Monitoring, and performance tracking. -->
+<script
+  src="https://browser.sentry-cdn.com/7.52.1/bundle.tracing.min.js"
+  integrity="sha384-muuFXKS3752PNA4rPm9Uq6BLvOfV4CXyr9MHDBPvozOJJUWLKkogEFWOIRoVps43"
+  crossorigin="anonymous"
+></script>
+<script type="text/javascript">
+if(localStorage.getItem('sentry-opt-out') !== 'opt-out' && navigator.doNotTrack !== "1") {
+	console.log("Sentry: opt-in");
+	Sentry.init({
+		dsn: "https://45e0ec6e4373462b92969505df37cf40@sentry.galaxyproject.org/10",
+		release: "galaxy-training-network@862a5e7b50e655665e24f43b9245bdecef9192a2",
+		integrations: [new Sentry.BrowserTracing(), new Sentry.Replay()],
+		sampleRate: 0.1,
+		tracesSampleRate: 0.1,
+		// Capture Replay for no sessions by default
+		replaysSessionSampleRate: 0.01,
+		// plus for 1% of sessions with an error
+		replaysOnErrorSampleRate: 0.01,
+		// PII OFF
+		sendDefaultPii: false, // Off by default but just in case.
+		environment: "production",
+	});
+}
+</script>
+
+<!-- Page view tracking -->
+<script defer data-domain="training.galaxyproject.org" src="https://plausible.galaxyproject.eu/js/plausible.js"></script>
+<script>
+if(localStorage.getItem('plausible-opt-out') !== 'opt-out' && navigator.doNotTrack !== "1") {
+	localStorage.removeItem("plausible_ignore")
+	console.log("Plausible: opt-in");
+	window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }
+} else {
+	// if they're opting-out, or DNT
+	// we might get one page by accident but we won't get future ones.
+	localStorage.setItem("plausible_ignore", "true")
+}
+</script>
+
+        
+        <link rel="shortcut icon" href="/training-material/favicon.ico" type="image/x-icon">
+        <link rel="alternate" type="application/atom+xml" href="/training-material/feed.xml">
+        <link rel="canonical" href="https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html">
+        <link rel="license" href="https://spdx.org/licenses/CC-BY-4.0">
+        <link rel="preload" href="/training-material/assets/fonts/AtkinsonHyperlegible/Atkinson-Hyperlegible-Regular-102a.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/training-material/assets/fonts/AtkinsonHyperlegible/Atkinson-Hyperlegible-Bold-102a.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/training-material/assets/fonts/AtkinsonHyperlegible/Atkinson-Hyperlegible-Italic-102a.woff2" as="font" type="font/woff2" crossorigin>
+        
+        <link rel="preload" href="/training-material/assets/css/main.css?v=3" as="style">
+        <link rel='preload' href='/training-material/assets/js/bundle.theme.f1f2de89.js' as='script'>
+<link rel='preload' href='/training-material/assets/js/bundle.main.ecb6ae4a.js' as='script'>
+        <link rel="stylesheet" href="/training-material/assets/css/main.css?v=3">
+        <link rel="manifest" href="/training-material/manifest.json">
+        <meta name="theme-color" content="#2c3143"/>
+	
+
+        <meta name="DC.identifier" content="https://github.com/galaxyproject/training-material">
+<meta name="DC.type" content="text">
+<meta name="DC.title" content="Bacterial hybrid genome assembly for AMR surveillance">
+<meta name="DC.publisher" content="Galaxy Training Network">
+<meta name="DC.date" content="2026-12-16 23:56:31 +0000">
+<meta name="DC.creator" content="Thuc Nguyen">
+<meta name="DC.creator" content="Praissy Zefi Jeyakumar">
+<meta name="DC.creator" content="Joana Mourão"><meta name="description" content="DNA sequence data has become an indispensable tool for Molecular Biology & Evolutionary Biology. Study in these fields now require a genome sequence to work from. We call this a 'Reference Sequence.' We need to build a reference for each species. We do this by Genome Assembly. De novo Genome Assembly is the process of reconstructing the original DNA sequence from the fragment reads alone.">
+        <meta property="og:site_name" content="Galaxy Training Network">
+	<meta property="og:title" content="Assembly / Bacterial hybrid genome assembly for AMR surveillance / Hands-on: Bacterial hybrid genome assembly for AMR surveillance">
+        <meta property="og:description" content="DNA sequence data has become an indispensable tool for Molecular Biology & Evolutionary Biology. Study in these fields now require a genome sequence to work from. We call this a 'Reference Sequence.' We need to build a reference for each species. We do this by Genome Assembly. De novo Genome Assembly is the process of reconstructing the original DNA sequence from the fragment reads alone.">
+        <meta property="og:image" content="https://galaxy-training.s3.amazonaws.com/social/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.png">
+	<script type="application/ld+json">
+
+
+{
+  "@context": "http://schema.org",
+  "@type": "LearningResource",
+  "http://purl.org/dc/terms/conformsTo": {
+    "@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE",
+    "@type": "CreativeWork"
+  },
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "Students"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "Galaxy Training: A Powerful Framework for Teaching!",
+      "url": "https://doi.org/10.1371/journal.pcbi.1010752"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Community-Driven Data Analysis Training for Biology",
+      "url": "https://doi.org/10.1016/j.cels.2018.05.012"
+    }
+  ],
+  "discussionUrl": "https://gitter.im/Galaxy-Training-Network/Lobby",
+  "headline": "Bacterial hybrid genome assembly for AMR surveillance",
+  "interactivityType": "mixed",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "license": "https://spdx.org/licenses/CC-BY-4.0.html",
+  "producer": {
+    "@type": "Organization",
+    "http://purl.org/dc/terms/conformsTo": {
+      "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+      "@type": "CreativeWork"
+    },
+    "id": "https://training.galaxyproject.org",
+    "email": "galaxytrainingnetwork@gmail.com",
+    "name": "Galaxy Training Network",
+    "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+    "legalName": "Galaxy Training Network",
+    "alternateName": "GTN",
+    "url": "https://training.galaxyproject.org",
+    "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+    "keywords": [
+      "galaxy",
+      "bioinformatics",
+      "training",
+      "fair",
+      "accessible"
+    ],
+    "status": "active",
+    "foundingDate": "2015-06-29"
+  },
+  "provider": {
+    "@type": "Organization",
+    "http://purl.org/dc/terms/conformsTo": {
+      "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+      "@type": "CreativeWork"
+    },
+    "id": "https://training.galaxyproject.org",
+    "email": "galaxytrainingnetwork@gmail.com",
+    "name": "Galaxy Training Network",
+    "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+    "legalName": "Galaxy Training Network",
+    "alternateName": "GTN",
+    "url": "https://training.galaxyproject.org",
+    "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+    "keywords": [
+      "galaxy",
+      "bioinformatics",
+      "training",
+      "fair",
+      "accessible"
+    ],
+    "status": "active",
+    "foundingDate": "2015-06-29"
+  },
+  "sourceOrganization": {
+    "@type": "Organization",
+    "http://purl.org/dc/terms/conformsTo": {
+      "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+      "@type": "CreativeWork"
+    },
+    "id": "https://training.galaxyproject.org",
+    "email": "galaxytrainingnetwork@gmail.com",
+    "name": "Galaxy Training Network",
+    "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+    "legalName": "Galaxy Training Network",
+    "alternateName": "GTN",
+    "url": "https://training.galaxyproject.org",
+    "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+    "keywords": [
+      "galaxy",
+      "bioinformatics",
+      "training",
+      "fair",
+      "accessible"
+    ],
+    "status": "active",
+    "foundingDate": "2015-06-29"
+  },
+  "workTranslation": [],
+  "creativeWorkStatus": "Active",
+  "dateModified": "2026-12-16 23:56:31 +0000",
+  "datePublished": "2026-12-16 23:56:31 +0000",
+  "copyrightHolder": {
+    "@type": "Organization",
+    "http://purl.org/dc/terms/conformsTo": {
+      "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+      "@type": "CreativeWork"
+    },
+    "id": "https://training.galaxyproject.org",
+    "email": "galaxytrainingnetwork@gmail.com",
+    "name": "Galaxy Training Network",
+    "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+    "legalName": "Galaxy Training Network",
+    "alternateName": "GTN",
+    "url": "https://training.galaxyproject.org",
+    "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+    "keywords": [
+      "galaxy",
+      "bioinformatics",
+      "training",
+      "fair",
+      "accessible"
+    ],
+    "status": "active",
+    "foundingDate": "2015-06-29"
+  },
+  "funder": [],
+  "funding": [],
+  "identifier": "https://gxy.io/GTN:",
+  "accessMode": [
+    "textual",
+    "visual"
+  ],
+  "accessModeSufficient": [
+    "textual",
+    "visual"
+  ],
+  "accessibilityControl": [
+    "fullKeyboardControl",
+    "fullMouseControl"
+  ],
+  "accessibilityFeature": [
+    "alternativeText",
+    "tableOfContents"
+  ],
+  "accessibilitySummary": "The text aims to be as accessible as possible. Image descriptions will vary per tutorial, from images being completely inaccessible, to images with good descriptions for non-visual users.",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Assembly",
+    "description": "DNA sequence data has become an indispensable tool for Molecular Biology & Evolutionary Biology. Study in these fields now require a genome sequence to work from. We call this a 'Reference Sequence.' We need to build a reference for each species. We do this by Genome Assembly. De novo Genome Assembly is the process of reconstructing the original DNA sequence from the fragment reads alone.",
+    "url": "https://training.galaxyproject.org/training-material/topics/assembly/"
+  },
+  "abstract": "Bacterial genome assembly reconstructs the DNA sequences of an isolate from overlapping sequencing reads. A **hybrid assembly** combines short and long reads from the same isolate. Illumina short reads provide accurate base calls, while Oxford Nanopore long reads can span regions that are difficult to reconstruct from short reads alone. In this tutorial, we use {% tool Unicycler %} to assemble the bacterial genome. {% tool Unicycler %} uses the short reads to build an initial assembly graph, then uses the long reads to help resolve connections in that graph.",
+  "learningResourceType": "e-learning",
+  "name": "Bacterial hybrid genome assembly for AMR surveillance",
+  "url": "https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html",
+  "version": 1,
+  "timeRequired": "PT6H",
+  "teaches": "- Follow the bioinformatics workflow from raw sequencing reads to an AMR profile.\n- Improve the quality of sequencing data.\n- Understand the outputs of tools to assess the sequencing read quality.\n- Learn how to run Unicycler.\n- Interpret the outputs of the assembly tool.\n- Learn how to run AMR gene detection tools.",
+  "keywords": [
+    "Assembly"
+  ],
+  "description": "## Abstract\n\nBacterial genome assembly reconstructs the DNA sequences of an isolate from overlapping sequencing reads. A **hybrid assembly** combines short and long reads from the same isolate. Illumina short reads provide accurate base calls, while Oxford Nanopore long reads can span regions that are difficult to reconstruct from short reads alone. In this tutorial, we use {% tool Unicycler %} to assemble the bacterial genome. {% tool Unicycler %} uses the short reads to build an initial assembly graph, then uses the long reads to help resolve connections in that graph.\n\n\n## About This Material\n\nThis is a Hands-on Tutorial from the GTN which is usable either for individual self-study, or as a teaching material in a classroom.\n\n\n## Questions this  will address\n\n - How can we run Unicycler with Illumina and Oxford Nanopore sequencing data?\n - What should we check when using hybrid assemblies for AMR surveillance?\n\n\n## Learning Objectives\n\n- Follow the bioinformatics workflow from raw sequencing reads to an AMR profile.\n- Improve the quality of sequencing data.\n- Understand the outputs of tools to assess the sequencing read quality.\n- Learn how to run Unicycler.\n- Interpret the outputs of the assembly tool.\n- Learn how to run AMR gene detection tools.\n\n",
+  "inLanguage": {
+    "@type": "Language",
+    "name": "English",
+    "alternateName": "en"
+  },
+  "competencyRequired": [
+    {
+      "@context": "http://schema.org",
+      "@type": "LearningResource",
+      "url": "https://training.galaxyproject.org/training-material/topics/introduction/",
+      "name": "Introduction to Galaxy Analyses",
+      "description": "Introduction to Galaxy Analyses",
+      "provider": {
+        "@type": "Organization",
+        "http://purl.org/dc/terms/conformsTo": {
+          "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+          "@type": "CreativeWork"
+        },
+        "id": "https://training.galaxyproject.org",
+        "email": "galaxytrainingnetwork@gmail.com",
+        "name": "Galaxy Training Network",
+        "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+        "legalName": "Galaxy Training Network",
+        "alternateName": "GTN",
+        "url": "https://training.galaxyproject.org",
+        "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+        "keywords": [
+          "galaxy",
+          "bioinformatics",
+          "training",
+          "fair",
+          "accessible"
+        ],
+        "status": "active",
+        "foundingDate": "2015-06-29"
+      }
+    },
+    {
+      "@context": "http://schema.org",
+      "@type": "LearningResource",
+      "url": "https://training.galaxyproject.org/training-material/topics/sequence-analysis/tutorials/quality-control/slides.html",
+      "name": "Quality Control",
+      "description": "Slides for 'Quality Control' tutorial",
+      "learningResourceType": "slides",
+      "interactivityType": "expositive",
+      "provider": {
+        "@type": "Organization",
+        "http://purl.org/dc/terms/conformsTo": {
+          "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+          "@type": "CreativeWork"
+        },
+        "id": "https://training.galaxyproject.org",
+        "email": "galaxytrainingnetwork@gmail.com",
+        "name": "Galaxy Training Network",
+        "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+        "legalName": "Galaxy Training Network",
+        "alternateName": "GTN",
+        "url": "https://training.galaxyproject.org",
+        "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+        "keywords": [
+          "galaxy",
+          "bioinformatics",
+          "training",
+          "fair",
+          "accessible"
+        ],
+        "status": "active",
+        "foundingDate": "2015-06-29"
+      }
+    },
+    {
+      "@context": "http://schema.org",
+      "@type": "LearningResource",
+      "url": "https://training.galaxyproject.org/training-material/topics/sequence-analysis/tutorials/quality-control/tutorial.html",
+      "name": "Quality Control",
+      "description": "Hands-on for 'Quality Control' tutorial",
+      "learningResourceType": "e-learning",
+      "interactivityType": "expositive",
+      "provider": {
+        "@type": "Organization",
+        "http://purl.org/dc/terms/conformsTo": {
+          "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+          "@type": "CreativeWork"
+        },
+        "id": "https://training.galaxyproject.org",
+        "email": "galaxytrainingnetwork@gmail.com",
+        "name": "Galaxy Training Network",
+        "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+        "legalName": "Galaxy Training Network",
+        "alternateName": "GTN",
+        "url": "https://training.galaxyproject.org",
+        "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+        "keywords": [
+          "galaxy",
+          "bioinformatics",
+          "training",
+          "fair",
+          "accessible"
+        ],
+        "status": "active",
+        "foundingDate": "2015-06-29"
+      }
+    }
+  ],
+  "author": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "http://purl.org/dc/terms/conformsTo": {
+        "@id": "https://bioschemas.org/profiles/Person/0.3-DRAFT",
+        "@type": "CreativeWork"
+      },
+      "url": "https://training.galaxyproject.org/training-material/hall-of-fame/trongthucnguyen/",
+      "mainEntityOfPage": "https://training.galaxyproject.org/training-material/hall-of-fame/trongthucnguyen/",
+      "name": "Thuc Nguyen",
+      "image": "https://avatars.githubusercontent.com/trongthucnguyen",
+      "description": "A contributor to the GTN project.",
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "http://purl.org/dc/terms/conformsTo": {
+            "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+            "@type": "CreativeWork"
+          },
+          "id": "https://training.galaxyproject.org",
+          "email": "galaxytrainingnetwork@gmail.com",
+          "name": "Galaxy Training Network",
+          "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+          "legalName": "Galaxy Training Network",
+          "alternateName": "GTN",
+          "url": "https://training.galaxyproject.org",
+          "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+          "keywords": [
+            "galaxy",
+            "bioinformatics",
+            "training",
+            "fair",
+            "accessible"
+          ],
+          "status": "active",
+          "foundingDate": "2015-06-29"
+        }
+      ],
+      "identifier": "https://orcid.org/0000-0003-1089-5920",
+      "@id": "https://orcid.org/0000-0003-1089-5920"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "http://purl.org/dc/terms/conformsTo": {
+        "@id": "https://bioschemas.org/profiles/Person/0.3-DRAFT",
+        "@type": "CreativeWork"
+      },
+      "url": "https://training.galaxyproject.org/training-material/hall-of-fame/praissyzefi/",
+      "mainEntityOfPage": "https://training.galaxyproject.org/training-material/hall-of-fame/praissyzefi/",
+      "name": "Praissy Zefi Jeyakumar",
+      "image": "https://avatars.githubusercontent.com/praissyzefi",
+      "description": "A contributor to the GTN project.",
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "http://purl.org/dc/terms/conformsTo": {
+            "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+            "@type": "CreativeWork"
+          },
+          "id": "https://training.galaxyproject.org",
+          "email": "galaxytrainingnetwork@gmail.com",
+          "name": "Galaxy Training Network",
+          "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+          "legalName": "Galaxy Training Network",
+          "alternateName": "GTN",
+          "url": "https://training.galaxyproject.org",
+          "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+          "keywords": [
+            "galaxy",
+            "bioinformatics",
+            "training",
+            "fair",
+            "accessible"
+          ],
+          "status": "active",
+          "foundingDate": "2015-06-29"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "http://purl.org/dc/terms/conformsTo": {
+        "@id": "https://bioschemas.org/profiles/Person/0.3-DRAFT",
+        "@type": "CreativeWork"
+      },
+      "url": "https://training.galaxyproject.org/training-material/hall-of-fame/jvmourao/",
+      "mainEntityOfPage": "https://training.galaxyproject.org/training-material/hall-of-fame/jvmourao/",
+      "name": "Joana Mourão",
+      "image": "https://avatars.githubusercontent.com/jvmourao",
+      "description": "A contributor to the GTN project.",
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "http://purl.org/dc/terms/conformsTo": {
+            "@id": "https://bioschemas.org/profiles/Organization/0.3-DRAFT",
+            "@type": "CreativeWork"
+          },
+          "id": "https://training.galaxyproject.org",
+          "email": "galaxytrainingnetwork@gmail.com",
+          "name": "Galaxy Training Network",
+          "description": "An organization providing a collection of tutorials developed and maintained by the worldwide Galaxy community",
+          "legalName": "Galaxy Training Network",
+          "alternateName": "GTN",
+          "url": "https://training.galaxyproject.org",
+          "logo": "https://training.galaxyproject.org/training-material/assets/images/GTNLogo1000.png",
+          "keywords": [
+            "galaxy",
+            "bioinformatics",
+            "training",
+            "fair",
+            "accessible"
+          ],
+          "status": "active",
+          "foundingDate": "2015-06-29"
+        }
+      ]
+    }
+  ],
+  "contributor": [],
+  "about": [
+    {
+      "@type": "CreativeWork",
+      "name": "Assembly",
+      "description": "DNA sequence data has become an indispensable tool for Molecular Biology & Evolutionary Biology. Study in these fields now require a genome sequence to work from. We call this a 'Reference Sequence.' We need to build a reference for each species. We do this by Genome Assembly. De novo Genome Assembly is the process of reconstructing the original DNA sequence from the fragment reads alone.",
+      "url": "https://training.galaxyproject.org/training-material/topics/assembly/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "http://edamontology.org/topic_0196",
+      "inDefinedTermSet": "http://edamontology.org",
+      "termCode": "topic_0196",
+      "url": "https://bioportal.bioontology.org/ontologies/EDAM/?p=classes&conceptid=http%3A%2F%2Fedamontology.org%2Ftopic_0196"
+    }
+  ],
+  "educationalLevel": "Beginner",
+  "mentions": [
+    {
+      "@type": "Thing",
+      "url": "https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/workflows/",
+      "name": "Associated Workflows"
+    },
+    {
+      "@type": "Thing",
+      "url": "https://bio.tools/tool/fastqc",
+      "name": "FastQC"
+    },
+    {
+      "@type": "Thing",
+      "url": "https://bio.tools/tool/bandage",
+      "name": "Bandage"
+    },
+    {
+      "@type": "Thing",
+      "url": "https://bio.tools/tool/bracken",
+      "name": "Bracken"
+    },
+    {
+      "@type": "Thing",
+      "url": "https://bio.tools/tool/galaxy",
+      "name": "Galaxy"
+    },
+    {
+      "@type": "Thing",
+      "url": "https://zenodo.org/records/24393063",
+      "name": "Associated Training Datasets"
+    }
+  ]
+}</script><!-- fontawesome -->
+        <link href="/training-material/assets/fontawesome/css/fontawesome.css" rel="stylesheet" />
+        <link href="/training-material/assets/fontawesome/css/brands.css" rel="stylesheet" />
+        <link href="/training-material/assets/fontawesome/css/solid.css" rel="stylesheet" />
+
+    </head>
+    <body data-spy="scroll" data-target="#toc" data-brightness="auto" data-contrast="auto" data-baseurl="/training-material">
+        <script  src='/training-material/assets/js/bundle.theme.f1f2de89.js'></script>
+        <header>
+    <nav class="navbar navbar-expand-md navbar-dark" aria-label="Site Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="/training-material/">
+                <img src="/training-material/assets/images/GTN-60px.png" height="30" alt="Galaxy Training Network logo">
+                
+                    Galaxy Training!
+                
+            </a>
+
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#top-navbar" aria-controls="top-navbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="top-navbar">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        
+                        <a class="nav-link" href="/training-material/topics/assembly" title="Go back to list of tutorials">
+                            <i class="far fa-folder" aria-hidden="true"></i> Assembly
+                        </a>
+                        
+                    </li>
+
+                    <li class="nav-item">
+                        
+                        <a class="nav-link" href="/training-material/learning-pathways" title="Learning Pathways">
+                           <i class="fas fa-graduation-cap" aria-hidden="true"></i><span class="visually-hidden">curriculum</span> Learning Pathways
+                        </a>
+                        
+                    </li>
+
+                    <li class="nav-item dropdown">
+    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false" title="Help">
+        <i class="far fa-question-circle" aria-hidden="true"></i><span class="visually-hidden">help</span> Help
+    </a>
+    <div class="dropdown-menu dropdown-menu-right">
+	<h6 class="dropdown-header">Get Support</h6>
+	<a class="dropdown-item" href="/training-material/faqs/index.html" title="Check our FAQs">
+           <i class="far fa-question-circle" aria-hidden="true"></i><span class="visually-hidden">question</span> FAQs
+        </a>
+        
+        
+        
+        <a class="dropdown-item" href="/training-material/topics/assembly/faqs/" title="Check our FAQs for the Assembly topic">
+           <i class="far fa-question-circle" aria-hidden="true"></i><span class="visually-hidden">question</span> Topic FAQs
+        </a>
+        
+        
+        
+        <a class="dropdown-item" href="https://help.galaxyproject.org/" title="Discuss on Galaxy Help">
+            <i class="far fa-comments" aria-hidden="true"></i><span class="visually-hidden">feedback</span> Galaxy Help Forum
+        </a>
+        <a class="dropdown-item" href="https://gitter.im/Galaxy-Training-Network/Lobby" title="Discuss on gitter">
+           <i class="fab fa-gitter" aria-hidden="true"></i><span class="visually-hidden">gitter</span> Discuss on Matrix
+        </a>
+    </div>
+</li>
+
+
+                    <li class="nav-item dropdown">
+    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false" title="Settings">
+	<i class="fas fa-cog" aria-hidden="true"></i><span class="visually-hidden">galaxy-gear</span> Settings
+    </a>
+    <div class="dropdown-menu dropdown-menu-right">
+
+	<h6 class="dropdown-header">Preferences</h6>
+
+	<a href="/training-material/user/theme.html" class="dropdown-item">
+		<i class="fas fa-palette" aria-hidden="true"></i><span class="visually-hidden">gtn-theme</span> Theme
+	</a>
+
+	<a href="/training-material/user/privacy.html" class="dropdown-item">
+		<i class="fas fa-lock" aria-hidden="true"></i><span class="visually-hidden">pref-dataprivate</span> Data Privacy
+	</a>
+
+	<div class="dropdown-divider"></div>
+
+	<h6 class="dropdown-header">For Everyone</h6>
+
+        <a class="dropdown-item" href="https://github.com/galaxyproject/training-material/edit/main/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.md">
+          <i class="fab fa-github" aria-hidden="true"></i><span class="visually-hidden">github</span> Propose a change or correction
+        </a>
+
+	<h6 class="dropdown-header">Instructor Utilities</h6>
+
+        <a class="dropdown-item" href="/training-material/stats.html">
+            <i class="fas fa-chart-column" aria-hidden="true"></i><span class="visually-hidden">galaxy-barchart</span> GTN statistics
+        </a>
+
+        <a class="dropdown-item" href="https://plausible.galaxyproject.eu/training.galaxyproject.org?period=12mo&page=/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html">
+            <i class="fas fa-chart-column" aria-hidden="true"></i><span class="visually-hidden">galaxy-barchart</span> Page View Metrics
+        </a>
+
+        <!-- link to feedback -->
+        
+            
+            
+                <a class="dropdown-item" href="/training-material/feedback.html">
+                    <i class="fas fa-chart-column" aria-hidden="true"></i><span class="visually-hidden">galaxy-barchart</span> GTN feedback
+                </a>
+            
+        
+
+        <div class="dropdown-item">
+            <div>
+                <i class="fas fa-history" aria-hidden="true"></i><span class="visually-hidden">galaxy-rulebuilder-history</span> Previous Versions
+            </div>
+
+            <div id="archive-selector">
+            
+                <a class="btn btn-warning" href="https://training.galaxyproject.org/archive/">Older Versions</a>
+            </div>
+
+        </div>
+
+	<div class="dropdown-divider"></div>
+
+	<h6 class="dropdown-header">GTN Policies</h6>
+        <a class="dropdown-item" href="/training-material/accessibility.html"/>Accessibility Guarantee</a>
+	<a class="dropdown-item" href="/training-material/AI-policy.html"/>Generative AI Policy</a>
+	<a class="dropdown-item" href="https://galaxyproject.org/community/coc/">Code of Conduct</a>
+	<a class="dropdown-item" href="/training-material/SECURITY.html"/>Security Policy</a>
+
+	<a class="dropdown-item" href="/training-material/editorial-board.html"/>Editorial Board</a>
+	<a class="dropdown-item" href="/training-material/licenses.html"/>License Overview</a>
+	<a class="dropdown-item" href="/training-material/references.html"/>References</a>
+
+    </div>
+</li>
+
+
+                    <!-- Search bar-->
+                    <li class="nav-item">
+                      <div id="navbarSupportedContent" role="search">
+                        <!-- Search form -->
+                        <form class="form-inline mr-auto" method="GET" action="/training-material/search2">
+                          <i class="fas fa-search nav-link" aria-hidden="true" style="margin-right:1em"></i>
+                          <div class="md-form mb-2">
+                            <input name="query" class="form-control nicer" type="text" placeholder="Search Tutorials" aria-label="Search">
+                          </div>
+                        </form>
+                      </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+        
+        <div class="container main-content" role="main">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Gitter -->
+
+
+
+
+
+
+<article class="tutorial topic-assembly">
+    <h1 data-toc-skip>Bacterial hybrid genome assembly for AMR surveillance</h1>
+
+    
+
+
+    
+
+    <section aria-labelledby="overview-box" id="tutorial-metadata">
+    <div markdown="0">
+
+	<div class="contributors-line">
+		
+<table class="contributions">
+	
+	<tr>
+		<td><abbr title="These people wrote the bulk of the tutorial, they may have done the analysis, built the workflow, and wrote the text themselves.">Author(s)</abbr></td>
+		<td>
+			<div class="d-flex flex-wrap">
+			<a href="/training-material/hall-of-fame/trongthucnguyen/" class="contributor-badge contributor-trongthucnguyen"><img src="/training-material/assets/images/orcid.png" alt="orcid logo" width="36" height="36"/><img src="https://avatars.githubusercontent.com/trongthucnguyen?s=36" alt="Thuc Nguyen avatar" width="36" class="avatar" />
+    Thuc Nguyen</a><a href="/training-material/hall-of-fame/praissyzefi/" class="contributor-badge contributor-praissyzefi"><img src="https://avatars.githubusercontent.com/praissyzefi?s=36" alt="Praissy Zefi Jeyakumar avatar" width="36" class="avatar" />
+    Praissy Zefi Jeyakumar</a><a href="/training-material/hall-of-fame/jvmourao/" class="contributor-badge contributor-jvmourao"><img src="https://avatars.githubusercontent.com/jvmourao?s=36" alt="Joana Mourão avatar" width="36" class="avatar" />
+    Joana Mourão</a>
+			</div>
+		</td>
+	</tr>
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+</table>
+
+
+	</div>
+
+</div>
+
+
+    <blockquote class="overview">
+        <div id="overview-box" class="box-title">Overview</div>
+        
+        <img alt="Creative Commons License: CC-BY" class="float-right" style="border-width:0; display: inline-block; margin:0" src="/training-material/assets/images/cc-by.png" width="88" height="31"/>
+        
+        <strong><i class="far fa-question-circle" aria-hidden="true"></i> Questions:</strong>
+        <ul>
+        
+        <li><p>How can we run Unicycler with Illumina and Oxford Nanopore sequencing data?</p>
+</li>
+        
+        <li><p>What should we check when using hybrid assemblies for AMR surveillance?</p>
+</li>
+        
+        </ul>
+
+        <strong><i class="fas fa-bullseye" aria-hidden="true"></i> Objectives: </strong>
+        <ul>
+        
+        <li><p>Follow the bioinformatics workflow from raw sequencing reads to an AMR profile.</p>
+</li>
+        
+        <li><p>Improve the quality of sequencing data.</p>
+</li>
+        
+        <li><p>Understand the outputs of tools to assess the sequencing read quality.</p>
+</li>
+        
+        <li><p>Learn how to run Unicycler.</p>
+</li>
+        
+        <li><p>Interpret the outputs of the assembly tool.</p>
+</li>
+        
+        <li><p>Learn how to run AMR gene detection tools.</p>
+</li>
+        
+        </ul>
+
+        
+        <strong><i class="fas fa-check-circle" aria-hidden="true"></i> Requirements:</strong>
+        <ul>
+        
+    
+        
+        
+        
+        <li>
+          <a href="/training-material/topics/introduction">Introduction to Galaxy Analyses</a>
+        </li>
+        
+    
+
+    
+        
+        
+        
+            
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                        
+                            <li>
+                              <a href="/training-material/topics/sequence-analysis/tutorials/quality-control/slides.html"><i class="fab fa-slideshare" aria-hidden="true"></i><span class="visually-hidden">slides</span> Slides: Quality Control</a>
+                            </li>
+                        
+                        
+                            
+                                <li>
+                                  <a href="/training-material/topics/sequence-analysis/tutorials/quality-control/tutorial.html"><i class="fas fa-laptop" aria-hidden="true"></i><span class="visually-hidden">tutorial</span> Hands-on: Quality Control</a>
+                                </li>
+                            
+                        
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+            
+        
+    
+
+
+        
+
+        </ul>
+        
+
+        
+        <div><strong><i class="fas fa-hourglass-half" aria-hidden="true"></i> Time estimation:</strong> 6 hours</div>
+        
+
+        
+
+        
+
+        
+
+        
+
+        <div id="supporting-materials"><strong><i class="fa fa-external-link" aria-hidden="true"></i> Supporting Materials:</strong></div>
+        <ul class="supporting_material">
+            
+
+            
+                <li class="btn btn-default supporting_material">
+
+
+<a class="btn btn-default topic-icon" title="Zenodo datasets used in this tutorial" href="https://zenodo.org/records/24393063">
+    <i class="far fa-copy" aria-hidden="true"></i>&nbsp;Datasets
+</a>
+
+</li>
+            
+
+            
+                <li class="btn btn-default supporting_material">
+
+
+    <a class="btn btn-default topic-icon" href="/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/workflows/" title="Bacterial hybrid genome assembly for AMR surveillance workflows">
+        <i class="fas fa-share-alt" aria-hidden="true"></i>&nbsp;Workflows
+    </a>
+
+</li>
+            
+
+            
+
+            
+
+            
+
+            
+
+            
+            
+            
+                <li class="btn btn-default supporting_material">    <a class="topic-icon" href="/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/faqs/" title="Frequently Asked Questions">
+        <i class="far fa-question-circle" aria-hidden="true"></i> FAQs
+    </a>
+</li>
+            
+
+            <!-- Check the GTN Video Library for recordings of this tutorial or associated slides -->
+            
+
+
+
+
+
+
+
+
+
+
+
+
+            
+                
+                <li class="btn btn-default supporting_material">
+
+
+
+
+
+
+    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" title="Where to run the tutorial">
+        <i class="fas fa-globe" aria-hidden="true"></i><span class="visually-hidden">instances</span>&nbsp;Available on these Galaxies 
+    </a>
+    <ul class="dropdown-menu">
+        
+	<li class="dropdown-header">
+		<b>Known Working</b>
+	</li>
+	
+	
+
+    
+	<li>
+		<a class="dropdown-item" href="https://usegalaxy.eu" title="">
+			Galaxy Europe <abbr title="This instance supports the precise tool versions used in this tutorial">✅</abbr> <abbr title="This is a UseGalaxy.* server which meets minimum requirements for a public Galaxy">⭐️</abbr>
+		</a>
+	</li>
+    
+    
+	<li>
+		<a class="dropdown-item" href="https://usegalaxy.ch" title="">
+			Galaxy Switzerland <abbr title="This instance supports the precise tool versions used in this tutorial">✅</abbr>
+		</a>
+	</li>
+    
+    
+    
+	<li class="dropdown-header">
+		<b>Possibly Working</b>
+	</li>
+    
+	<li>
+		<a class="dropdown-item" href="https://usegalaxy.ca" title="">
+			Galaxy Canada
+		</a>
+	</li>
+    
+    
+
+    </ul>
+
+</li>
+                
+            
+        </ul>
+
+        <div><strong><i class="far fa-calendar" aria-hidden="true"></i> Published:</strong> Dec 16, 2026 </div>
+        <div><strong><i class="far fa-calendar" aria-hidden="true"></i> Last modification:</strong> Dec 16, 2026 </div>
+        <div><strong><i class="fas fa-balance-scale" aria-hidden="true"></i> License:</strong>
+		
+            Tutorial Content is licensed under
+            
+              <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+            
+            The GTN Framework is licensed under <a rel="license" href="https://github.com/galaxyproject/training-material/blob/main/LICENSE.md">MIT</a>
+        </div>
+
+        <div><strong><i class="fas fa-robot" aria-hidden="true"></i> AI Policy:</strong> All GTN tutorials are human authored in accordance with our <a href="/training-material/AI-policy.html">AI Policy </a> . </div>
+        
+
+	
+	
+
+	
+	
+	<div><strong><i class="fas fa-code-commit" aria-hidden="true"></i><span class="visually-hidden">version</span> Revision:</strong> <a href="https://github.com/galaxyproject/training-material/commits/main/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.md">1</a></div>
+
+    </blockquote>
+    </section>
+
+    <div class="container">
+        <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-2 hide-when-printing">
+                <nav id="toc" class="sticky-top" aria-label="Table of Contents"></nav>
+            </div>
+            <div class="col-sm-10">
+                 
+
+                <section aria-label="Tutorial Content" id="tutorial-content">
+                <p>Bacterial genome assembly reconstructs the DNA sequences of an isolate from overlapping sequencing reads. A <strong>hybrid assembly</strong> combines short and long reads from the same isolate. Illumina short reads provide accurate base calls, while Oxford Nanopore long reads can span regions that are difficult to reconstruct from short reads alone. In this tutorial, we use <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Wick2017Unicycler">Wick <i>et al.</i> 2017</a></span> to assemble the bacterial genome. <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> uses the short reads to build an initial assembly graph, then uses the long reads to help resolve connections in that graph.</p>
+
+<p>A repeat is a DNA sequence that occurs in more than one location, sometimes on both the bacterial chromosome and a plasmid. A short read contained entirely within a repeat may match several copies equally well. A long read that spans the repeat and extends into unique sequence on both sides can help connect the correct flanking regions. This can produce a less fragmented assembly. When the reads provide enough support, the chromosome and individual plasmids can be resolved as separate sequences.</p>
+
+<p>For <strong>antimicrobial resistance (AMR)</strong> surveillance, the location of a resistance gene can be as informative as its identity. When the same resistance gene is detected in multiple isolates, its surrounding sequence can help investigators distinguish between the spread of a resistant bacterial lineage and the movement of a resistance-carrying plasmid between lineages. A hybrid assembly can provide evidence that a gene is carried on a plasmid or on the chromosome. Establishing transmission requires comparing multiple isolates and considering the epidemiological evidence.</p>
+
+<blockquote class="agenda">
+  <div class="box-title agenda-title" id="agenda">Agenda</div>
+
+  <p>In this tutorial, we will cover:</p>
+
+<ol id="markdown-toc">
+  <li><a href="#general-introduction" id="markdown-toc-general-introduction">General introduction</a></li>
+  <li><a href="#lets-get-started" id="markdown-toc-lets-get-started">Let’s get started</a>    <ol>
+      <li><a href="#importing-the-data-into-galaxy" id="markdown-toc-importing-the-data-into-galaxy">Importing the data into Galaxy</a></li>
+      <li><a href="#subsample-the-oxford-nanopore-reads-with-seqtk_sample" id="markdown-toc-subsample-the-oxford-nanopore-reads-with-seqtk_sample">Subsample the Oxford Nanopore reads with seqtk_sample</a></li>
+    </ol>
+  </li>
+  <li><a href="#overview-of-read-quality-control-and-preprocessing" id="markdown-toc-overview-of-read-quality-control-and-preprocessing">Overview of read quality control and preprocessing</a>    <ol>
+      <li><a href="#introduction-to-read-quality-control" id="markdown-toc-introduction-to-read-quality-control">Introduction to read quality control</a></li>
+      <li><a href="#quality-assessment-of-raw-illumina-reads" id="markdown-toc-quality-assessment-of-raw-illumina-reads">Quality assessment of raw Illumina reads</a></li>
+      <li><a href="#quality-assessment-of-raw-ont-reads" id="markdown-toc-quality-assessment-of-raw-ont-reads">Quality assessment of raw ONT reads</a></li>
+      <li><a href="#taxonomic-screening-for-potential-contamination-using-kraken2-and-bracken" id="markdown-toc-taxonomic-screening-for-potential-contamination-using-kraken2-and-bracken">Taxonomic screening for potential contamination using <strong>Kraken2</strong> and <strong>Bracken</strong></a></li>
+    </ol>
+  </li>
+  <li><a href="#create-a-hybrid-assembly" id="markdown-toc-create-a-hybrid-assembly">Create a hybrid assembly</a>    <ol>
+      <li><a href="#bacterial-hybrid-assembly-with-unicycler" id="markdown-toc-bacterial-hybrid-assembly-with-unicycler">Bacterial hybrid assembly with <strong>Unicycler</strong></a></li>
+      <li><a href="#visualize-the-assembly-result-with-bandage-image" id="markdown-toc-visualize-the-assembly-result-with-bandage-image">Visualize the assembly result with <strong>Bandage Image</strong></a></li>
+      <li><a href="#assess-assembly-contiguity-with-quast" id="markdown-toc-assess-assembly-contiguity-with-quast">Assess assembly contiguity with <strong>QUAST</strong></a></li>
+      <li><a href="#estimate-genome-completeness-and-contamination-with-checkm2" id="markdown-toc-estimate-genome-completeness-and-contamination-with-checkm2">Estimate genome completeness and contamination with <strong>CheckM2</strong></a></li>
+    </ol>
+  </li>
+  <li><a href="#antimicrobial-resistance-gene-screening-with-staramr" id="markdown-toc-antimicrobial-resistance-gene-screening-with-staramr">Antimicrobial resistance gene screening with <strong>StarAMR</strong></a></li>
+  <li><a href="#bottom-line" id="markdown-toc-bottom-line">Bottom line</a></li>
+</ol>
+
+</blockquote>
+
+<h1 id="general-introduction">General introduction</h1>
+
+<p>In this tutorial, we will use paired-end Illumina and Oxford Nanopore Technologies (ONT) reads from <em>Escherichia coli</em> isolate <strong>GPT24-02</strong> (<a href="https://www.ncbi.nlm.nih.gov/biosample/49875565">BioSample SAMEA117852473</a>) as an example. We will assess the quality of the raw reads and screen for potential contamination. We will then trim adapters, filter the reads, and build a hybrid assembly with <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</p>
+
+<p>After assembly, we will inspect the assembly graph, assess assembly quality, and estimate genome completeness and contamination. Finally, we will screen the assembled genome for AMR determinants and examine what the contigs and assembly graph can tell us about where detected resistance genes are located.</p>
+
+<h1 id="lets-get-started">Let’s get started</h1>
+
+<p>Your first hybrid assembly might feel like a big task, but you’ll build it one step at a time. Take your time and see what you discover as your reads come together into a genome.</p>
+
+<h2 id="importing-the-data-into-galaxy">Importing the data into Galaxy</h2>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-data-upload"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Data Upload</div>
+
+  <ol>
+    <li>
+      <p>Create a new, empty analysis history for this tutorial. Name it <code class="language-plaintext highlighter-rouge">Hybrid assembly</code>.</p>
+
+      <!--SNIPPET-->
+      <blockquote class="tip">   <div class="box-title tip-title" id="tip-creating-a-new-history"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-creating-a-new-history" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true"></i> <span>Tip: Creating a new history</span><span class="fold-unfold fa fa-minus-square"></span></button></div>   <p>To create a new history simply click the <i class="fas fa-plus" aria-hidden="true"></i><span class="visually-hidden">new-history</span> icon at the top of the history panel:</p>   <p><img src="/training-material/shared/images/history_create_new.svg" alt="UI for creating new history" /></p>   <!-- the original drawing can be found here https://docs.google.com/drawings/d/1cCBrLAo4kDGic5QyB70rRiWJAKTenTU8STsKDaLcVU8/edit?usp=sharing --> </blockquote>
+      <p><!--END_SNIPPET--></p>
+    </li>
+    <li>
+      <p>Import both Illumina mates and one ONT FASTQ from <a href="https://zenodo.org/records/24393063">Zenodo</a>. Use the full ONT file for the subsampling exercise or the prepared subset to start at NanoPlot.</p>
+
+      <p><strong><em>Illumina paired-end reads</em></strong></p>
+
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
+https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz
+</code></pre></div>      </div>
+
+      <p><strong><em>Full Oxford Nanopore reads</em></strong></p>
+
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641715.1_ONT.fastq.gz
+</code></pre></div>      </div>
+
+      <p><strong><em>Pre-subsampled Oxford Nanopore reads</em></strong></p>
+
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641715.1.ONT_subsample.fastq.gz
+</code></pre></div>      </div>
+
+      <!--SNIPPET-->
+      <blockquote class="tip">   <div class="box-title tip-title" id="tip-importing-via-links"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-importing-via-links" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true"></i> <span>Tip: Importing via links</span><span class="fold-unfold fa fa-minus-square"></span></button></div>   <ul>   <li>Copy the link location</li>   <li>     <p>Click <i class="fas fa-upload" aria-hidden="true"></i><span class="visually-hidden">galaxy-upload</span> <strong>Upload</strong> at the top of the activity panel</p>   </li>   <li>Select <i class="fa fa-edit" aria-hidden="true"></i><span class="visually-hidden">galaxy-wf-edit</span> <strong>Paste/Fetch Data</strong></li>   <li>     <p>Paste the link(s) into the text field</p>   </li>   <li>     <p>Press <strong>Start</strong></p>   </li>   <li><strong>Close</strong> the window</li> </ul>   <p><img src="/training-material/faqs/galaxy/images/datasets_import_via_link.gif" alt="Galaxy upload link" style="width:75%; display:block; margin:auto;" /></p> </blockquote>
+      <p><!--END_SNIPPET--></p>
+    </li>
+    <li>
+      <p>Rename the datasets <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R1</code> and <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R2</code>. Name the ONT dataset <code class="language-plaintext highlighter-rouge">Ecoli_ONT_full</code> or <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code>, depending on the file you imported.</p>
+    </li>
+    <li>
+      <p>After the uploads finish, check that Galaxy recognized each dataset as FASTQ.</p>
+
+      <!--SNIPPET-->
+      <blockquote class="tip">   <div class="box-title tip-title" id="tip-changing-the-datatype"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-changing-the-datatype" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true"></i> <span>Tip: Changing the datatype</span><span class="fold-unfold fa fa-minus-square"></span></button></div>   <ul>   <li>Click on the <i class="fas fa-pencil-alt" aria-hidden="true"></i><span class="visually-hidden">galaxy-pencil</span> <strong>pencil icon</strong> for the dataset to edit its attributes</li>   <li>In the central panel, click <i class="fas fa-database" aria-hidden="true"></i><span class="visually-hidden">galaxy-chart-select-data</span> <strong>Datatypes</strong> tab on the top</li>   <li>In the <i class="fas fa-database" aria-hidden="true"></i><span class="visually-hidden">galaxy-chart-select-data</span> <strong>Assign Datatype</strong>, select  your desired datatype  from “<em>New Type</em>” dropdown     <ul>       <li>Tip: You can start typing the datatype into the field to filter the dropdown menu</li>     </ul>   </li>   <li>Click the  <i class="far fa-save" aria-hidden="true"></i><span class="visually-hidden">galaxy-save</span> <strong>Save</strong> button</li> </ul> </blockquote>
+      <p><!--END_SNIPPET--></p>
+    </li>
+    <li>
+      <p>Create a <strong>List of Paired Datasets</strong> from the <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R1</code> and <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R2</code> datasets and name the collection <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_paired</code>. Check that <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R1</code> is <strong>forward</strong> and <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R2</code> is <strong>reverse</strong>.</p>
+
+      <!--SNIPPET-->
+      <blockquote class="tip">   <div class="box-title tip-title" id="tip-creating-a-paired-collection"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-creating-a-paired-collection" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true"></i> <span>Tip: Creating a paired collection</span><span class="fold-unfold fa fa-minus-square"></span></button></div>   <ul>   <li>Click on <i class="far fa-check-square" aria-hidden="true"></i><span class="visually-hidden">galaxy-selector</span> <strong>Select Items</strong> at the top of the history panel <img src="/training-material/topics/galaxy-interface/images/historyItemControls.png" alt="Select Items button" /></li>   <li>Check all the datasets in your history you would like to include</li>   <li>     <p>Click <strong>n of N selected</strong> (or <strong>All N selected</strong> if you checked every item) and choose <strong>Advanced Build List</strong></p>     <p><img src="/training-material/topics/galaxy-interface/images/buildList.png" alt="build paired collection menu item" width="15%" /></p>   </li>   <li>     <p>You are in the collection building wizard. Choose <strong>List of Paired Datasets</strong> and click ‘Next’ button at the right bottom corner.</p>     <p><img src="/training-material/topics/galaxy-interface/images/paired_list_selector.png" alt="collection building wizard paired list" width="15%" /></p>   </li>   <li>     <p>Check and configure auto-pairing. Commonly matepairs have suffix <code class="language-plaintext highlighter-rouge">_1</code> and <code class="language-plaintext highlighter-rouge">_2</code> or <code class="language-plaintext highlighter-rouge">_R1</code> and <code class="language-plaintext highlighter-rouge">_R2</code>. Click on ‘Next’ at the bottom.</p>     <p><img src="/training-material/topics/galaxy-interface/images/paired_list_edit.png" alt="edit and build a paired list collection" width="15%" /></p>   </li>   <li>Edit the <strong>List Identifier</strong> as required by double-clicking its cell.</li>   <li>Enter a name for your collection</li>   <li>Click <strong>Build</strong> to build your collection</li>   <li>Click on the checkmark icon at the top of your history again</li> </ul>   <p>Once the collection is created, the original datasets are hidden (<strong>Hide original elements</strong> is on by default). Click the <i class="fas fa-eye-slash" aria-hidden="true"></i><span class="visually-hidden">galaxy-show-hidden</span> hidden items counter at the top of the history panel to show them.</p> </blockquote>
+      <p><!--END_SNIPPET--></p>
+    </li>
+  </ol>
+
+</blockquote>
+
+<h2 id="subsample-the-oxford-nanopore-reads-with-seqtk_sample">Subsample the Oxford Nanopore reads with seqtk_sample</h2>
+
+<p>The full <em>E. coli</em> GPT24-02 ONT dataset contains ~1.45 Gbp of sequence.
+We will randomly retain approximately 20% of the reads to reduce the
+amount of data processed during the training. We will use a fixed random
+seed so that the same input and settings produce a reproducible subset.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-create-a-20-subset-of-the-e-coli-gpt24-02-ont-reads"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On: Create a 20% subset of the *E. coli* GPT24-02 ONT reads</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_sample/1.5+galaxy0" title="seqtk_sample tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>seqtk_sample</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.5+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“Input FASTA/Q file”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_ONT_full</code></li>
+        <li><em>“RNG seed”</em>: <code class="language-plaintext highlighter-rouge">42</code></li>
+        <li><em>“Subsample (decimal fraction or number)”</em>: <code class="language-plaintext highlighter-rouge">0.2</code></li>
+      </ul>
+    </li>
+    <li>
+      <p>Rename the output <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code>.</p>
+    </li>
+    <li>Use this FASTQ as the input for <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> in the next section.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="tip">
+  <div class="box-title tip-title" id="tip-using-the-pre-subsampled-zenodo-file"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-using-the-pre-subsampled-zenodo-file" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true" ></i> <span>Tip: Using the pre-subsampled Zenodo file?</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+  <p>If you imported <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code> from Zenodo, continue
+directly to <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. Sampling that file again at <code class="language-plaintext highlighter-rouge">0.2</code> would retain
+about 4% of the original reads.</p>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-check-the-yield-after-subsampling"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Check the yield after subsampling</div>
+
+  <p>The full ONT dataset contains 1,447,257,134 bases. If you retain 20% of
+the reads, approximately how many bases do you expect? Compare your
+estimate with the total bases reported by NanoPlot for the subset.</p>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution"><button class="gtn-boxify-button solution" type="button" aria-controls="solution" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <p>We expect about <strong>289.45 Mbp</strong>. <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> reported <strong>289.06 Mbp</strong> for the <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code>.
+The values differ slightly because <span><strong>seqtk_sample</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> selects whole reads
+and ONT reads vary in length.</p>
+
+  </blockquote>
+
+</blockquote>
+
+<h1 id="overview-of-read-quality-control-and-preprocessing">Overview of read quality control and preprocessing</h1>
+
+<h2 id="introduction-to-read-quality-control">Introduction to read quality control</h2>
+
+<p>Before performing bacterial hybrid genome assembly, sequencing reads generated using Illumina and ONT should be assessed and, where appropriate, preprocessed.</p>
+
+<p>The two sequencing technologies have different read characteristics:</p>
+
+<ul>
+  <li><strong>Illumina sequencing</strong> produces relatively short reads, generally with high per-base accuracy. Quality issues may include low-quality bases, adapter contamination, and differences in read quality towards the ends of reads.</li>
+  <li><strong>Oxford Nanopore sequencing</strong> produces long reads that can span repetitive regions and help resolve genome structure. Read lengths and quality scores can vary considerably, and reads may contain adapters, low-quality regions, or chimeric sequences.</li>
+</ul>
+
+<p>In this tutorial, we will use Galaxy to:</p>
+
+<ol>
+  <li>Assess raw Illumina reads using <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> and summarize the reports using <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+  <li>Assess raw ONT reads using <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+  <li>Preprocess paired-end Illumina reads using <span><strong>Fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+  <li>Preprocess ONT reads using <span><strong>Fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> followed by <span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+  <li>Reassess the processed reads and compare the before-and-after QC results.</li>
+  <li>Discuss whether the processed reads are appropriate for bacterial hybrid assembly.</li>
+</ol>
+
+<blockquote class="details">
+  <div class="box-title details-title" id="details-with-illumina-paired-end-reads"><button class="gtn-boxify-button details" type="button" aria-controls="details-with-illumina-paired-end-reads" aria-expanded="true"><i class="fas fa-info-circle" aria-hidden="true" ></i> <span>Details:  With Illumina paired-end reads </span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+  <p>We will examine the quality reports for R1 and R2 separately because the two read directions can have different quality profiles. Flattening the collection creates a list of individual datasets for quality assessment without merging the reads. Keep the original paired collection for preprocessing.</p>
+
+</blockquote>
+
+<h2 id="quality-assessment-of-raw-illumina-reads">Quality assessment of raw Illumina reads</h2>
+
+<h3 id="assess-illumina-read-quality-with-fastqc">Assess Illumina read quality with <strong>FastQC</strong></h3>
+
+<p><span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> provides a quality-control report for individual FASTQ files. It summarizes several characteristics of the reads, including per-base sequence quality, sequence length distribution, GC content, adapter content, and overrepresented sequences.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-fastqc"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Run FastQC</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="__FLATTEN__" title="Flatten collection tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Flatten collection</strong></span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Input Collection”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_paired</code></li>
+      </ul>
+    </li>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1" title="FastQC tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>FastQC</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.74+galaxy1)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Raw read data from your current history”</em>: output of running <span class="tool" data-tool="__FLATTEN__" title="Flatten collection tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Flatten collection</strong></span> on the <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_paired</code> collection</li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <strong>Webpage</strong> outputs for each dataset and compare the R1 and R2 reports.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="comment">
+  <div class="box-title comment-title" id="comment-pay-particular-attention-to-the-following-fastqc-modules"><i class="far fa-comment-dots" aria-hidden="true" ></i> Comment: Pay particular attention to the following FastQC modules</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>FastQC module</th>
+        <th>What it shows</th>
+        <th>Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Per base sequence quality</td>
+        <td>Distribution of quality scores at each position along the reads</td>
+        <td>Helps identify positions where quality drops, often toward the ends of reads.</td>
+      </tr>
+      <tr>
+        <td>Per sequence quality scores</td>
+        <td>Distribution of mean quality scores across reads</td>
+        <td>Shows whether a subset of reads has consistently low average quality.</td>
+      </tr>
+      <tr>
+        <td>Per base sequence content</td>
+        <td>Proportion of A, T, G, and C at each read position</td>
+        <td>Positional biases can reflect library preparation or sequencing effects.</td>
+      </tr>
+      <tr>
+        <td>Per sequence GC content</td>
+        <td>Distribution of GC content across reads</td>
+        <td>An unexpected peak or shape can prompt a check for contamination or a mixture of organisms.</td>
+      </tr>
+      <tr>
+        <td>Sequence length distribution</td>
+        <td>Distribution of read lengths</td>
+        <td>Shows whether read lengths match the expected sequencing settings or vary across the dataset.</td>
+      </tr>
+      <tr>
+        <td>Sequence duplication levels</td>
+        <td>How often identical sequences occur</td>
+        <td>High duplication can reflect library composition, abundant sequences, or technical duplication.</td>
+      </tr>
+      <tr>
+        <td>Overrepresented sequences</td>
+        <td>Sequences that occur unusually often</td>
+        <td>Helps flag adapters, primers, or other abundant sequences for investigation.</td>
+      </tr>
+      <tr>
+        <td>Adapter content</td>
+        <td>Frequency of detected adapter sequences along the reads</td>
+        <td>Shows whether adapters are detectable and where adapter read-through tends to appear.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-compare-the-two-read-directions"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Compare the two read directions</div>
+
+  <ol>
+    <li>Do R1 and R2 have the same number of sequences?</li>
+    <li>What do Q20 and Q30 mean in sequencing quality reports, and how should we
+interpret bases with quality scores below Q20 or between Q20 and Q30?</li>
+    <li>What does the GC content distribution tell us, and how can an unusual GC
+content profile indicate potential contamination?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-1"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-1" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li>For <em>E. coli</em> GPT24-02, expect 998,943 sequences in each file.</li>
+      <li><strong>Q20</strong> corresponds to an estimated base-calling error probability of 1%
+(approximately 99% base-call accuracy).
+<strong>Q30</strong> corresponds to an estimated error probability of 0.1% (approximately 99.9% base-call accuracy).
+Bases with quality scores <strong>below Q20</strong> have a comparatively higher
+probability of being incorrectly called.
+Bases with scores <strong>between Q20 and Q30</strong> have moderate-to-good quality but a
+higher expected error rate than Q30 bases.
+Bases with scores <strong>above Q30</strong> are generally considered high-quality calls.</li>
+      <li>GC content represents the proportion of guanine (G) and cytosine (C) bases
+in the sequencing reads.
+In <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, examine the <strong>Per Sequence GC Content</strong> plot and compare the
+observed distribution with the expected GC content of the organism being
+sequenced.
+A distribution that is substantially shifted from the expected GC content,
+unusually broad, or multimodal may indicate:
+Potential contamination from another organism.
+A mixed microbial population.
+Technical biases introduced during library preparation or sequencing.</li>
+    </ol>
+
+    <p>Investigate unusual profiles using taxonomic classification tools such as
+<span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> and <span><strong>Bracken</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, alongside reference mapping and sample metadata.
+It is also a good idea to look into <a href="https://www.qc.watch/species/">QCwatch</a>
+for standard GC content of specific species to use as a reference.</p>
+
+  </blockquote>
+
+</blockquote>
+
+<h3 id="multiqc-summarize-illumina-qc-reports"><strong>MultiQC</strong>: summarize Illumina QC reports</h3>
+
+<p>When working with multiple samples, inspecting individual <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>  reports
+one by one can be time-consuming. <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> collects
+results from supported tools and presents them in a combined report.</p>
+
+<p>In this exercise, you will use <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> to compare the <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> results for
+<code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R1</code> and <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_R2</code> side by side. In a larger
+surveillance project, the same approach can help you compare read quality
+across isolates or sequencing batches.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-combine-the-fastqc-reports-for-r1-and-r2"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On: Combine the FastQC reports for R1 and R2</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1" title="MultiQC tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>MultiQC</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.9+galaxy1)</span>:
+      <ul>
+        <li><em>“1: Results”</em>:
+          <ul>
+            <li><em>“Which tool was used generate logs?”</em>: <code class="language-plaintext highlighter-rouge">FastQC</code></li>
+            <li><em>“FastQC output”</em>: <code class="language-plaintext highlighter-rouge">+ Insert FastQC Output</code>
+              <ul>
+                <li><em>“Type of FastQC output?”</em>: <code class="language-plaintext highlighter-rouge">Raw data</code></li>
+                <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“FastQC output”</em>: the <code class="language-plaintext highlighter-rouge">RawData</code> output collection from <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> HTML report. Check that both mates are listed,
+then compare their <strong>sequence counts</strong>, <strong>per-base sequence quality</strong>,
+and <strong>adapter content</strong>. Use the report to compare R1 and R2 and identify whether the same patterns occur in both read directions.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-compare-the-two-illumina-mates"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Compare the two Illumina mates</div>
+
+  <p>How many sequences does <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report for each mate? Which plots would
+you inspect before deciding whether trimming is needed?</p>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-2"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-2" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <p>Both mates have <strong>998,943 sequences</strong>. Check <strong>Per Base Sequence
+Quality</strong> for a drop in quality near the read ends and <strong>Adapter
+Content</strong> for adapter read-through.</p>
+
+  </blockquote>
+
+</blockquote>
+
+<h3 id="preprocess-the-paired-end-illumina-reads-with-fastp">Preprocess the paired-end Illumina reads with <strong>fastp</strong></h3>
+
+<p>After assessing the raw Illumina data, we can perform preprocessing. <span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> is a tool for quality control and preprocessing of FASTQ data that can detect and trim adapters, trim low-quality bases, filter reads according to selected criteria, and produce reports describing the processing.</p>
+
+<blockquote class="details">
+  <div class="box-title details-title" id="details-how-much-trimming-is-appropriate"><button class="gtn-boxify-button details" type="button" aria-controls="details-how-much-trimming-is-appropriate" aria-expanded="true"><i class="fas fa-info-circle" aria-hidden="true" ></i> <span>Details: How much trimming is appropriate?</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+  <p>Avoid applying aggressive trimming without a reason: excessive trimming
+can reduce read length and the amount of data available for assembly.
+The objective is not to remove as many reads as possible. It is to improve
+the usable read dataset while retaining sufficient high-quality data for
+assembly.</p>
+
+</blockquote>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-fastp"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Run fastp</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/fastp/fastp/1.4.0+galaxy0" title="fastp tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>fastp</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.4.0+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><em>“Single-end or paired reads”</em>: <code class="language-plaintext highlighter-rouge">Paired Collection</code>
+          <ul>
+            <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Select paired collection(s)”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_paired</code></li>
+          </ul>
+        </li>
+        <li>In <em>“Duplicated Reads Options”</em>:
+          <ul>
+            <li><em>“Enable duplicated reads analysis”</em>: <code class="language-plaintext highlighter-rouge">Disable (--dont_eval_duplication)</code></li>
+          </ul>
+        </li>
+        <li>Leave the other settings at their defaults. Keep read merging off
+so the output contains separate forward and reverse FASTQ files.</li>
+      </ul>
+    </li>
+    <li>
+      <p>Open the <span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> HTML report. Under <strong>Summary</strong>, compare <strong>total reads</strong>
+and <strong>total bases</strong> before and after filtering.</p>
+    </li>
+    <li>Rename the cleaned paired collection <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_cleaned</code> and keep it for the <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> step.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-interpret-the-fastp-report"><i class="far fa-question-circle" aria-hidden="true" ></i> Question:  Interpret the fastp report</div>
+
+  <ol>
+    <li>Each <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report lists 998,943 sequences. Why does the <span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report
+1,997,886 total reads? How many read pairs does that represent?</li>
+    <li>How many reads and bases did fastp remove? What percentage of bases
+reached Q30 after filtering?</li>
+    <li>Why is sequencing coverage important for bacterial genome assembly, and how
+can it be measured?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-3"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-3" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li><span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> reports R1 and R2 separately. <span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> counts both mates together,
+so 998,943 R1 reads plus 998,943 R2 reads give 1,997,886 reads,
+representing <strong>998,943 read pairs</strong>.</li>
+      <li><span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> removed <strong>zero reads and zero bases</strong> in this run. The before
+and after totals were identical at 1,997,886 reads and 295,680,581
+bases. After filtering, <strong>83.45% of bases</strong> had a quality score
+of Q30 or higher, the same percentage as before filtering.</li>
+      <li>Sequencing coverage describes how many times a position in the reference
+genome is represented by sequencing reads. Adequate coverage is important for
+reliable genome assembly, variant detection, and identifying AMR-associated
+genomic features.</li>
+    </ol>
+
+    <p>To calculate coverage, use the <a href="https://www.htslib.org/">SAMtools</a> Galaxy tool <span><strong>Samtools coverage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. Reads must
+first be mapped to a suitable reference genome (of high quality and
+completeness) and the resulting BAM file must be sorted.</p>
+
+    <p>Two useful <span><strong>Samtools</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> Galaxy tools are:</p>
+
+    <ol>
+      <li><span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/samtools_depth/samtools_depth/1.22+galaxy1" title="Samtools depth tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Samtools depth</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.22+galaxy1)</span> (calculate per-position sequencing depth):
+        <ul>
+          <li><em>“BAM files”</em>: <code class="language-plaintext highlighter-rouge">Sorted BAM</code></li>
+          <li><em>“Output all positions”</em>: <code class="language-plaintext highlighter-rouge">Output all positions (including those with zero depth) (-a)</code></li>
+        </ul>
+      </li>
+      <li><span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/samtools_coverage/samtools_coverage/1.22+galaxy3" title="Samtools coverage tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Samtools coverage</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.22+galaxy3)</span>: (summarise coverage across the reference)
+        <ul>
+          <li><em>“Are you pooling bam files?”</em>: <code class="language-plaintext highlighter-rouge">No</code></li>
+        </ul>
+        <ul>
+          <li><em>“BAM file”</em>: <code class="language-plaintext highlighter-rouge">Sorted BAM</code></li>
+        </ul>
+      </li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<h3 id="fastqc-and-multiqc-assess-processed-illumina-reads"><strong>FastQC</strong> and <strong>MultiQC</strong>: assess processed Illumina reads</h3>
+
+<p>After preprocessing, run <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> on the processed R1 and R2 files from
+fastp. Then use <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> to summarize the two reports and compare them
+with the results from the raw reads.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-check-illumina-read-quality-after-fastp"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Check Illumina read quality after fastp</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="__FLATTEN__" title="Flatten collection tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Flatten collection</strong></span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Input Collection”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_cleaned</code></li>
+      </ul>
+    </li>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1" title="FastQC tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>FastQC</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.74+galaxy1)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Raw read data from your current history”</em>: output of running <span class="tool" data-tool="__FLATTEN__" title="Flatten collection tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Flatten collection</strong></span> on the <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_cleaned</code> collection</li>
+      </ul>
+    </li>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.9+galaxy1" title="MultiQC tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>MultiQC</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.9+galaxy1)</span>.
+      <ul>
+        <li><em>“1: Results”</em>:
+          <ul>
+            <li><em>“Which tool was used generate logs?”</em>: <code class="language-plaintext highlighter-rouge">FastQC</code></li>
+            <li><em>“FastQC output”</em>: <code class="language-plaintext highlighter-rouge">+ Insert FastQC Output</code>
+              <ul>
+                <li><em>“Type of FastQC output?”</em>: <code class="language-plaintext highlighter-rouge">Raw data</code></li>
+                <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“FastQC output”</em>: the <code class="language-plaintext highlighter-rouge">RawData</code> output collection from <span><strong>FastQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>MultiQC</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> HTML report. Compare processed R1 with raw R1, and
+processed R2 with raw R2. Check <strong>sequence counts</strong>,
+<strong>per-base sequence quality</strong>, and <strong>adapter content</strong>.</li>
+  </ol>
+
+</blockquote>
+
+<h2 id="quality-assessment-of-raw-ont-reads">Quality assessment of raw ONT reads</h2>
+
+<h3 id="nanoplot-assess-ont-reads-before-trimming"><strong>NanoPlot</strong>: assess ONT reads before trimming</h3>
+
+<p>ONT sequencing generates reads with a wide range of lengths. Long reads can span repeats and help produce more contiguous bacterial genome assemblies. To understand what the reads can contribute to the assembly, examine both their length and quality.</p>
+
+<p><span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> summarizes read lengths and quality scores and shows how these two measurements relate to each other.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-nanoplot-ont-subset"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On: Run NanoPlot ONT subset</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0" title="NanoPlot tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>NanoPlot</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.48.0+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><em>“Select multifile mode”</em>: <code class="language-plaintext highlighter-rouge">batch</code></li>
+        <li><em>“Type of the file(s) to work on”</em>: <code class="language-plaintext highlighter-rouge">fastq</code></li>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“files”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code>, either the output from <span><strong>seqtk_sample</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> or the pre-subsampled file from Zenodo.</li>
+        <li>In <em>“Options for filtering or transforming input prior to plotting”</em>:
+          <ul>
+            <li><em>“Logarithmic scaling of lengths in plots.”</em>: <code class="language-plaintext highlighter-rouge">Yes</code></li>
+          </ul>
+        </li>
+        <li>Leave NanoPlot’s filtering and downsampling options unset.</li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> HTML report. Record the read count, total bases,
+read N50, and mean read quality. Keep the report for comparison
+after trimming and filtering.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="comment">
+  <div class="box-title comment-title" id="comment-interpret-the-nanoplot-report"><i class="far fa-comment-dots" aria-hidden="true" ></i> Comment: Interpret the NanoPlot report</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>What it shows</th>
+        <th>Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Number of reads</td>
+        <td>Number of reads in the input FASTQ</td>
+        <td>Shows how many reads are available for the next step.</td>
+      </tr>
+      <tr>
+        <td>Total bases</td>
+        <td>Sum of all read lengths</td>
+        <td>Dividing this value by the estimated genome size gives an estimate of sequencing depth.</td>
+      </tr>
+      <tr>
+        <td>Read length distribution</td>
+        <td>How read lengths vary across the dataset</td>
+        <td>Shows the range of read lengths available to span repeats.</td>
+      </tr>
+      <tr>
+        <td>Read N50</td>
+        <td>Read length at which reads of that length or longer account for at least half of all sequenced bases</td>
+        <td>Summarizes read length by weighting each read by the number of bases it contributes.</td>
+      </tr>
+      <tr>
+        <td>Mean read quality</td>
+        <td>Average of the per-read quality scores</td>
+        <td>Gives an overview of read quality across the dataset.</td>
+      </tr>
+      <tr>
+        <td>Quality versus read length</td>
+        <td>How read quality varies with read length</td>
+        <td>Helps you assess whether the longest reads also have usable quality.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-estimate-ont-depth-before-trimming"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Estimate ONT depth before trimming</div>
+
+  <p><span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> reported <strong>289,062,596 bases</strong> for the GPT24-02 subset.
+Assuming a <strong>5.0 Mbp</strong> genome, what is the estimated ONT depth?</p>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-4"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-4" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <p>Divide <strong>289,062,596 sequenced bases</strong> by <strong>5,000,000 bases</strong>.
+The estimated depth is <strong>57.8×</strong> before trimming and filtering.
+Repeat the calculation with the total bases from the post-filtering
+<span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report to estimate the depth going into assembly.</p>
+
+  </blockquote>
+
+</blockquote>
+
+<h3 id="preprocessing-of-ont-reads-using-fastplong-and-filtlong">Preprocessing of ONT reads using <strong>fastplong</strong> and <strong>Filtlong</strong></h3>
+
+<p>ONT reads are generally longer than Illumina reads, and their length and quality can vary substantially. We use two tools designed for long-read data:</p>
+
+<ol>
+  <li><span><strong>fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> performs long-read FASTQ preprocessing, including supported adapter handling and quality/length filtering.</li>
+  <li><span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> applies additional read selection based on read quality and length criteria.</li>
+</ol>
+
+<h3 id="fastplong-preprocess-ont-reads"><strong>fastplong</strong>: preprocess ONT reads</h3>
+
+<p><span><strong>fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> is designed for preprocessing long-read FASTQ data. Depending on the selected options, it can handle adapters, filter reads, and process chimeric reads. For this exercise, we will use the raw ONT FASTQ file <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code> as input.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-fastplong"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Run fastplong</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/fastplong/fastplong/0.7.1+galaxy0" title="fastplong tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>fastplong</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.7.1+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“Input Long Reads”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_ONT_subset</code></li>
+        <li><em>“Adapter Trimming Options”</em>:
+          <ul>
+            <li><em>“Disable adapter trimming”</em>: <code class="language-plaintext highlighter-rouge">No</code></li>
+          </ul>
+        </li>
+        <li><em>“Filter Options”</em>:
+          <ul>
+            <li><em>“Quality filtering options”</em>:
+              <ul>
+                <li><em>“Disable quality filtering”</em>: <code class="language-plaintext highlighter-rouge">No</code></li>
+              </ul>
+            </li>
+            <li><em>“Length filtering options”</em>:
+              <ul>
+                <li><em>“Disable length filtering”</em>: <code class="language-plaintext highlighter-rouge">No</code></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><em>“Read sampling and selection”</em>:
+          <ul>
+            <li><em>“Sampling / selection mode”</em>: <code class="language-plaintext highlighter-rouge">No sampling - keep all reads passing the filters</code></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> HTML report. Record the number of reads and total
+bases before and after preprocessing. Check the adapter section
+for evidence of trimming.</li>
+  </ol>
+
+</blockquote>
+
+<h3 id="filtlong-select-ont-reads-for-downstream-assembly"><strong>Filtlong</strong>: select ONT reads for downstream assembly</h3>
+
+<p>After <span><strong>fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, we use <span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> to apply additional read selection. <span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> can prioritize reads based on quality and length and can be configured using minimum thresholds or a target amount of data.</p>
+
+<p>For this exercise, we will apply a minimum read length of 2,000 bases. Choose a threshold based on read quality and the goal of the assembly. This threshold is not a universal requirement for bacterial genome assembly.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-filtlong"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Run filtlong</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/filtlong/filtlong/0.3.1+galaxy0" title="Filtlong tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Filtlong</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.3.1+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“Input FASTQ”</em>: the processed ONT FASTQ from <span><strong>fastplong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+        <li><em>“Output thresholds”</em>:
+          <ul>
+            <li><em>“Min. length”</em>: <code class="language-plaintext highlighter-rouge">2000</code></li>
+          </ul>
+        </li>
+        <li>Leave <em>“Keep percentage”</em>, <em>“Total bases”</em>, and the quality
+thresholds unset.</li>
+      </ul>
+    </li>
+  </ol>
+
+</blockquote>
+
+<h3 id="nanoplot-assess-processed-ont-reads"><strong>NanoPlot</strong>: assess processed ONT reads</h3>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-assess-the-ont-reads-after-filtering"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On: Assess the ONT reads after filtering</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot/1.48.0+galaxy0" title="NanoPlot tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>NanoPlot</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.48.0+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><em>“Select multifile mode”</em>: <code class="language-plaintext highlighter-rouge">batch</code></li>
+        <li><em>“Type of the file(s) to work on”</em>: <code class="language-plaintext highlighter-rouge">fastq</code></li>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“files”</em>: the <code class="language-plaintext highlighter-rouge">Filtered FASTQ</code> from <span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+        <li><em>“Options for filtering or transforming input prior to plotting”</em>:
+          <ul>
+            <li><em>“Logarithmic scaling of lengths in plots.”</em>: <code class="language-plaintext highlighter-rouge">Yes</code></li>
+          </ul>
+        </li>
+        <li>Leave NanoPlot’s filtering and downsampling options unset.</li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report and record the <strong>read count</strong>, <strong>total
+bases</strong>, <strong>read N50</strong>, and <strong>mean read quality</strong>.</li>
+  </ol>
+
+</blockquote>
+
+<h2 id="taxonomic-screening-for-potential-contamination-using-kraken2-and-bracken">Taxonomic screening for potential contamination using <strong>Kraken2</strong> and <strong>Bracken</strong></h2>
+
+<p>We expect the reads for <em>E. coli</em> GPT24-02 to come mainly from <em>Escherichia coli</em>.
+<span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Wood2019Kraken2">Wood <i>et al.</i> 2019</a></span> assigns reads to taxa using a reference database. We will use
+its report to check whether the expected species dominates and whether
+other assignments warrant a closer look. <span><strong>Bracken</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Lu2017Bracken">Lu <i>et al.</i> 2017</a></span> uses the  <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>
+report to estimate species abundance for the Illumina reads.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-classify-the-raw-illumina-reads-with-kraken2"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Classify the raw Illumina reads with Kraken2</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/kraken2/kraken2/2.17.2+galaxy0" title="Kraken2 tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Kraken2</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 2.17.2+galaxy0)</span> with the following settings:
+      <ul>
+        <li><em>“Single or paired reads”</em>: <code class="language-plaintext highlighter-rouge">Paired</code>
+          <ul>
+            <li><em>“Input sequences”</em>: the raw <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_paired</code>.</li>
+          </ul>
+        </li>
+        <li><em>“Select a Kraken2 database”</em>: <code class="language-plaintext highlighter-rouge">PlusPF-16</code></li>
+        <li><em>“Print a report with aggregate counts/clade to file”</em>: <code class="language-plaintext highlighter-rouge">Yes</code>.</li>
+        <li>Leave the Kraken 1 MPA format and minimizer data options off.</li>
+      </ul>
+    </li>
+    <li>Open the <code class="language-plaintext highlighter-rouge">Report</code> output and find the <em>Escherichia coli</em> row.
+Record the most abundant assignments and the unclassified fraction.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-estimate-species-abundance-with-bracken"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Estimate species abundance with Bracken</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/bracken/est_abundance/3.1+galaxy0" title="Bracken tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Bracken</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 3.1+galaxy0)</span> with the following settings:
+      <ul>
+        <li><em>“Kraken report file”</em>: the <code class="language-plaintext highlighter-rouge">Report</code> output from <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+        <li><em>“Select a Kmer distribution”</em>: <code class="language-plaintext highlighter-rouge">PlusPF-16</code> from the same database build used in <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. If Galaxy lists multiple read lengths for that build, select the <code class="language-plaintext highlighter-rouge">150 bp</code> distribution.</li>
+        <li><em>“Level”</em>: <code class="language-plaintext highlighter-rouge">Species</code>.</li>
+      </ul>
+    </li>
+    <li>Open the <span><strong>Bracken</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> abundance table. Identify the species with the
+largest estimated read count and note any other species reported.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-what-do-kraken2-and-bracken-tell-us"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: What do Kraken2 and Bracken tell us?</div>
+
+  <ol>
+    <li>Why can <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> assign a read to a genus when you expect it to
+come from a particular species?</li>
+    <li>What does <span><strong>Bracken</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> do with the <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report, and why should it
+use a distribution built from the same database?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-5"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-5" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li>
+        <p>Related species can share sequences. When the evidence in a
+read supports several species within the same genus, <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>
+can assign the read to the genus.</p>
+      </li>
+      <li>
+        <p><span><strong>Bracken</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> uses the counts in the <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report and a read-length
+distribution model to estimate abundance at the selected rank.
+The model must match the <span><strong>Kraken2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> database because it describes
+how reads are expected to be classified against that database.</p>
+      </li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<h1 id="create-a-hybrid-assembly">Create a hybrid assembly</h1>
+
+<h2 id="bacterial-hybrid-assembly-with-unicycler">Bacterial hybrid assembly with <strong>Unicycler</strong></h2>
+
+<p><span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> builds an initial assembly graph from the Illumina short reads.
+Nanopore long reads can span repeats and help resolve connections in the
+graph. Both read sets must come from the same isolate.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-assemble-e-coli-gpt24-02-with-illumina-and-nanopore-reads"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Assemble E. coli GPT24-02 with Illumina and Nanopore reads</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/unicycler/unicycler/0.5.1+galaxy1" title="Create assemblies with Unicycler tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Create assemblies with Unicycler</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.5.1+galaxy1)</span> with the following parameters:
+      <ul>
+        <li><em>“Paired or Single end data?”</em>: <code class="language-plaintext highlighter-rouge">Paired Collection</code>
+          <ul>
+            <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Select a paired collection”</em>: <code class="language-plaintext highlighter-rouge">Ecoli_Illumina_cleaned</code> (output of <span><strong>fastp</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>)</li>
+          </ul>
+        </li>
+        <li><i class="far fa-file" aria-hidden="true"></i><span class="visually-hidden">param-file</span> <em>“Select long reads. If there are no long reads, leave this empty”</em>: the <code class="language-plaintext highlighter-rouge">Filtered FASTQ</code> from <span><strong>Filtlong</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> (filtered GPT24-02 ONT reads)</li>
+        <li><em>“Select Bridging mode”</em>: <code class="language-plaintext highlighter-rouge">Normal</code></li>
+        <li>Leave the other settings at their defaults.</li>
+      </ul>
+    </li>
+    <li>When the job finishes, locate the <code class="language-plaintext highlighter-rouge">Assembly FASTA</code> and the
+<code class="language-plaintext highlighter-rouge">Final Assembly Graph</code> (<code class="language-plaintext highlighter-rouge">.gfa</code>). If the outputs are in collections,
+expand them to find the GPT24-02 datasets.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-interpret-the-unicycler-inputs-and-outputs"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Interpret the Unicycler inputs and outputs</div>
+
+  <ol>
+    <li>How can a Nanopore read help <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> resolve a repeat in the
+short-read assembly graph?</li>
+    <li>Which <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> output will you use for <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, and which will
+you use for <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, and <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-6"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-6" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li>A long read that spans the repeat and reaches unique sequence
+on both sides can help identify which flanking regions are connected.</li>
+      <li>Use the <code class="language-plaintext highlighter-rouge">Final Assembly Graph</code> for <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> to visualize
+connections between segments. Use the <code class="language-plaintext highlighter-rouge">Assembly FASTA</code> for
+<span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, and <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, which analyze the assembled sequences.</li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<h2 id="visualize-the-assembly-result-with-bandage-image">Visualize the assembly result with <strong>Bandage Image</strong></h2>
+
+<p>An assembly graph shows sequence segments as nodes and connections between them as edges. Inspecting the graph with <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Wick2015Bandage">Wick <i>et al.</i> 2015</a></span> can help you identify separate components, loops, and branches that are hard to see in a list of contigs. In a fully resolved assembly of an isolate with a circular chromosome and circular plasmids, the chromosome and each plasmid would appear as separate, unbranched loops.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-draw-the-assembly-graph-with-bandage"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Draw the assembly graph with Bandage</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/2022.09+galaxy4" title="Bandage Image tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Bandage Image</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 2022.09+galaxy4)</span> with the following parameter:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Graphical Fragment Assembly”</em>: <code class="language-plaintext highlighter-rouge">Final Assembly Graph</code> (<code class="language-plaintext highlighter-rouge">gfa</code>) from <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+        <li>Leave the other settings at their defaults.</li>
+      </ul>
+    </li>
+    <li>When the job finishes, open the image output. Look for separate
+components and note which ones form loops or contain branches.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="tip">
+  <div class="box-title tip-title" id="tip-choose-the-graph-output"><button class="gtn-boxify-button tip" type="button" aria-controls="tip-choose-the-graph-output" aria-expanded="true"><i class="far fa-lightbulb" aria-hidden="true" ></i> <span>Tip: Choose the graph output</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+  <p>Use the <code class="language-plaintext highlighter-rouge">Final Assembly Graph</code> for <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. Keep the <code class="language-plaintext highlighter-rouge">Assembly FASTA</code>
+for <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, and <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. Galaxy labels the two formats <code class="language-plaintext highlighter-rouge">gfa</code> and
+<code class="language-plaintext highlighter-rouge">fasta</code>, respectively.</p>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-interpret-a-circular-component"><i class="far fa-question-circle" aria-hidden="true" ></i> Question:  Interpret a circular component</div>
+
+  <p>If you see a small, separate loop in the graph, what might it represent?
+What additional evidence would support your interpretation?</p>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-7"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-7" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <p>A small, separate loop is consistent with a circular sequence and
+could represent a plasmid. A plasmid replicon detected on the
+corresponding contig would support that interpretation. Reads spanning
+the circular junction would support the inference of circularity.</p>
+
+  </blockquote>
+
+</blockquote>
+
+<h2 id="assess-assembly-contiguity-with-quast">Assess assembly contiguity with <strong>QUAST</strong></h2>
+
+<p><span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Gurevich2013QUAST">Gurevich <i>et al.</i> 2013</a></span> summarizes assembled sequences using metrics such as contig count,
+total assembly length, largest contig, and N50. We will run <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> without
+a reference genome to describe the contiguity of the <em>E. coli</em> GPT24-02 assembly.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-quast-on-the-assembly"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Run QUAST on the assembly</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/quast/quast/5.3.0+galaxy3" title="Quast tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>Quast</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 5.3.0+galaxy3)</span> with the following parameters:
+      <ul>
+        <li><em>“Assembly mode?”</em>: <code class="language-plaintext highlighter-rouge">Individual assembly (1 contig file per sample)</code>
+          <ul>
+            <li><em>“Use customized names for the input files?”</em>: <code class="language-plaintext highlighter-rouge">No, use dataset names</code>
+              <ul>
+                <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Contigs/scaffolds file”</em>: <code class="language-plaintext highlighter-rouge">Assembly FASTA</code> from <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+              </ul>
+            </li>
+            <li><em>“Reads options”</em>: <code class="language-plaintext highlighter-rouge">Disabled</code></li>
+          </ul>
+        </li>
+        <li><em>“Type of assembly”</em>: <code class="language-plaintext highlighter-rouge">Genome</code>
+          <ul>
+            <li><em>“Use a reference genome?”</em>: <code class="language-plaintext highlighter-rouge">No</code></li>
+          </ul>
+        </li>
+        <li><em>“Lower threshold for a contig length (in bp)”</em>: <code class="language-plaintext highlighter-rouge">500</code></li>
+        <li>In <em>“Genes”</em>:
+          <ul>
+            <li><em>“Tool for gene prediction”</em>: <code class="language-plaintext highlighter-rouge">Don't predict genes</code></li>
+          </ul>
+        </li>
+        <li><em>“Output files”</em>: <code class="language-plaintext highlighter-rouge">HTML reports</code> and <code class="language-plaintext highlighter-rouge">Tabular reports</code></li>
+      </ul>
+    </li>
+    <li>Open the HTML report. Under <strong>Statistics without reference</strong>, record
+the <strong>number of contigs</strong>, <strong>total length</strong>, <strong>largest contig</strong>, and <strong>N50</strong>.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-explain-the-n50-of-the-e-coli-gpt24-02-assembly"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Explain the N50 of the E. coli GPT24-02 assembly</div>
+
+  <ol>
+    <li>How many contigs are in the assembly, and what is its total length?</li>
+    <li>Why is the N50 equal to the length of the largest contig? What can
+you learn from the Bandage graph that the N50 alone cannot tell you?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-8"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-8" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li><span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> reports <strong>9 contigs</strong> and a total length of <strong>5,489,945 bp</strong>.
+All nine contigs meet the 500 bp cutoff.</li>
+      <li>The largest contig is <strong>5,159,512 bp</strong>, about <strong>94%</strong> of the assembly.
+When contigs are ordered from longest to shortest, this first
+contig already accounts for at least half of the assembled bases,
+so its length is also the <strong>N50</strong>. The <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> graph can show whether
+smaller components are separate, circular, or branched.</li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<h2 id="estimate-genome-completeness-and-contamination-with-checkm2">Estimate genome completeness and contamination with <strong>CheckM2</strong></h2>
+
+<p><span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> describes how the assembled bases are distributed among contigs.
+<span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> <span class="citation"><a href="#Chklovski2023CheckM2">Chklovski <i>et al.</i> 2023</a></span> uses features of the predicted genes to estimate genome
+completeness and contamination. We use both reports to assess
+different aspects of the same assembly.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-run-checkm2-on-the-assembly"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On: Run CheckM2 on the assembly</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/checkm2/checkm2/1.1.0+galaxy1" title="CheckM2 tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>CheckM2</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 1.1.0+galaxy1)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Input MAG/SAG datasets”</em>: the full <code class="language-plaintext highlighter-rouge">Assembly FASTA</code> from <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+        <li><em>“Select reference genome”</em>: select the installed <code class="language-plaintext highlighter-rouge">CheckM2 DIAMOND database</code>.</li>
+        <li><em>“Treat input files as protein files”</em>: <code class="language-plaintext highlighter-rouge">No</code>.</li>
+        <li><em>“Model options”</em>: <code class="language-plaintext highlighter-rouge">None</code> to let <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> choose the model.</li>
+      </ul>
+    </li>
+    <li>Open the <code class="language-plaintext highlighter-rouge">Quality Report</code> and record the <strong>Completeness</strong> and
+<strong>Contamination</strong> estimates. Compare the genome size and contig
+count with the <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> report.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-interpret-the-checkm2-results"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Interpret the CheckM2 results</div>
+
+  <ol>
+    <li>What completeness and contamination did <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> estimate for <em>E. coli</em> GPT24-02?</li>
+    <li>How can the assembly have a completeness estimate of 100% while
+still containing nine contigs?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-9"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-9" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li><span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> estimated <strong>100.0% completeness</strong> and <strong>0.26% contamination</strong>.
+The reported assembly size was <strong>5,489,945 bp across nine contigs</strong>,
+matching <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</li>
+      <li>Completeness estimates how much of the expected genome content is
+represented. That content can be distributed across several contigs.
+Use <span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> to describe contiguity and the <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> graph to inspect
+how individual components are arranged.</li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<h1 id="antimicrobial-resistance-gene-screening-with-staramr">Antimicrobial resistance gene screening with <strong>StarAMR</strong></h1>
+
+<p>In the final step of this tutorial, we use <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>
+<span class="citation"><a href="#Bharat2022Staramr">Bharat <i>et al.</i> 2022</a></span> to screen the assembly for resistance genes.
+For each detected gene, we can use its contig ID to check whether it
+shares a contig with features such as a plasmid replicon. Long reads
+can span repeats and help assemble a resistance gene together with its
+flanking sequences, making its genomic location easier to infer.</p>
+
+<blockquote class="notranslate hands_on">
+  <div class="box-title hands-on-title" id="hands-on-antimicrobial-resistance-gene-screening"><i class="fas fa-pencil-alt" aria-hidden="true" ></i> Hands On:  Antimicrobial resistance gene screening</div>
+
+  <ol>
+    <li>Run <span class="tool" data-tool="toolshed.g2.bx.psu.edu/repos/iuc/staramr/staramr_search/0.12.3+galaxy0" title="StarAMR tool" aria-role="button"><i class="fas fa-wrench" aria-hidden="true"></i> <strong>StarAMR</strong> (<i class="fas fa-cubes" aria-hidden="true"></i> Galaxy version 0.12.3+galaxy0)</span> with the following parameters:
+      <ul>
+        <li><i class="far fa-folder" aria-hidden="true"></i><span class="visually-hidden">param-collection</span> <em>“Input assembly”</em>: the full <code class="language-plaintext highlighter-rouge">Assembly FASTA</code> from <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span></li>
+        <li><em>“Enable scanning for point mutations using the PointFinder database”</em>: <code class="language-plaintext highlighter-rouge">Escherichia coli (escherichia_coli)</code></li>
+        <li>In <em>“Advanced options”</em>:
+          <ul>
+            <li><em>“Exclude certain AMR genes from the results”</em>: <code class="language-plaintext highlighter-rouge">Do not exclude any AMR genes</code>. This disables the gene exclusion list, allowing comprehensive AMR screening without excluding detected resistance genes based on this list.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>Open the <code class="language-plaintext highlighter-rouge">Detailed Summary</code>. For each acquired AMR gene reported
+as <strong>Resistance</strong>, record the gene name and its <strong>Contig</strong> ID.
+Then find the plasmid replicon hits reported as <strong>Plasmid</strong> and
+compare their contig IDs with those of the AMR genes.</li>
+  </ol>
+
+</blockquote>
+
+<blockquote class="question">
+  <div class="box-title question-title" id="question-locate-amr-genes-in-the-e-coli-gpt24-02-assembly"><i class="far fa-question-circle" aria-hidden="true" ></i> Question: Locate AMR genes in the E. coli GPT24-02 assembly</div>
+
+  <ol>
+    <li>Which AMR genes did <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> detect, and on which contigs?</li>
+    <li>Compare the contig IDs for the AMR genes with those for the plasmid
+replicons. Which genes have evidence of a plasmid location?</li>
+  </ol>
+
+  <blockquote class="solution">
+    <div class="box-title solution-title" id="solution-10"><button class="gtn-boxify-button solution" type="button" aria-controls="solution-10" aria-expanded="true"><i class="far fa-eye" aria-hidden="true" ></i> <span>Solution</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+    <ol>
+      <li>
+        <p><span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> detected four acquired AMR genes. Contig <strong>3</strong> contains
+<code class="language-plaintext highlighter-rouge">aph(3'')-Ib</code>, <code class="language-plaintext highlighter-rouge">aph(6)-Id</code>, and <code class="language-plaintext highlighter-rouge">blaTEM-1C</code>. Contig <strong>5</strong>
+contains <code class="language-plaintext highlighter-rouge">mcr-1.1</code>.</p>
+      </li>
+      <li>
+        <p>The three AMR genes on contig <strong>3</strong> share that contig with the
+<code class="language-plaintext highlighter-rouge">IncI1-I(Alpha)</code> replicon. On contig <strong>5</strong>, <code class="language-plaintext highlighter-rouge">mcr-1.1</code> shares
+the contig with the <code class="language-plaintext highlighter-rouge">IncX4</code> replicon. These matches support a
+plasmid location for all four genes.</p>
+      </li>
+    </ol>
+
+  </blockquote>
+
+</blockquote>
+
+<blockquote class="details">
+  <div class="box-title details-title" id="details-extra-practice-with-enterococcus-faecium-gpt24-06"><button class="gtn-boxify-button details" type="button" aria-controls="details-extra-practice-with-enterococcus-faecium-gpt24-06" aria-expanded="true"><i class="fas fa-info-circle" aria-hidden="true" ></i> <span>Details: Extra practice with Enterococcus faecium GPT24-06</span><span class="fold-unfold fa fa-minus-square"></span></button></div>
+
+  <p>Try the hybrid assembly workflow on a second isolate, <em>Enterococcus
+faecium</em> <strong>GPT24-06</strong>. Create a new Galaxy history named
+<code class="language-plaintext highlighter-rouge">GPT24-06 hybrid assembly</code>. Import both Illumina mates and one ONT
+FASTQ from <a href="https://zenodo.org/records/24393063">Zenodo</a>.</p>
+
+  <p><strong>Illumina paired-end reads</strong></p>
+
+  <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R1.fastq.gz
+https://zenodo.org/records/24393063/files/GCF_965641755.1_Illumina_R2.fastq.gz
+</code></pre></div>  </div>
+
+  <p><strong>Pre-subsampled ONT reads</strong></p>
+
+  <p>Use this <strong>10% subset</strong> to start directly at <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</p>
+
+  <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT_subsample.fastq.gz
+</code></pre></div>  </div>
+
+  <p><strong>Full ONT reads</strong></p>
+
+  <p>Use this file to practise subsampling. In <span><strong>seqtk_sample</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, set the
+fraction to <code class="language-plaintext highlighter-rouge">0.10</code> and the random seed to <code class="language-plaintext highlighter-rouge">42</code>, then assess the
+subset with <span><strong>NanoPlot</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>.</p>
+
+  <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://zenodo.org/records/24393063/files/GCF_965641755.1_ONT.fastq.gz
+</code></pre></div>  </div>
+
+  <p>After assembly, compare your GPT24-06 results with GPT24-02. What
+differences do you see in the assembly graph, contig count, and
+total assembly length?</p>
+
+</blockquote>
+
+<h1 id="bottom-line">Bottom line</h1>
+
+<p>We used Illumina and Oxford Nanopore reads from <em>E. coli</em>
+GPT24-02 to build a hybrid assembly with <span><strong>Unicycler</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>. Comparing the reads
+before and after preprocessing helped us see how filtering affected
+the amount and length of sequence available for assembly. <span><strong>Bandage</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>,
+<span><strong>QUAST</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span>, and <span><strong>CheckM2</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> then helped us assess the assembly’s structure,
+contiguity, estimated completeness, and contamination.</p>
+
+<p>For AMR surveillance, detecting a resistance gene is the first step.
+The hybrid assembly also lets us examine the sequence around it.
+In <em>E. coli</em> GPT24-02, <span><strong>StarAMR</strong> <i class="fas fa-wrench" aria-hidden="true"></i></span> detected <code class="language-plaintext highlighter-rouge">mcr-1.1</code> and an <code class="language-plaintext highlighter-rouge">IncX4</code> plasmid replicon
+on the same contig, supporting a plasmid location for the resistance
+gene. Long reads can help preserve this genomic context by spanning
+repeats that would otherwise fragment the assembly.</p>
+
+                </section>
+
+                <section aria-label="Tutorial Footer, Feedback, Citation" id="tutorial-footer">
+                        <h3>You've Finished the Tutorial</h3>
+                        <button id="tutorial-finish-button" class="btn btn-primary" onclick="tutorial_finish()">I finished this tutorial 👍</button>
+                        <p style="display: none" id="tutorial-finish-text">Please also consider filling out the <a href="#gtn-feedback">Feedback Form</a> as well!</p>
+                        <script>
+                        function tutorial_finish() {
+                          if(typeof plausible !== 'undefined'){
+                            // Plausible may be undefined (script blocked)
+                            // or it may be defined, but opted-out (select box/DNT),
+                            // which means `plausible()` will work but not send data, *nor* execute the callback.
+                            plausible('TutorialComplete', {props: {path: document.location.pathname}})
+                          }
+                          // since the callback is completely cosmetic, we'll just issue it optimistically.
+                          tutorial_finish_finish();
+                        }
+                        function tutorial_finish_finish() {
+                          document.getElementById("tutorial-finish-button").innerText = 'Congrats! Thanks for letting us know! 🎉'
+                          document.getElementById("tutorial-finish-button").disabled = true
+                          document.getElementById("tutorial-finish-button").disabled = true
+                          document.getElementById("tutorial-finish-text").style.display = 'block'
+                        }
+                        </script>
+
+                
+                <blockquote class="key_points">
+                    <div class="box-title"><i class="fas fa-key" aria-hidden="true"></i> Key points</div>
+                    <ul>
+                        
+                        <li><p>Compare read quality, read length, and sequencing yield before and after preprocessing to decide whether the reads are suitable for assembly.</p>
+</li>
+                        
+                        <li><p>Illumina reads provide accurate base calls, and Oxford Nanopore reads can span repeats and help connect regions in the assembly graph.</p>
+</li>
+                        
+                        <li><p>Use <strong>Kraken2</strong> and <strong>Bracken</strong> to flag unexpected taxa. Use <strong>Bandage</strong>, <strong>QUAST</strong>, and <strong>CheckM2</strong> to assess assembly structure, contiguity, completeness, and contamination.</p>
+</li>
+                        
+                        <li><p>Compare contig IDs in the <strong>StarAMR</strong> report. Finding an AMR gene and a plasmid replicon on the same contig supports a plasmid location.</p>
+</li>
+                        
+                    </ul>
+                </blockquote>
+                
+
+                <h1>Frequently Asked Questions</h1>
+                Have questions about this tutorial? Have a look at the available FAQ pages and support channels
+                <ul>
+                
+                  <li><a href="faqs/">Tutorial FAQs</a></li>
+                
+                
+                  <li><a href="/training-material/topics/assembly/faqs/">Topic  FAQs</a></li>
+                
+                  <li><a href="/training-material/faqs/galaxy/">Galaxy FAQs</a> </li>
+                  <li><a href="https://gitter.im/Galaxy-Training-Network/Lobby">GTN Matrix Chat</a></li>
+                  <li><a href="https://help.galaxyproject.org">Galaxy Help Forum</a></li>
+                </ul>
+
+		<!--
+                
+		-->
+
+                
+
+
+                
+                <h1 id="bibliography">References</h1>
+                <ol class="bibliography"><li id="Gurevich2013QUAST">Gurevich, A., V. Saveliev, N. Vyahhi, and G. Tesler, 2013 <b>QUAST: quality assessment tool for genome assemblies</b>. Bioinformatics 29: 1072–1075. <a href="https://doi.org/10.1093/bioinformatics/btt086">10.1093/bioinformatics/btt086</a></li>
+<li id="Wick2015Bandage">Wick, R. R., M. B. Schultz, J. Zobel, and K. E. Holt, 2015 <b>Bandage: interactive visualization of de novo genome assemblies</b>. Bioinformatics 31: 3350–3352. <a href="https://doi.org/10.1093/bioinformatics/btv383">10.1093/bioinformatics/btv383</a></li>
+<li id="Lu2017Bracken">Lu, J., F. P. Breitwieser, P. Thielen, and S. L. Salzberg, 2017 <b>Bracken: estimating species abundance in metagenomics data</b>. PeerJ Computer Science 3: e104. <a href="https://doi.org/10.7717/peerj-cs.104">10.7717/peerj-cs.104</a></li>
+<li id="Wick2017Unicycler">Wick, R. R., L. M. Judd, C. L. Gorrie, and K. E. Holt, 2017 <b>Unicycler: Resolving bacterial genome assemblies from short and long sequencing reads</b>. PLOS Computational Biology 13: e1005595. <a href="https://doi.org/10.1371/journal.pcbi.1005595">10.1371/journal.pcbi.1005595</a></li>
+<li id="Wood2019Kraken2">Wood, D. E., J. Lu, and B. Langmead, 2019 <b>Improved metagenomic analysis with Kraken 2</b>. Genome Biology 20: 257. <a href="https://doi.org/10.1186/s13059-019-1891-0">10.1186/s13059-019-1891-0</a></li>
+<li id="Bharat2022Staramr">Bharat, A., A. Petkau, B. P. Avery, J. C. Chen, J. P. Folster <i>et al.</i>, 2022 <b>Correlation between Phenotypic and In Silico Detection of Antimicrobial Resistance in Salmonella enterica in Canada Using Staramr</b>. Microorganisms 10: 292. <a href="https://doi.org/10.3390/microorganisms10020292">10.3390/microorganisms10020292</a></li>
+<li id="Chklovski2023CheckM2">Chklovski, A., D. H. Parks, B. J. Woodcroft, and G. W. Tyson, 2023 <b>CheckM2: a rapid, scalable and accurate tool for assessing microbial genome quality using machine learning</b>. Nature Methods 20: 1203–1212. <a href="https://doi.org/10.1038/s41592-023-01940-w">10.1038/s41592-023-01940-w</a></li></ol>
+                
+
+                
+
+                <h1 id="gtn-feedback">Feedback</h1>
+                <p class="text-muted">Did you use this material as an instructor? Feel free to give us feedback on <a href="https://github.com/galaxyproject/training-material/issues/1452">how it went</a>.
+                <br>Did you use this material as a learner or student? Click the form below to leave feedback.<i class="fas fa-hand-point-down"></i>
+                </p>
+
+                <div id="feedback-button">
+                    <img src="/training-material/shared/images/feedback.png" title="Click to activate feedback form" alt="Click here to load feedback form" />
+                </div>
+                <div id="feedback-form">
+                </div>
+
+                <script type="text/javascript">
+                (function (window, document) {
+                    function onDocumentReady(fn) {
+                        if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+                            fn();
+                        } else {
+                            document.addEventListener('DOMContentLoaded', fn);
+                        }
+                    }
+
+                    onDocumentReady(function () {
+                        var feedbackButton = document.getElementById('feedback-button');
+                        var feedbackForm = document.getElementById('feedback-form');
+
+                        if (feedbackButton && feedbackForm) {
+                            feedbackButton.addEventListener('click', function() {
+                                feedbackButton.style.display = 'none';
+                                feedbackForm.innerHTML = '<iframe id="feedback-google" class="google-form" src="https://docs.google.com/forms/d/e/1FAIpQLSd4VZptFTQ03kHkMz0JyW9b6_S8geU5KjNE_tLM0dixT3ZQmA/viewform?embedded=true&entry.1235803833=assembly/hybrid-assembly-amr-gpt24"><a href="https://docs.google.com/forms/d/e/1FAIpQLSd4VZptFTQ03kHkMz0JyW9b6_S8geU5KjNE_tLM0dixT3ZQmA/viewform?embedded=true&entry.1235803833=assembly/hybrid-assembly-amr-gpt24">Loading feedback form...</a></iframe>';
+                            });
+                        }
+                    });
+                })(window, document);
+                </script>
+
+                <h1>Citing this Tutorial</h1>
+                <p>
+                    <ol>
+                        <li id="citation-text">
+                            Thuc Nguyen, Praissy Zefi Jeyakumar, Joana Mourão,  <b>Bacterial hybrid genome assembly for AMR surveillance (Galaxy Training Materials)</b>. <a href="https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html">https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html</a> Online; accessed TODAY
+                        </li>
+                        <li>
+                        Hiltemann, Saskia, Rasche, Helena et al., 2023 <b>Galaxy Training: A Powerful Framework for Teaching!</b> PLOS Computational Biology <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010752">10.1371/journal.pcbi.1010752</a>
+                        </li>
+                        <li>
+                        Batut et al., 2018 <b>Community-Driven Data Analysis Training for Biology</b> Cell Systems <a href="https://doi.org/10.1016%2Fj.cels.2018.05.012">10.1016/j.cels.2018.05.012</a>
+                        </li>
+                    </ol>
+                </p>
+
+                <!-- collapsible boxcontaining the BibTeX-formatted citation -->
+                <blockquote class="details">
+
+                  <div id="citation-bibtex" class="box-title">
+                    <button type="button" aria-controls="citation-bibtex" aria-expanded="false">
+                      <i class="fas fa-info-circle" aria-hidden="true"></i>
+                      <span class="visually-hidden"></span> BibTeX<span role="button" class="fold-unfold fa fa-minus-square" aria-hidden="true"></span>
+                    </button>
+                   </div>
+                   <p style="display: none;">
+
+                   <div class="highlighter-rouge"><div class="highlight"><pre class="highlight">
+
+
+<code id="citation-code">@misc{assembly-hybrid-assembly-amr-gpt24,
+author = "Thuc Nguyen and Praissy Zefi Jeyakumar and Joana Mourão",
+	title = "Bacterial hybrid genome assembly for AMR surveillance (Galaxy Training Materials)",
+	year = "",
+	month = "",
+	day = "",
+	url = "\url{https://training.galaxyproject.org/training-material/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.html}",
+	note = "[Online; accessed TODAY]"}
+}
+@article{Hiltemann_2023,
+	doi = {10.1371/journal.pcbi.1010752},
+	url = {https://doi.org/10.1371%2Fjournal.pcbi.1010752},
+	year = 2023,
+	month = {jan},
+	publisher = {Public Library of Science ({PLoS})},
+	volume = {19},
+	number = {1},
+	pages = {e1010752},
+	author = {Saskia Hiltemann and Helena Rasche and Simon Gladman and Hans-Rudolf Hotz and Delphine Larivi{\`{e}}re and Daniel Blankenberg and Pratik D. Jagtap and Thomas Wollmann and Anthony Bretaudeau and Nadia Gou{\'{e}} and Timothy J. Griffin and Coline Royaux and Yvan Le Bras and Subina Mehta and Anna Syme and Frederik Coppens and Bert Droesbeke and Nicola Soranzo and Wendi Bacon and Fotis Psomopoulos and Crist{\'{o}}bal Gallardo-Alba and John Davis and Melanie Christine Föll and Matthias Fahrner and Maria A. Doyle and Beatriz Serrano-Solano and Anne Claire Fouilloux and Peter van Heusden and Wolfgang Maier and Dave Clements and Florian Heyl and Björn Grüning and B{\'{e}}r{\'{e}}nice Batut and},
+	editor = {Francis Ouellette},
+	title = {Galaxy Training: A powerful framework for teaching!},
+	journal = {PLoS Comput Biol}
+}
+
+</code>
+                   </pre></div></div>
+                   </p>
+                </blockquote>
+
+        
+
+
+<script>
+// update the date on load, or leave fallback of 'today'
+const citationTodaysDate = new Date();
+document.getElementById("citation-code").innerHTML = document.getElementById("citation-code").innerHTML.replace("TODAY", citationTodaysDate.toDateString());
+document.getElementById("citation-text").innerHTML = document.getElementById("citation-text").innerHTML.replace("TODAY", citationTodaysDate.toDateString());
+</script>
+
+                <i class="far fa-thumbs-up" aria-hidden="true"></i> Congratulations on successfully completing this tutorial!
+
+                
+
+                
+
+		
+                <blockquote class="details follow-up" id="admins-install-missing-tools">
+                  <div id="admin-missing-tools" class="box-title">
+                    <button type="button" aria-controls="admin-missing-tools" aria-expanded="false">
+                      <i class="fas fa-info-circle" aria-hidden="true"></i>
+                      <span class="visually-hidden"></span> Galaxy Administrators: Install the missing tools<span role="button" class="fold-unfold fa fa-minus-square" aria-hidden="true"></span>
+                    </button>
+                   </div>
+
+
+			<p>You can use Ephemeris's <code>shed-tools install</code> command to install the tools used in this tutorial.</p>
+<div class="highlight"><pre class="highlight"><code>shed-tools install [-g GALAXY] [-a API_KEY] -t &lt;(curl https://training.galaxyproject.org/training-material/api/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.json | jq .admin_install_yaml -r)</code></pre></div>
+<p>Alternatively you can copy and paste the following YAML</p>
+<div class="highlight"><pre class="highlight"><code>---
+install_tool_dependencies: true
+install_repository_dependencies: true
+install_resolver_dependencies: true
+tools:
+- name: fastqc
+  owner: devteam
+  revisions: 2c64fded1286
+  tool_panel_section_label: FASTA/FASTQ
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: bandage
+  owner: iuc
+  revisions: 86ec2f06de3c
+  tool_panel_section_label: Graph/Display Data
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: bracken
+  owner: iuc
+  revisions: 4d350ac5148e
+  tool_panel_section_label: Metagenomic Analysis
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: checkm2
+  owner: iuc
+  revisions: fd8ed3767ebb
+  tool_panel_section_label: Metagenomic Analysis
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: fastp
+  owner: iuc
+  revisions: 4990e6f1348f
+  tool_panel_section_label: FASTA/FASTQ
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: fastplong
+  owner: iuc
+  revisions: '085d03d88643'
+  tool_panel_section_label: FASTA/FASTQ
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: filtlong
+  owner: iuc
+  revisions: 0d9cd7b02f14
+  tool_panel_section_label: FASTA/FASTQ
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: kraken2
+  owner: iuc
+  revisions: 1a54e1867fd4
+  tool_panel_section_label: Metagenomic Analysis
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: multiqc
+  owner: iuc
+  revisions: 66e6787bdab8
+  tool_panel_section_label: Quality Control
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: multiqc
+  owner: iuc
+  revisions: 75c93c70d094
+  tool_panel_section_label: Quality Control
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: nanoplot
+  owner: iuc
+  revisions: 8de9d54f7a96
+  tool_panel_section_label: Nanopore
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: quast
+  owner: iuc
+  revisions: baeffe7bfe47
+  tool_panel_section_label: Assembly
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: samtools_coverage
+  owner: iuc
+  revisions: 5160be5d088f
+  tool_panel_section_label: SAM/BAM
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: samtools_depth
+  owner: iuc
+  revisions: fb6d5ffc365f
+  tool_panel_section_label: SAM/BAM
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: seqtk
+  owner: iuc
+  revisions: 61acad608591
+  tool_panel_section_label: FASTA/FASTQ
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: staramr
+  owner: iuc
+  revisions: cfe8742b704e
+  tool_panel_section_label: Annotation
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+- name: unicycler
+  owner: iuc
+  revisions: b7c5344b12de
+  tool_panel_section_label: Assembly
+  tool_shed_url: https://toolshed.g2.bx.psu.edu/
+</code></pre></div>
+                </blockquote>
+		
+
+		<blockquote class="details hide-when-printing" id="feedback-responses">
+                  <div id="feedback-response-c" class="box-title">
+                    <button type="button" aria-controls="feedback-response-c" aria-expanded="false">
+                      <i class="fas fa-info-circle" aria-hidden="true"></i>
+                      <span class="visually-hidden"></span> Feedback<span role="button" class="fold-unfold fa fa-minus-square" aria-hidden="true"></span>
+                    </button>
+                   </div>
+
+		   <p>
+		   
+		   <table class="charts-css bar show-labels" style="--labels-size: 8rem; overflow-y: hidden">
+		   
+		   </table>
+		   </p>
+		
+        
+        
+            <p>No feedback has been recieved yet for this training. Be the first one by filling in the feedback form. </p>
+        
+		</blockquote>
+
+
+
+
+		
+		
+		
+
+                </section>
+
+            </div>
+        </div>
+    </div>
+</article>
+<br/>
+<br/>
+<br/>
+
+<script>
+window.addEventListener('load', function() {
+	// add sidebar TOC
+	var $myNav = $("#toc");
+	$myNav.empty();
+	Toc.init({
+		$nav: $("#toc")
+	});
+});
+</script>
+
+
+
+        </div>
+        <footer>
+	<hr />
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-3">
+				<span style="font-size: 2em">GTN</span>
+				<p>
+					The GTN provides learners with a free, open repository of online training
+					materials, with a focus on hands-on training that aims to be directly applicable for learners.
+					We aim to connect researchers and learners with local trainers, and events worldwide.
+				</p>
+				<p>
+					We promote FAIR and Open Science practices worldwide, are committed to the accessibility of this platform and training for everyone.
+				</p>
+			</div>
+			<div class="col-sm-3">
+				<span style="font-size: 1.3em">About Us</span>
+				<ul class="no-bullets">
+					<li><a href="/training-material/about.html">About</a></li>
+					<li><a rel="code-of-conduct" href="https://galaxyproject.org/community/coc/">Code of Conduct</a></li>
+					<li><a href="/training-material/accessibility.html">Accessibility Policy</a></li>
+					<li><a href="/training-material/AI-policy.html">Generative AI Policy</a></li>
+					<li><a href="/training-material/AI-policy.html">Security Policy</a></li>
+					<li><a href="/training-material/faqs/gtn/fair_training.html">100% FAIR Training Policy</a></li>
+					<li><a href="/training-material/faqs/gtn/collaborative_development.html">Collaborative Development</a></li>
+				</ul>
+				<span style="font-size: 1.3em">Page</span>
+				<ul class="no-bullets">
+					
+
+					
+
+					<li>
+						<a rel="license" href="https://spdx.org/licenses/CC-BY-4.0">
+							Content licensed under Creative Commons Attribution 4.0 International License
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/galaxyproject/training-material/edit/main/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.md">
+						<i class="fab fa-github" aria-hidden="true"></i><span class="visually-hidden">github</span> Edit on GitHub
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/galaxyproject/training-material/commits/main/topics/assembly/tutorials/hybrid-assembly-amr-gpt24/tutorial.md">
+						<i class="fab fa-github" aria-hidden="true"></i><span class="visually-hidden">github</span> View Changes on GitHub
+						</a>
+					</li>
+				</ul>
+			</div>
+			<div class="col-sm-3">
+				<span style="font-size: 1.3em">Support</span>
+				<ul class="no-bullets">
+					<li><a rel="me" href="/training-material/faqs/galaxy/">Galaxy FAQs</a></li>
+					<li><a rel="me" href="https://help.galaxyproject.org">Galaxy Help Forum</a></li>
+					<li><a rel="me" href="http://gxy.io/gtn-slack">GTN Slack Chat</a></li>
+					<li><a rel="me" href="https://matrix.to/#/%23Galaxy-Training-Network_Lobby%3Agitter.im">GTN Matrix Chat</a></li>
+					<li><a rel="me" href="https://matrix.to/#/#galaxyproject_Lobby:gitter.im">Galaxy Matrix Chat</a></li>
+				</ul>
+				<span style="font-size: 1.3em">Framework</span>
+				<ul class="no-bullets">
+					<li>Revision <a href="https://github.com/galaxyproject/training-material/commit/862a5e7b50e655665e24f43b9245bdecef9192a2">862a5e7</a></li>
+					<li><a rel="license" href="https://github.com/galaxyproject/training-material/blob/main/LICENSE.md">MIT</a> Licensed</li>
+					<li><a href="https://jekyllrb.com/">Jekyll(4.3.2 | production)</a></li>
+				</ul>
+			</div>
+			<div class="col-sm-3">
+				<span style="font-size: 1.3em">Follow Us!</span>
+				<ul class="no-bullets">
+					<li><span style="fill: var(--hyperlink);"><svg   width="1em"   height="1em"   viewBox="0 0 8.4937906 9.1084023"   version="1.1"   id="svg356"   xmlns="http://www.w3.org/2000/svg"   xmlns:svg="http://www.w3.org/2000/svg">  <g     id="layer1"     transform="translate(-70.566217,-144.26757)">    <path       style="fill-opacity:1;stroke:none;stroke-width:0.0179182"       d="m 76.39081,152.24155 c -0.737138,0.20763 -1.554999,0.29101 -2.311453,0.14333 -0.475335,-0.0928 -0.891898,-0.32923 -1.031589,-0.82423 -0.04356,-0.15434 -0.06132,-0.32388 -0.06142,-0.48378 0.353724,0.0457 0.702251,0.1304 1.057176,0.17407 0.701338,0.0864 1.394702,0.0784 2.096434,0.008 0.744056,-0.0745 1.433711,-0.21546 2.060598,-0.64854 0.243974,-0.16855 0.474672,-0.39133 0.603487,-0.66252 0.181421,-0.38195 0.175886,-0.89336 0.204447,-1.30803 0.0923,-1.34029 0.20588,-2.98599 -1.076708,-3.846 -0.499561,-0.33497 -1.208891,-0.39913 -1.791824,-0.45742 -0.987026,-0.0987 -1.971078,-0.0946 -2.956509,0.0338 -0.841146,0.10961 -1.595223,0.31468 -2.1065,1.0443 -0.493296,0.70396 -0.509564,1.52563 -0.509564,2.34729 0,1.37831 -0.05534,2.87744 0.595934,4.13911 0.504703,0.97774 1.498709,1.29589 2.52184,1.41832 0.473239,0.0566 0.96049,0.0849 1.434158,0.0172 0.328853,-0.0471 0.650325,-0.0999 0.966886,-0.20511 0.08957,-0.0298 0.266911,-0.0614 0.322027,-0.14486 0.04089,-0.0618 0.0099,-0.15812 0.0035,-0.22545 -0.01611,-0.16924 -0.02094,-0.34967 -0.02096,-0.51963 m -1.594723,-5.48298 c 0.214822,-0.25951 0.315898,-0.56088 0.60922,-0.75705 0.687899,-0.46006 1.692038,-0.11202 1.992096,0.63161 0.214571,0.5317 0.140174,1.15913 0.140174,1.72017 v 1.03925 c 0,0.0911 0.04009,0.30954 -0.01842,0.38339 -0.04193,0.053 -0.173018,0.0287 -0.232436,0.0287 h -0.698809 v -1.88142 c 0,-0.28413 0.04813,-0.63823 -0.09912,-0.89591 -0.234746,-0.4108 -0.875019,-0.36105 -1.092116,0.0358 -0.123368,0.22555 -0.116792,0.50369 -0.116792,0.75257 v 1.0751 h -0.931726 v -1.05718 c 0,-0.2555 0.0024,-0.53932 -0.121773,-0.77049 -0.21432,-0.39919 -0.857782,-0.44403 -1.090217,-0.0358 -0.147324,0.25871 -0.09604,0.61056 -0.09604,0.89591 v 1.88142 H 72.09042 v -1.98893 c 0,-0.4711 -0.01604,-0.95902 0.233201,-1.3797 0.585269,-0.98786 2.133584,-0.74836 2.472454,0.32253 z"       id="path2318" />  </g></svg></span> <a rel="me" href="https://mstdn.science/@gtn">Mastodon</a></li>
+					<li><span style="fill: var(--hyperlink);"><svg  viewBox="0 0 64 57" width="1em" ><path style="fill-opacity:1;stroke:none;stroke-width:0.0179182" d="M13.873 3.805C21.21 9.332 29.103 20.537 32 26.55v15.882c0-.338-.13.044-.41.867-1.512 4.456-7.418 21.847-20.923 7.944-7.111-7.32-3.819-14.64 9.125-16.85-7.405 1.264-15.73-.825-18.014-9.015C1.12 23.022 0 8.51 0 6.55 0-3.268 8.579-.182 13.873 3.805ZM50.127 3.805C42.79 9.332 34.897 20.537 32 26.55v15.882c0-.338.13.044.41.867 1.512 4.456 7.418 21.847 20.923 7.944 7.111-7.32 3.819-14.64-9.125-16.85 7.405 1.264 15.73-.825 18.014-9.015C62.88 23.022 64 8.51 64 6.55c0-9.818-8.578-6.732-13.873-2.745Z"></path></svg></span><a rel="me" href="https://bsky.app/profile/galaxytraining.bsky.social"> Bluesky</a></li>
+				</ul>
+
+				<span style="font-size: 1.3em">Publications</span>
+				<ul class="no-bullets">
+					<li><a href="https://doi.org/10.1371/journal.pcbi.1010752">Hiltemann et al. 2023</a></li>
+					<li><a href="https://doi.org/10.1016/j.cels.2018.05.012"> Batut et al. 2018</a></li>
+					<li><a href="/training-material/faqs/gtn/gtn_citing.html">Citing Us</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+        <script  async defer src='/training-material/assets/js/bundle.main.ecb6ae4a.js'></script>
+
+	
+	
+
+    </body>
+</html>

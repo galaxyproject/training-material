@@ -1,0 +1,35 @@
+digraph main {
+  node [fontname="Atkinson Hyperlegible", shape=box, color=white,style=filled,color=peachpuff,margin="0.2,0.2"];
+  edge [fontname="Atkinson Hyperlegible"];
+  0[color=lightblue,label="ℹ️ Input Dataset\nTranscription TextGrid"]
+  1[color=lightblue,label="ℹ️ Input Dataset\nAudio file WAV"]
+  2[label="MFA Find OOVs"]
+  1 -> 2 [label="output"]
+  0 -> 2 [label="output"]
+  3[label="MFA G2P"]
+  2 -> 3 [label="oovs_found"]
+  k854f6185195c417b97d014e12ed74b7f[color=lightseagreen,label="Output\ndictionary of generated pronunciations for OOVs"]
+  3 -> k854f6185195c417b97d014e12ed74b7f
+  4[label="MFA Merge"]
+  3 -> 4 [label="output_dictionary"]
+  kde4597c29e454eb3a0e2880117ee5c93[color=lightseagreen,label="Output\nUpdated dictionary including OOVs"]
+  4 -> kde4597c29e454eb3a0e2880117ee5c93
+  5[label="Run the aligner"]
+  1 -> 5 [label="output"]
+  0 -> 5 [label="output"]
+  4 -> 5 [label="merged_dict"]
+  k1abee2625fe448c29e51682670ebf41b[color=lightseagreen,label="Output\nArchive of aligned TextGrid"]
+  5 -> k1abee2625fe448c29e51682670ebf41b
+  6[label="Unzip MFA archive"]
+  5 -> 6 [label="output_archive"]
+  k99622370f10a404cbf2c01f3266d40d3[color=lightseagreen,label="Output\nAligned TextGrid"]
+  6 -> k99622370f10a404cbf2c01f3266d40d3
+  7[label="Check alignments in Praat"]
+  1 -> 7 [label="output"]
+  6 -> 7 [label="unzipped"]
+  k8ba4b9c548444e32a971407cb7c03abd[color=lightseagreen,label="Output\nReviewed alignments"]
+  7 -> k8ba4b9c548444e32a971407cb7c03abd
+  8[label="Vowel formant extraction"]
+  1 -> 8 [label="output"]
+  7 -> 8 [label="outputs"]
+}
