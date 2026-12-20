@@ -170,7 +170,7 @@ downsampled though to include only the reads from human chromosomes 5, 12 and
 >    > <comment-title>Shortcut</comment-title>
 >    > You can skip this step if the Galaxy server you are working on offers
 >    > a `hg19` version of the human reference genome with prebuilt indexes for
->    > {% tool bwa-mem %} **and** {% tool samtools %} (ask your instructor, or check the tools
+>    > {% tool bwa-mem %} *and* {% tool samtools %} (ask your instructor, or check the tools
 >    > {% tool Map with BWA-MEM %} and {% tool VarScan Somatic %} if they list
 >    > a `hg19` version as an option under *"(Using) reference genome"*).
 >    {: .comment}
@@ -216,7 +216,7 @@ a read provide evidence for is, of course, a prerequisite for variant calling.
 To perform quality control, we will use {% tool Falco %} ([documentation](https://falco.readthedocs.io/en/latest/)) an efficiency-optimized rewrite of {% tool FastQC %} ([documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)).
 
 > <hands-on-title>Quality control of the input datasets</hands-on-title>
-> 1. Run {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} on each of your four fastq datasets
+> 1. Run {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %} on each of your four fastq datasets
 >       - {% icon param-files %} *"Short read data from your current history"*: all 4 FASTQ  datasets selected with **Multiple datasets**
 >
 >    {% snippet faqs/galaxy/tools_select_multiple_datasets.md %}
@@ -341,7 +341,7 @@ Running this job will generate four output datasets:
 
 > <hands-on-title>Exercise: Quality control of the polished datasets</hands-on-title>
 >
-> Use {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} and {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} like before, but using the four trimmed datasets produced by {% tool Trimmomatic %} as input.
+> Use {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %} and {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.8+galaxy0) %} like before, but using the four trimmed datasets produced by {% tool Trimmomatic %} as input.
 >
 >    > <question-title></question-title>
 >    >
@@ -491,7 +491,7 @@ Again, this will produce two new datasets, one for each of the normal and tumor 
 
 > <hands-on-title>Left-align</hands-on-title>
 >
-> 1. Run {% tool [BamLeftAlign](toolshed.g2.bx.psu.edu/repos/devteam/freebayes/bamleftalign/1.3.1) %} with the following parameters:
+> 1. Run {% tool [BamLeftAlign](toolshed.g2.bx.psu.edu/repos/devteam/freebayes/bamleftalign/1.3.10+galaxy0) %} with the following parameters:
 >    - *"Choose the source for the reference genome"*: `Locally cached`
 >      - {% icon param-files %} *"BAM dataset to re-align"*: your filtered and deduplicated reads datasets from the normal *and* the tumor tissue data; the outputs of {% tool RmDup %}
 >      - *"Using reference genome"*: `Human: hg19` (or a similarly named choice)
@@ -713,9 +713,10 @@ license.
 >    > see if this is the case.
 >    {: .comment}
 >
->    Use {% tool SnpEff Download %} to download genome annotation database `hg19`.
+>    Use {% tool [SnpEff Download](toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff_download/5.4+galaxy0) %} to download genome annotation database `hg19`.:
+>      - *"Select the annotation database you want to download (e.g. GRCh38.86, mm10 etc.)"*: `hg19`
 >
-> 4. Check that the datatypes of all new datasets have been set correctly, and
+> 5. Check that the datatypes of all new datasets have been set correctly, and
 >    change them if necessary. You may also want to shorten some of the
 >    dataset names.
 >
@@ -730,7 +731,7 @@ Certainly, not all variants are equal. Many may just be silent mutations with no
 Such functional genomic annotations can be added to a VCF dataset of variants with {% tool SnpEff %}.
 
 > <hands-on-title>Adding annotations with SnpEff</hands-on-title>
-> 1. Run {% tool [SnpEff eff](toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff/4.3+T.galaxy1) %} with the following parameters:
+> 1. Run {% tool [SnpEff eff](toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff/5.4+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Sequence changes (SNPs, MNPs, InDels)"*: the output of {% tool VarScan somatic %}
 >    - *"Input format"*: `VCF`
 >    - *"Output format"*: `VCF (only if input is VCF)`
@@ -1166,7 +1167,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 
 > <hands-on-title>Join </hands-on-title>
 > 
-> 1. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/1.1.1) %} to add **UniProt cancer genes** information
+> 1. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add **UniProt cancer genes** information
 >    - {% icon param-file %} *"1st file"*: the gene report from the previous step generated with {% tool GEMINI query %}
 >    - *"Column to use from 1st file"*: `Column: 1`
 >    - {% icon param-file %}  *"2nd file"*: the imported `Uniprot_Cancer_Genes` dataset 
@@ -1189,7 +1190,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 >      a variant is neither a known proto-oncogene, nor a tumor suppressor
 >      gene.
 >
-> 2. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/1.1.1) %} to add **CGI biomarkers** information
+> 2. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add **CGI biomarkers** information
 >    - {% icon param-file %} *"1st file"*: the partially annotated dataset from the previous {% tool Join %} step (**step 1**)
 >    - *"Column to use from 1st file"*: `Column: 1`
 >    - {% icon param-file %} *"2nd file"*: the imported `cgi_genes` dataset
@@ -1203,7 +1204,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 >    Inspect the input and the result dataset to make sure you understand what
 >    happened at this step.
 >
-> 3. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/1.1.1) %} to add gene information from **CIViC**
+> 3. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add gene information from **CIViC**
 >    - {% icon param-file %} *"1st file"*: the partially annotated dataset from the previous {% tool Join %} step (**step 2**)
 >    - *"Column to use from 1st file"*: `Column: 1`
 >    - {% icon param-file %} *"2nd file"*: the imported `GeneSummaries` dataset
@@ -1231,7 +1232,7 @@ issues and rearrange to get a fully annotated gene report.
 
 > <hands-on-title>Rearrange to get a fully annotated gene report </hands-on-title>
 >
-> 4. Run {% tool [Column arrange by header name](toolshed.g2.bx.psu.edu/repos/bgruening/column_arrange_by_header/bg_column_arrange_by_header/0.2) %} configured like this:
+> 4. Run {% tool [Column arrange by header name](toolshed.g2.bx.psu.edu/repos/bgruening/column_arrange_by_header/bg_column_arrange_by_header/0.3) %} configured like this:
 >    - {% icon param-file %} *"file to rearrange"*: the final {% tool Join %} result dataset from **step 3**
 >    - In *"Specify the first few columns by name"*
 >      - In *"1: Specify the first few columns by name"*
