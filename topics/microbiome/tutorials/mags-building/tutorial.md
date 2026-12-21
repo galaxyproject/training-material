@@ -174,7 +174,7 @@ To proceed with our analysis, we need to **import the raw metagenomic sequencing
 >
 > > <comment-title></comment-title>
 > > 
-> > Download from NCBI SRA can take time. If it takes too long, you can import the data from European Nucleotide Archive (ENA).
+> > Download from NCBI SRA can take time. If it takes too long, you can import the data from the European Nucleotide Archive (ENA).
 > > 
 > > > <hands-on-title>Import raw data</hands-on-title>
 > > >
