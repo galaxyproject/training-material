@@ -1,56 +1,64 @@
----
-- doc: Test sample data for the workflow
+- doc: Test outline for Identification-of-somatic-and-germline-variants-from-tumor-and-normal-sample-pairs-tutorial-(imported-from-uploaded-file)
   job:
     SLGFSK-N_231335_r1_chr5_12_17.fastq:
       class: File
-      location: https://zenodo.org/record/2582555/files/SLGFSK-N_231335_r1_chr5_12_17.fastq.gz
+      location: https://zenodo.org/records/2582555/files/SLGFSK-N_231335_r1_chr5_12_17.fastq.gz
       filetype: fastqsanger.gz
     SLGFSK-N_231335_r2_chr5_12_17.fastq:
       class: File
-      location: https://zenodo.org/record/2582555/files/SLGFSK-N_231335_r2_chr5_12_17.fastq.gz
-      filetype: fastqsanger.gz
-    SLGFSK-T_231336_r1_chr5_12_17.fastq:
-      class: File
-      location: https://zenodo.org/record/2582555/files/SLGFSK-T_231336_r1_chr5_12_17.fastq.gz
-      filetype: fastqsanger.gz
-    SLGFSK-T_231336_r2_chr5_12_17.fastq:
-      class: File
-      location: https://zenodo.org/record/2582555/files/SLGFSK-T_231336_r2_chr5_12_17.fastq.gz
+      location: https://zenodo.org/records/2582555/files/SLGFSK-N_231335_r2_chr5_12_17.fastq.gz
       filetype: fastqsanger.gz
     hg19.chr5_12_17.fa:
       class: File
-      location: https://zenodo.org/record/2582555/files/hg19.chr5_12_17.fa.gz
-      filetype: fasta
+      location: https://zenodo.org/records/2582555/files/hg19.chr5_12_17.fa.gz
+      filetype: fasta.gz
+    SLGFSK-T_231336_r1_chr5_12_17.fastq:
+      class: File
+      location: https://zenodo.org/records/2582555/files/SLGFSK-T_231336_r1_chr5_12_17.fastq.gz
+      filetype: fastqsanger.gz
+    SLGFSK-T_231336_r2_chr5_12_17.fastq:
+      class: File
+      location: https://zenodo.org/records/2582555/files/SLGFSK-T_231336_r2_chr5_12_17.fastq.gz
+      filetype: fastqsanger.gz
+    dbsnp.b147.chr5_12_17.vcf.gz:
+      class: File
+      location: https://zenodo.org/records/2582555/files/dbsnp.b147.chr5_12_17.vcf.gz
+      filetype: vcf_bgzip
     hotspots.bed:
       class: File
-      location: https://zenodo.org/record/7962928/files/hotspots.bed
-      filetype: bed
-    cgi_variant_positions.bed:
-      class: File
-      location: https://zenodo.org/record/7962928/files/cgi_variant_positions.bed
+      location: https://zenodo.org/records/7962928/files/hotspots.bed
       filetype: bed
     01-Feb-2019-CIVic.bed:
       class: File
-      location: https://zenodo.org/record/7962928/files/01-Feb-2019-CIVic.bed
+      location: https://zenodo.org/records/7962928/files/01-Feb-2019-CIVic.bed
+      filetype: bed
+    cgi_variant_positions.bed:
+      class: File
+      location: https://zenodo.org/records/7962928/files/cgi_variant_positions.bed
       filetype: bed
     Uniprot_Cancer_Genes.13Feb2019.txt:
       class: File
-      location: https://zenodo.org/record/2581881/files/Uniprot_Cancer_Genes.13Feb2019.txt
+      location: https://zenodo.org/records/2581881/files/Uniprot_Cancer_Genes.13Feb2019.txt
       filetype: tabular
     cgi_genes.txt:
       class: File
-      location: https://zenodo.org/record/2581881/files/cgi_genes.txt
+      location: https://zenodo.org/records/2581881/files/cgi_genes.txt
       filetype: tabular
     01-Feb-2019-GeneSummaries.tsv:
       class: File
-      location: https://zenodo.org/record/2581881/files/01-Feb-2019-GeneSummaries.tsv
+      location: https://zenodo.org/records/2581881/files/01-Feb-2019-GeneSummaries.tsv
       filetype: tabular
-    dbsnp.b147.chr5_12_17.vcf.gz:
-      class: File
-      location: https://zenodo.org/record/2582555/files/dbsnp.b147.chr5_12_17.vcf.gz
-      filetype: vcf_bgzip
+    SnpEff Annotation Database: hg19
   outputs:
+    stats_raw:
+      asserts:
+        has_text:
+          text: "falco-total_sequences"
+    stats_trimmed:
+      asserts:
+        has_text:
+          text: "falco-total_sequences"
     gene_report_output:
       asserts:
         has_text:
-          text: 'A2ML1'
+          text: "A2ML1"
