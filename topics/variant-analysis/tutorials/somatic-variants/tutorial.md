@@ -892,7 +892,7 @@ Next, we are going to add additional annotations beyond the ones directly obtain
 >
 > 1. Run {% tool [GEMINI annotate](toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/0.20.1+galaxy2) %} to add further annotations from **dbSNP**
 >    - {% icon param-file %} *"GEMINI database"*: the output of the last {% tool GEMINI annotate %} run
->    - {% icon param-file %} *"Dataset to use as the annotation source"*: the imported `dbsnp.b147.chr5_12_17.vcf`
+>    - {% icon param-file %} *"Dataset to use as the annotation source"*: `dbsnp.b147.chr5_12_17.vcf.gz`
 >    - *"Strict variant-identity matching of database and annotation records (VCF format only)"*: `Yes`
 >   
 >      **dbSNP** stores information about specific SNPs observed in human
@@ -908,13 +908,13 @@ Next, we are going to add additional annotations beyond the ones directly obtain
 >
 >        This recipe extracts the **dbSNP** *SAO* field and adds it as `rs_ss` to the *GEMINI* database.
 >
-> 2. Run {% tool [GEMINI annotate](toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/0.20.1+galaxy2) %} to add further annotations from **cancerhotspots**
+> 2. Run {% tool [GEMINI annotate](toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/0.20.1+galaxy2) %} to add further annotations from **Cancer Hotspots**
 >    - {% icon param-file %} *"GEMINI database"*: the output of the last {% tool GEMINI annotate %} run
->    - {% icon param-file %} *"Dataset to use as the annotation source"*: the imported `cancerhotspots_v2.bed`
+>    - {% icon param-file %} *"Dataset to use as the annotation source"*: `hotspots.bed`
 >    - *"Strict variant-identity matching of database and annotation records (VCF format only)"*: `Yes` (with input in BED format this setting will be ignored)
 >
->      For the cancerhotspots data, we are simply going to record the best
->      q-value associated with any cancerhotspots variant overlapping one
+>      For the cancer hotspots data, we are simply going to record the best
+>      q-value associated with any cancer hotspots variant overlapping one
 >      of our variant sites.
 >
 >    - *"Type of information to add to the database variants"*: `Specific values extracted from matching records in the annotation source (extract)`
@@ -928,12 +928,12 @@ Next, we are going to add additional annotations beyond the ones directly obtain
 >        - *"If multiple annotations are found for the same variant, store ..."*: `the smallest of the (numeric) values`
 >
 >        This is the recipe for extracting the *q-values* of overlapping
->        cancerhotspots sites and adding them as `hs_qvalue` to the *GEMINI*
+>        cancer hotspots sites and adding them as `hs_qvalue` to the *GEMINI*
 >        database.
 >
 > 3. Run {% tool [GEMINI annotate](toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/0.20.1+galaxy2) %} to add links to **CIViC**
 >    - {% icon param-file %} *"GEMINI database"*: the output of the last {% tool GEMINI annotate %} run
->    - {% icon param-file %} *"Dataset to use as the annotation source"*: the imported `CIViC.bed`
+>    - {% icon param-file %} *"Dataset to use as the annotation source"*: the imported `01-Feb-2019-CIVic.bed`
 >    - *"Strict variant-identity matching of database and annotation records (VCF format only)"*: `Yes` (with input in BED format this setting will be ignored)
 >
 >      For the CIViC data, we are going to record the hyperlink to any variant
@@ -955,7 +955,7 @@ Next, we are going to add additional annotations beyond the ones directly obtain
 >
 > 4. Run {% tool [GEMINI annotate](toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/0.20.1+galaxy2) %} to add information from the **Cancer Genome Interpreter (CGI)**
 >    - {% icon param-file %} *"GEMINI database"*: the output of the last {% tool GEMINI annotate %} run
->    - {% icon param-file %} *"Dataset to use as the annotation source"*: the imported `cgi_variant_positions.bed`
+>    - {% icon param-file %} *"Dataset to use as the annotation source"*: `cgi_variant_positions.bed`
 >    - *"Strict variant-identity matching of database and annotation records (VCF format only)"*: `Yes` (with input in BED format this setting will be ignored)
 >
 >      For the CGI data, we are going to record if any of our variant sites
@@ -1170,7 +1170,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 > 1. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add **UniProt cancer genes** information
 >    - {% icon param-file %} *"1st file"*: the gene report from the previous step generated with {% tool GEMINI query %}
 >    - *"Column to use from 1st file"*: `Column: 1`
->    - {% icon param-file %}  *"2nd file"*: the imported `Uniprot_Cancer_Genes` dataset 
+>    - {% icon param-file %}  *"2nd file"*: `Uniprot_Cancer_Genes.13Feb2019.txt` 
 >    - *"Column to use from 2nd file"*: `Column: 1`
 >    - *"Output lines appearing in"*: `Both 1st & 2nd file, plus unpairable lines from 1st file. (-a 1)`
 >
@@ -1193,7 +1193,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 > 2. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add **CGI biomarkers** information
 >    - {% icon param-file %} *"1st file"*: the partially annotated dataset from the previous {% tool Join %} step (**step 1**)
 >    - *"Column to use from 1st file"*: `Column: 1`
->    - {% icon param-file %} *"2nd file"*: the imported `cgi_genes` dataset
+>    - {% icon param-file %} *"2nd file"*: `cgi_genes.txt`
 >    - *"Column to use from 2nd file"*: `Column: 1`
 >    - *"Output lines appearing in"*: `Both 1st & 2nd file, plus unpairable
 >      lines from 1st file. (-a 1)`
@@ -1207,7 +1207,7 @@ Annotating the tabular gene report produced with {% tool GEMINI %} is a two-step
 > 3. Use {% tool [Join two files](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_easyjoin_tool/9.12+galaxy0) %} to add gene information from **CIViC**
 >    - {% icon param-file %} *"1st file"*: the partially annotated dataset from the previous {% tool Join %} step (**step 2**)
 >    - *"Column to use from 1st file"*: `Column: 1`
->    - {% icon param-file %} *"2nd file"*: the imported `GeneSummaries` dataset
+>    - {% icon param-file %} *"2nd file"*: `01-Feb-2019-GeneSummaries.tsv`
 >    - *"Column to use from 2nd file"*: `Column: 3`
 >
 >      The gene column in the CIViC gene summaries annotation dataset is *not* the first one!
