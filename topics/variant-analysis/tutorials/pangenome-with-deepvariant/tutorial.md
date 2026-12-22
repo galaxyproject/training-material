@@ -21,6 +21,12 @@ contributions:
   authorship:
     - Maed0x
     - SaimMomin12
+  editing:
+    - tflowers15
+  funding:
+    - unimelb
+    - melbournebioinformatics
+    - AustralianBioCommons
 requirements:
   - type: internal
     topic_name: variant-analysis
@@ -79,7 +85,7 @@ To start mapping reads to a pangenome and to call variants on the alignments, yo
 
 # Checking data quality
 
-In general, it is always good practice to assess the quality of your data before proceeding with analysis. For this we will use the tool *Falco* to check the quality of the reads.
+In general, it is always good practice to assess the quality of your data before proceeding with analysis. For this we will use the tool {% tool Falco %} to check the quality of the reads.
 
 > <hands-on-title>Checking data quality with Falco</hands-on-title>
 >
@@ -90,9 +96,9 @@ In general, it is always good practice to assess the quality of your data before
 
 ## Examine the output
 
-Once *Falco* has finished, two new datasets for each input file will appear in your history. In total, you will find four datasets:
-- 2x {% icon param-file %} **Webpage** file: The final HTML summary of the quality analysis.
-- 2x {% icon param-file %} **Raw data** file: Raw data from Falco. 
+Once {% tool Falco %} has finished, two new datasets for each input dataset will appear in your history. In total, you will find four datasets:
+- 2x {% icon param-file %} **Webpage** datasets: The final HTML summary of the quality analysis.
+- 2x {% icon param-file %} **Raw data** datasets: Raw data from {% tool Falco %}. 
 
 Investigate the HTML summary files to look at the read qualities. The data has generally good quality in this example:
 
@@ -106,25 +112,25 @@ Investigate the HTML summary files to look at the read qualities. The data has g
 
 # Map reads to the pangenome
 
-Now that we know that the quality of our data is good, we can continue to map the reads to the pangenome. For this, we will use the tool *VG Giraffe*, which is specialized to map reads to a pangenome in [GBZ](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbz-gbwtgraph--gbz) file format. Despite the complexity of mapping to a pangenome, *VG Giraffe* performs this task at a speed comparable to traditional linear mappers. *VG Giraffe* supports short-read mapping and can also be configured for long-read mapping.
+Now that we know that the quality of our data is good, we can continue to map the reads to the pangenome. For this, we will use the tool {% tool vg giraffe %}, which is specialized to map reads to a pangenome in [GBZ](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#gbz-gbwtgraph--gbz) file format. Despite the complexity of mapping to a pangenome, {% tool vg giraffe %} performs this task at a speed comparable to traditional linear mappers. {% tool vg giraffe %} supports short-read mapping and can also be configured for long-read mapping.
 
 > <hands-on-title>Map reads to the pangenome</hands-on-title>
 >
 > 1. Run {% tool [vg giraffe](toolshed.g2.bx.psu.edu/repos/iuc/vg_giraffe/vg_giraffe/1.73.0+galaxy0 ) %}, select the following parameters (leave everything else unchanged):
->    - {% icon param-file %} *"Graph to Map Against"*: Select the `ABOlocus.gbz` graph
->    - For *"Input Reads"*: Select `Read and align paired-end FASTQ/FASTA files (two files)` in the dropdown
->      - {% icon param-file %} *"Forward Reads"*: Select `HG004.hs37d5.2x250.abo.R1.trimmed.fastq.gz`
->      - {% icon param-file %} *"Reverse Reads"*: Select `HG004.hs37d5.2x250.abo.R2.trimmed.fastq.gz`
->    - For *"Output Format"*: Select `SAM` in the dropdown
->      - {% icon param-file %} *"Reference Paths File"*: Select the `path_list_file.txt` file to define the target paths present in the pangenome graph for surjection 
->      - For *"Sample Name"*: Enter `HG004` in the text field
->    - Expand the *"Advanced Options"*
->      - For *"program_options args"*: Enter `--prune-low-cplx` in the text field
+>    - {% icon param-file %} *"Graph to Map Against"*: `ABOlocus.gbz`
+>    - *"Input Reads"*: `Read and align paired-end FASTQ/FASTA files (two files)`
+>      - {% icon param-file %} *"Forward Reads"*: `HG004.hs37d5.2x250.abo.R1.trimmed.fastq.gz`
+>      - {% icon param-file %} *"Reverse Reads"*: `HG004.hs37d5.2x250.abo.R2.trimmed.fastq.gz`
+>    - *"Output Format"*: `SAM`
+>      - {% icon param-file %} *"Reference Paths File"*: `path_list_file.txt` (dataset to define the target paths present in the pangenome graph for surjection)
+>      - *"Sample Name"*: `HG004`
+>    - Expand the *"Advanced Options"*:
+>      - *"program_options args"*: `--prune-low-cplx`
 >
 >    > <comment-title>Surjection to SAM Output</comment-title>
->    > Normally, *VG Giraffe* outputs the mapped reads in a graph-based alignment format like GAM (Graph Alignment Map) or GAF (Graph Alignment Format) which describe the aligned reads as paths through the graph. 
+>    > Normally, {% tool vg giraffe %} outputs the mapped reads in a graph-based alignment format like GAM (Graph Alignment Map) or GAF (Graph Alignment Format) which describe the aligned reads as paths through the graph. 
 >    >
->    > However, many existing downstream analysis tools require known formats like SAM, BAM or CRAM. For this, *VG Giraffe* surjects the graph-based alignments to the linear reference coordinates by using the linear reference paths present in the pangenome graph (or a provided *"Reference Paths File"* to define the target paths, or a corresponding [XG Graph](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#xg-xg-lightweight-graph--path-index) if the paths of interest are absent in the pangenome graph). In doing so, the `--prune-low-cplx` option helps to avoid mapping errors and improve alignment quality in repetitive regions. 
+>    > However, many existing downstream analysis tools require known formats like SAM, BAM or CRAM. For this, {% tool vg giraffe %} surjects the graph-based alignments to the linear reference coordinates by using the linear reference paths present in the pangenome graph (or a provided *"Reference Paths File"* to define the target paths, or a corresponding [XG Graph](https://github.com/vgteam/vg/wiki/Extra-details-on-vg-file-formats#xg-xg-lightweight-graph--path-index) if the paths of interest are absent in the pangenome graph). In doing so, the `--prune-low-cplx` option helps to avoid mapping errors and improve alignment quality in repetitive regions. 
 >    >
 >    > Using a standard alignment format as the chosen output still provides the advantages of mapping to a pangenome as it reduces reference bias and leads to an overall improved alignment accuracy which is kept after surjection.
 >    {: .comment}
@@ -133,19 +139,19 @@ Now that we know that the quality of our data is good, we can continue to map th
 
 ## Examine the output
 
-Once *VG Giraffe* has finished, the mapped reads will appear in your history as a SAM file. Have a look at the alignments.
+Once {% tool vg giraffe %} has finished, the mapped reads will appear in your history as a SAM dataset. Have a look at the alignments.
 
 # Preparation for variant calling
 
 ## Post-process alignments
 
-After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g., if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM file so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool *AWK*, which is a tool that iterates over each line of a file and performs custom operations.
+After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g. if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM dataset so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool {% tool Text reformatting with awk %}, which is a tool that iterates over each line of a dataset and performs custom operations.
 
 > <hands-on-title>Post-process Alignments</hands-on-title>
 >
-> 1. Run {% tool [Text reformatting](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_awk_tool/9.11+galaxy0) %}, select the following parameters (leave everything else unchanged):
->    - {% icon param-file %} *"File to process"*: Select the SAM file output by *VG Giraffe*
->    - For *"AWK Program"*: Copy and enter the following code:
+> 1. Run {% tool [Text reformatting with awk](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_awk_tool/9.11+galaxy0) %}, select the following parameters (leave everything else unchanged):
+>    - {% icon param-file %} *"File to process"*: Select the SAM dataset output by {% tool vg giraffe %}
+>    - *"AWK Program"*: Copy and enter the following code:
 >       ```
 >       BEGIN {
 >           FS = "\t";
@@ -172,41 +178,44 @@ After surjecting the graph-based alignments to the linear reference coordinates,
 >           print;
 >       }
 >       ```
->    - For *"Variables"*: Click the `Insert Variables` button once so a new text field appears
->      - For *"1: Variables"*: Enter the value `3000`. This value will be inserted for the VAR1 variable in the code above and represents the maximum allowable fragment length (in bp) for a read pair.
+>    - *"Variables"*: `+ Insert Variables`
+>      - *"1: Variables"*: `3000`.
+>        This value will be inserted for the `VAR1` variable in the code above and represents the maximum allowable fragment length (in bp) for a read pair.
 >
 {: .hands_on}
 
-Once *AWK* has finished, the processed SAM file will appear in your history. Now, if any properly paired reads had a fragment length greater than our given maximum of 3000 bp, the corresponding bit flag is adjusted so they are no longer considered properly paired.
+Once {% tool Text reformatting with awk %} has finished, the processed SAM dataset will appear in your history. Now, if any properly paired reads had a fragment length greater than our given maximum of 3000 bp, the corresponding bit flag is adjusted so they are no longer considered properly paired.
 
 ## Convert SAM to BAM
 
-The upcoming variant calling step requires the alignments to be in BAM format. For this, we will use the tool *Samtools sort*, which sorts the alignments by coordinates and automatically converts the SAM into a BAM file.
+The upcoming variant calling step requires the alignments to be in BAM format. For this, we will use the tool {% tool Samtools sort %}, which sorts the alignments by coordinates and automatically converts the SAM into a BAM dataset.
 
 > <hands-on-title>Convert SAM to BAM</hands-on-title>
 >
 > 1. Run {% tool [Samtools sort](toolshed.g2.bx.psu.edu/repos/devteam/samtools_sort/samtools_sort/2.0.8) %}, select the following parameters (leave everything else unchanged):
->    - {% icon param-file %} *"BAM File"*: Select the processed SAM file from the previous step
->    - For *"Primary sort key"*: Select `coordinate` in the dropdown
+>    - {% icon param-file %} *"BAM File"*: Select the processed SAM dataset from the previous step (output of {% tool AWK %})
+>    - *"Primary sort key"*: `coordinate`
 >
 {: .hands_on}
 
-Once *Samtools sort* has finished, a BAM file will appear in your history that will be used later on.
+Once {% tool Samtools sort %} has finished, a BAM dataset will appear in your history that will be used later on.
 
 ## Export linear reference from pangenome
 
-While the pangenome graph contains the genetic variation of many individuals or strains, downstream analysis tools, such as variant callers, still require a linear reference. Pangenome graphs in the GBZ format should have the sequences for the target paths which are used during surjection embedded in the graph itself. To export them, we will use the tool *vg paths*. 
+While the pangenome graph contains the genetic variation of many individuals or strains, downstream analysis tools, such as variant callers, still require a linear reference. Pangenome graphs in the GBZ format should have the sequences for the target paths which are used during surjection embedded in the graph itself. To export them, we will use the tool {% tool vg paths %}. 
 
-Note, that pangenome graphs in the GBZ format may not include all bases for the paths. In such cases, a custom FASTA file containing the sequences for the paths of interest can be used for calling variants. In this example, the `ABOlocus.gbz` graph contains the sequence of the ABO locus which we are interested in. 
+Note, that pangenome graphs in the GBZ format may not include all bases for the paths. In such cases, a custom FASTA dataset containing the sequences for the paths of interest can be used for calling variants. In this example, the `ABOlocus.gbz` graph contains the sequence of the ABO locus which we are interested in. 
 
 > <hands-on-title>Export Linear Reference</hands-on-title>
 >
 > 1. Run {% tool [vg paths](toolshed.g2.bx.psu.edu/repos/iuc/vg_paths/vg_paths/1.73.0+galaxy0) %}, select the following parameters (leave everything else unchanged):
->    - {% icon param-file %} *"Input Graph"*: Select the `ABOlocus.gbz` graph
->    - For *"Path Selection"*: Select `From file` in the dropdown
->      - {% icon param-file %} *"File with path names"*: Select the `path_list_file.txt` file. This file targets that only the reference for the ABO locus should be exported.
->    - For *"Output Type"*: Select `Path Data` in the dropdown
->      - *"Data Format"*: Select `Paths in FASTA format` in the dropdown
+>    - {% icon param-file %} *"Input Graph"*: `ABOlocus.gbz`
+>    - *"Path Selection"*: `From file`
+>      - {% icon param-file %} *"File with path names"*: `path_list_file.txt` (This dataset targets that only the reference for the ABO locus should be exported.)
+>    - *"Output Type"*: `Path Data`
+>      - *"Data Format"*: `Paths in FASTA format`
+> 
+> 2. **Rename** {% icon galaxy-pencil %} the output: `ABOlocus.fa`
 >
 {: .hands_on}
 
@@ -214,21 +223,21 @@ Once *vg paths* has finished, the linear reference of `ABOlocus` will appear in 
 
 # Calling variants
 
-Now that we have prepared our data, we are ready to call variants to identify genetic variations. For this, we will use the tool *DeepVariant*.
+Now that we have prepared our data, we are ready to call variants to identify genetic variations. For this, we will use the tool {% tool DeepVariant %}.
 
 > <hands-on-title>Calling Variants</hands-on-title>
 >
 > 1. Run {% tool [DeepVariant](toolshed.g2.bx.psu.edu/repos/iuc/deepvariant/deepvariant/1.10.0+galaxy0) %}, select the following parameters (leave everything else unchanged):
->    - For *"Source for the reference genome"*: Select `Use a genome from history` in the dropdown
->      - {% icon param-file %} *"Reference genome"*: Select the `ABOlocus.fa` file
->    - {% icon param-file %} *"BAM File"*: Select the sorted BAM file
->    - For *"Sample name"*: Enter `HG004` in the text field
->    - *"Generate genomic VCF (gVCF) output"*: Set the switch to `Yes`
+>    - *"Source for the reference genome"*: `Use a genome from history`
+>      - {% icon param-file %} *"Reference genome"*: `ABOlocus.fa` (output of {% tool vg paths %})
+>    - {% icon param-file %} *"BAM File"*: Select the sorted BAM dataset (output of {% tool Samtools sort %})
+>    - *"Sample name"*: `HG004`
+>    - *"Generate genomic VCF (gVCF) output"*: `Yes`
 >    - Expand the *"Expert options"*
->      - For *"make_examples extra args"*: Enter `normalize_reads=true` in the text field
+>      - *"make_examples extra args"*: `normalize_reads=true`
 >
 >    > <comment-title>Improving Accuracy</comment-title>
->    > To [improve accuracy](https://github.com/vgteam/vg_wdl#read-realignment) ({% cite Liao2023 %}) with *DeepVariant*, left-aligning and realigning the reads helps. *DeepVariant* already realigns reads up to a maximum length of 500 bp by default. To enable left-aligning, we set `normalize_reads=true` during *DeepVariant*'s *make example* step.   
+>    > To [improve accuracy](https://github.com/vgteam/vg_wdl#read-realignment) ({% cite Liao2023 %}) with {% tool DeepVariant %}, left-aligning and realigning the reads helps. {% tool DeepVariant %} already realigns reads up to a maximum length of 500 bp by default. To enable left-aligning, we set `normalize_reads=true` during {% tool DeepVariant %}'s *"make_examples extra args"* step.   
 >    >
 >    {: .comment}
 >
@@ -236,11 +245,11 @@ Now that we have prepared our data, we are ready to call variants to identify ge
 
 ## Examine the output
 
-Once *DeepVariant* has finished, you will find two output files in your history:
-- {% icon param-file %} **VCF** file: Contains records of genetic variations.
-- {% icon param-file %} **gVCF** file: Contains records for all sites, whether there is a genetic variation or not.
+Once {% tool DeepVariant %} has finished, you will find two output datasets in your history:
+- {% icon param-file %} **VCF** dataset: Contains records of genetic variations.
+- {% icon param-file %} **gVCF** dataset: Contains records for all sites, whether there is a genetic variation or not.
 
-The VCF file output can now be used for downstream analysis, such as visualisation, using [IGV](https://igv.org/) and the `ABOlocus.fa` as reference, annotation or filtering. 
+The VCF dataset output can now be used for downstream analysis, such as visualisation, using [IGV](https://igv.org/) and the `ABOlocus.fa` as reference, annotation or filtering. 
 
 <figure style="text-align: center;">
   <img src="./images/visualization.png" alt="Variants displayed in IGV" style="width:100%;">
@@ -252,11 +261,11 @@ The VCF file output can now be used for downstream analysis, such as visualisati
 
 # Re-run everything with a workflow
 
-Rather than manually executing each tool shown in this tutorial again to map reads with *VG Giraffe* against a pangenome in GBZ file format, and to call variants with *DeepVariant*, you can use a workflow that has been published to [WorkflowHub](https://workflowhub.eu/workflows/2310) and the [IWC Workflow Library](https://iwc.galaxyproject.org/workflow/giraffe-deep-variant-pangenome-calling-main/) to automate and run the tools sequentially. The workflow provides a more complex and customizable implementation with multiple optional parameters, allowing you to scale up your analysis. Read more on how to [import the workflow]({% link topics/introduction/tutorials/galaxy-intro-rdm/tutorial.md %}#hands-on-obtain-workflow-from-workflowhub) to your Galaxy profile. Once the workflow is imported, you can run it with your own data.
+Rather than manually executing each tool shown in this tutorial again to map reads with {% tool vg giraffe %} against a pangenome in GBZ dataset format, and to call variants with {% tool DeepVariant %}, you can use a workflow that has been published to [WorkflowHub](https://workflowhub.eu/workflows/2310) and the [IWC Workflow Library](https://iwc.galaxyproject.org/workflow/giraffe-deep-variant-pangenome-calling-main/) to automate and run the tools sequentially. The workflow provides a more complex and customizable implementation with multiple optional parameters, allowing you to scale up your analysis. Read more on how to [import the workflow]({% link topics/introduction/tutorials/galaxy-intro-rdm/tutorial.md %}#hands-on-obtain-workflow-from-workflowhub) to your Galaxy profile. Once the workflow is imported, you can run it with your own data.
 
 {% snippet faqs/galaxy/workflows_run.md %}
 
 # Conclusion
 
-This tutorial provided a step-by-step guide on how to map reads against an ABO locus pangenome using *VG Giraffe* and call variants using *DeepVariant*. By following these steps, you should be able to run the tools with your own data. For a more convenient way to run the tools sequentially, a workflow on the IWC Workflow Library is available that can be imported into your own Galaxy profile to run the tools automatically.
+This tutorial provided a step-by-step guide on how to map reads against an ABO locus pangenome using {% tool vg giraffe %} and call variants using {% tool DeepVariant %}. By following these steps, you should be able to run the tools with your own data. For a more convenient way to run the tools sequentially, a workflow on the IWC Workflow Library is available that can be imported into your own Galaxy profile to run the tools automatically.
 
