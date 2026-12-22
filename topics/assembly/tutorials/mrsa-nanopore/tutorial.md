@@ -196,7 +196,7 @@ To assess the quality by hand would be too much work. That's why tools like [Nan
 > <hands-on-title>Quality Control</hands-on-title>
 >
 > 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %} with the following parameters:
->    - {% icon param-files %} *"Short read data from your current history"*: `DRR187567`
+>    - {% icon param-files %} *"Raw read data from your current history "*: `DRR187567`
 >
 > 2. Inspect the webpage output
 >
