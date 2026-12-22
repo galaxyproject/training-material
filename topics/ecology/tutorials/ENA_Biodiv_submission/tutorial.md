@@ -105,12 +105,12 @@ We are doing a first Quality control on the raw files using [Falco](https://falc
 > 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} with the following parameters:
 >    - {% icon param-file %} *"Raw read data from your current history"*: `ab1.fastq` data collection created at the previous step
 >
-> 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.11+galaxy1) %} with the following parameters:
+> 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy8) %} with the following parameters:
 >    - In *"Results"*:
 >        - {% icon param-repeat %} *"Insert Results"*
->            - *"Which tool was used generate logs?"*: `FastQC` (no matter whether FastQC or Falco was used)
->    - In *"FastQC output"*:
->         - {% icon param-file %} *"RawData FastQC output"*: `Falco on collection X:` data collection created at the previous step
+>            - *"Which tool was used generate logs?"*: `Falco` (no matter whether FastQC or Falco was used)
+>    - In *"Falco output"*:
+>         - {% icon param-file %} *"RawData Falco output"*: `Falco on collection X:` data collection created at the previous step
 >
 > 3. *Check on the HTML files the general quality statistics of your sequences*
 >
@@ -166,11 +166,11 @@ Cutadapt enables the removal of adapters, polyA tails, and other artifacts from 
 > 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.2.4+galaxy0) %} with the following parameters:
 >    - {% icon param-collection %} *"Raw read data from your current history"*: output from {% icon tool%} **Cutadapt**
 >
-> 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.11+galaxy1) %} with the following parameters:
+> 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy8) %} with the following parameters:
 >    - In *"Results"*:
->        - *"Which tool was used generate logs?"*: `FastQC` (no matter whether FastQC or Falco was used)
->        - {% icon param-repeat %} *"Insert FastQC output"*
->          - {%  icon param-collection %} *"FastQC output"*: the `raw` output from {% icon tool %} **Falco**
+>        - *"Which tool was used generate logs?"*: `Falco` (no matter whether FastQC or Falco was used)
+>        - {% icon param-repeat %} *"Insert Falco output"*
+>          - {%  icon param-collection %} *"Falco output"*: the `raw` output from {% icon tool %} **Falco**
 >
 >    > <comment-title> Comment </comment-title>
 >    >

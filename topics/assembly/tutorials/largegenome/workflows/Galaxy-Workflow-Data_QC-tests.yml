@@ -1,0 +1,25 @@
+- doc: Test outline for Combined-workflows-for-large-genome-assembly---upgraded-(imported-from-uploaded-file)
+  job:
+    long reads:
+      class: File
+      Location: https://zenodo.org/record/7055935/files/Eucalyptus_subsample_ten_pc_nano_SRR7153076.fastq.gz
+      filetype: fastqsanger.gz
+    R1:
+      class: File
+      Location: https://zenodo.org/record/7055935/files/Eucalyptus_subsample_ten_pc_SRR7153045_R1.fastq.gz
+      filetype: fastqsanger.gz
+    R2:
+      class: File
+      Location: https://zenodo.org/record/7055935/files/Eucalyptus_subsample_ten_pc_SRR7153045_R2.fastq.gz
+      filetype: fastqsanger.gz
+    Reference genome for Quast:
+      class: File
+      Location: https://zenodo.org/record/7055935/files/Ref_genome_Arabidopsis.fasta
+      filetype: fasta
+    minimap settings (for long reads): map-ont
+  outputs:
+    html_report:
+      asserts:
+        has_line:
+          line: 'Sequence Counts'
+
