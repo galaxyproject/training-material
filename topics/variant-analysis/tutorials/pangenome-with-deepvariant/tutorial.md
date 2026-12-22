@@ -145,11 +145,11 @@ Once {% tool vg giraffe %} has finished, the mapped reads will appear in your hi
 
 ## Post-process alignments
 
-After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g. if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM dataset so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool {% tool AWK %}, which is a tool that iterates over each line of a dataset and performs custom operations.
+After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g. if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM dataset so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool {% tool Text reformatting with awk %}, which is a tool that iterates over each line of a dataset and performs custom operations.
 
 > <hands-on-title>Post-process Alignments</hands-on-title>
 >
-> 1. Run {% tool [Text reformatting](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_awk_tool/9.11+galaxy0) %}, select the following parameters (leave everything else unchanged):
+> 1. Run {% tool [Text reformatting with awk](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_awk_tool/9.11+galaxy0) %}, select the following parameters (leave everything else unchanged):
 >    - {% icon param-file %} *"File to process"*: Select the SAM dataset output by {% tool vg giraffe %}
 >    - *"AWK Program"*: Copy and enter the following code:
 >       ```
@@ -184,7 +184,7 @@ After surjecting the graph-based alignments to the linear reference coordinates,
 >
 {: .hands_on}
 
-Once {% tool AWK %} has finished, the processed SAM dataset will appear in your history. Now, if any properly paired reads had a fragment length greater than our given maximum of 3000 bp, the corresponding bit flag is adjusted so they are no longer considered properly paired.
+Once {% tool Text reformatting with awk %} has finished, the processed SAM dataset will appear in your history. Now, if any properly paired reads had a fragment length greater than our given maximum of 3000 bp, the corresponding bit flag is adjusted so they are no longer considered properly paired.
 
 ## Convert SAM to BAM
 
