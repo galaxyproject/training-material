@@ -147,11 +147,11 @@ For annotation we are using [Prokka](https://vicbioinformatics.com/software.prok
 
 | Feature | Tool used by Prokka | Citation |
 |---------|----------------------|---------|
-| Protein-coding sequences (CDS) | Prodigal | https://github.com/hyattpd/Prodigal | 
+| Protein-coding sequences (CDS) | Prodigal | [https://github.com/hyattpd/Prodigal](https://github.com/hyattpd/Prodigal) | 
 | Ribosomal RNA genes | RNAmmer | {% cite Lagesen2007 %} |
 | Transfer RNA genes | Aragorn | {% cite Laslett2004 %} |
 | Signal leader peptides | SignalP | {% cite Petersen2011 %} |
-| Non-coding RNA genes | Infernal | http://eddylab.org/infernal/ |
+| Non-coding RNA genes | Infernal | [http://eddylab.org/infernal/](http://eddylab.org/infernal/ ) |
 
 Prokka predicts protein-coding regions using a two step process. It first identifies coordinates of putative genes using [Prodigal](https://github.com/hyattpd/Prodigal) and then compares the gene sequence against databases of known sequences at protein level using [Blast+](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and [HMMer](http://hmmer.org/).
 
@@ -192,11 +192,11 @@ To assess quality we will use two tools: Falco ({% cite Falco %}) to generate qu
 
 > <hands-on-title>Quality Control</hands-on-title>
 >
-> 1. **Falco** {% icon tool %}:
+> 1. {% tool [Falco](toolshed.g2.bx.psu.edu/repos/iuc/falco/falco/1.3.2+galaxy0) %}:
 >
 >    - {% icon param-files %} *"Short read data from your current history"*: Select all three FastQ datasets simultaneously
 >
-> 2. **MultiQC** {% icon tool %}: to generate a summary of the Falco reports with
+> 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy8) %}: to generate a summary of the Falco reports with
 >   - *"Which tool was used generate logs?"*: `FastQC / Falco`
 >   - *"Type of FastQC / Falco output"*: `Raw data`
 >   - {% icon param-files %} *"FastQC / Falco Output"*: `RawData` outputs of Falco
