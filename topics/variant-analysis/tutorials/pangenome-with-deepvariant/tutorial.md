@@ -118,14 +118,14 @@ Now that we know that the quality of our data is good, we can continue to map th
 >
 > 1. Run {% tool [vg giraffe](toolshed.g2.bx.psu.edu/repos/iuc/vg_giraffe/vg_giraffe/1.73.0+galaxy0 ) %}, select the following parameters (leave everything else unchanged):
 >    - {% icon param-file %} *"Graph to Map Against"*: `ABOlocus.gbz`
->    - For *"Input Reads"*: `Read and align paired-end FASTQ/FASTA files (two files)`
+>    - *"Input Reads"*: `Read and align paired-end FASTQ/FASTA files (two files)`
 >      - {% icon param-file %} *"Forward Reads"*: `HG004.hs37d5.2x250.abo.R1.trimmed.fastq.gz`
 >      - {% icon param-file %} *"Reverse Reads"*: `HG004.hs37d5.2x250.abo.R2.trimmed.fastq.gz`
->    - For *"Output Format"*: `SAM`
+>    - *"Output Format"*: `SAM`
 >      - {% icon param-file %} *"Reference Paths File"*: `path_list_file.txt` (dataset to define the target paths present in the pangenome graph for surjection)
->      - For *"Sample Name"*: `HG004`
->    - Expand the *"Advanced Options"*
->      - For *"program_options args"*: `--prune-low-cplx`
+>      - *"Sample Name"*: `HG004`
+>    - Expand the *"Advanced Options"*:
+>      - *"program_options args"*: `--prune-low-cplx`
 >
 >    > <comment-title>Surjection to SAM Output</comment-title>
 >    > Normally, {% tool vg giraffe %} outputs the mapped reads in a graph-based alignment format like GAM (Graph Alignment Map) or GAF (Graph Alignment Format) which describe the aligned reads as paths through the graph. 
@@ -145,13 +145,13 @@ Once {% tool vg giraffe %} has finished, the mapped reads will appear in your hi
 
 ## Post-process alignments
 
-After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g. if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM dataset so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool *AWK*, which is a tool that iterates over each line of a dataset and performs custom operations.
+After surjecting the graph-based alignments to the linear reference coordinates, paired reads may be too far apart (e.g. if there is a large deletion in the sample that is absent from the reference). If these are considered properly paired, they can be misinterpreted by downstream variant callers. To avoid false positive variants, we post-process the alignments in the SAM dataset so that read pairs are only declared “properly paired” if they have a maximum allowable fragment length. For this, we use the tool {% tool AWK %}, which is a tool that iterates over each line of a dataset and performs custom operations.
 
 > <hands-on-title>Post-process Alignments</hands-on-title>
 >
 > 1. Run {% tool [Text reformatting](toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_awk_tool/9.11+galaxy0) %}, select the following parameters (leave everything else unchanged):
 >    - {% icon param-file %} *"File to process"*: Select the SAM dataset output by {% tool vg giraffe %}
->    - For *"AWK Program"*: Copy and enter the following code:
+>    - *"AWK Program"*: Copy and enter the following code:
 >       ```
 >       BEGIN {
 >           FS = "\t";
@@ -178,8 +178,8 @@ After surjecting the graph-based alignments to the linear reference coordinates,
 >           print;
 >       }
 >       ```
->    - For *"Variables"*: Click the `Insert Variables` button once so a new text field appears
->      - For *"1: Variables"*: `3000`.
+>    - *"Variables"*: `+ Insert Variables`
+>      - *"1: Variables"*: `3000`.
 >        This value will be inserted for the `VAR1` variable in the code above and represents the maximum allowable fragment length (in bp) for a read pair.
 >
 {: .hands_on}
@@ -194,7 +194,7 @@ The upcoming variant calling step requires the alignments to be in BAM format. F
 >
 > 1. Run {% tool [Samtools sort](toolshed.g2.bx.psu.edu/repos/devteam/samtools_sort/samtools_sort/2.0.8) %}, select the following parameters (leave everything else unchanged):
 >    - {% icon param-file %} *"BAM File"*: Select the processed SAM dataset from the previous step (output of {% tool AWK %})
->    - For *"Primary sort key"*: `coordinate`
+>    - *"Primary sort key"*: `coordinate`
 >
 {: .hands_on}
 
@@ -210,9 +210,9 @@ Note, that pangenome graphs in the GBZ format may not include all bases for the 
 >
 > 1. Run {% tool [vg paths](toolshed.g2.bx.psu.edu/repos/iuc/vg_paths/vg_paths/1.73.0+galaxy0) %}, select the following parameters (leave everything else unchanged):
 >    - {% icon param-file %} *"Input Graph"*: `ABOlocus.gbz`
->    - For *"Path Selection"*: `From file`
+>    - *"Path Selection"*: `From file`
 >      - {% icon param-file %} *"File with path names"*: `path_list_file.txt` (This dataset targets that only the reference for the ABO locus should be exported.)
->    - For *"Output Type"*: `Path Data`
+>    - *"Output Type"*: `Path Data`
 >      - *"Data Format"*: `Paths in FASTA format`
 > 
 > 2. **Rename** {% icon galaxy-pencil %} the output: `ABOlocus.fa`
@@ -228,13 +228,13 @@ Now that we have prepared our data, we are ready to call variants to identify ge
 > <hands-on-title>Calling Variants</hands-on-title>
 >
 > 1. Run {% tool [DeepVariant](toolshed.g2.bx.psu.edu/repos/iuc/deepvariant/deepvariant/1.10.0+galaxy0) %}, select the following parameters (leave everything else unchanged):
->    - For *"Source for the reference genome"*: `Use a genome from history`
+>    - *"Source for the reference genome"*: `Use a genome from history`
 >      - {% icon param-file %} *"Reference genome"*: `ABOlocus.fa` (output of {% tool vg paths %})
 >    - {% icon param-file %} *"BAM File"*: Select the sorted BAM dataset (output of {% tool Samtools sort %})
->    - For *"Sample name"*: `HG004`
+>    - *"Sample name"*: `HG004`
 >    - *"Generate genomic VCF (gVCF) output"*: `Yes`
 >    - Expand the *"Expert options"*
->      - For *"make_examples extra args"*: `normalize_reads=true`
+>      - *"make_examples extra args"*: `normalize_reads=true`
 >
 >    > <comment-title>Improving Accuracy</comment-title>
 >    > To [improve accuracy](https://github.com/vgteam/vg_wdl#read-realignment) ({% cite Liao2023 %}) with {% tool DeepVariant %}, left-aligning and realigning the reads helps. {% tool DeepVariant %} already realigns reads up to a maximum length of 500 bp by default. To enable left-aligning, we set `normalize_reads=true` during {% tool DeepVariant %}'s *"make_examples extra args"* step.   
