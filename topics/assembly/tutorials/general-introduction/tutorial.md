@@ -195,7 +195,8 @@ MultiQC generates a webpage combining reports for FastQC or Falco on both datase
 
 > <comment-title></comment-title>
 >
-> For a fuller discussion of FastQC outputs and warnings, see the [FastQC website link](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), including the section on each of the output [reports](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/), and examples of ["good"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html) and ["bad"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html) Illumina data.
+> For more details on Falco, see [Falco GitHub page](https://github.com/smithlabcode/falco) or Falco manuscript {% cite deSenaBrandine2021 %}.
+> Additionally if you used FastQC, for a fuller discussion of FastQC outputs and warnings, see the [FastQC website link](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), including the section on each of the output [reports](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/), and examples of ["good"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html) and ["bad"](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html) Illumina data.
 > For more details on Falco, see [Falco GitHub page](https://github.com/smithlabcode/falco) or Falco manuscript {% cite deSenaBrandine2021 %}.
 {: .comment}
 
