@@ -131,7 +131,7 @@ We will evaluate the input reads using the Falco tool. This tool runs a standard
 >    {% snippet faqs/galaxy/tools_select_multiple_datasets.md %}
 >  
 > 2. {% tool [MultiQC](toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy8) %} with the following parameters:
->    - *"Results: Which tool was used to generate logs?"*: `FastQC`
+>    - *"Results: Which tool was used to generate logs?"*: `FastQC / Falco`
 >    - *Click "Insert FastQC or Falco output"*
 >    - *"Type of FastQC or Falco output?"*: `multiple datasets, select the raw data files from FastQC or Falco`
 {: .hands_on}
