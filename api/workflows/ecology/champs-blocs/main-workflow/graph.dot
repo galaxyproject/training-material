@@ -1,0 +1,55 @@
+digraph main {
+  node [fontname="Atkinson Hyperlegible", shape=box, color=white,style=filled,color=peachpuff,margin="0.2,0.2"];
+  edge [fontname="Atkinson Hyperlegible"];
+  0[color=lightblue,label="ℹ️ Input Dataset\nexport.csv"]
+  1[color=lightblue,label="ℹ️ Input Dataset\nbloc_Q1.csv"]
+  2[color=lightblue,label="ℹ️ Input Dataset\nbloc_Q2.csv"]
+  3[color=lightblue,label="ℹ️ Input Dataset\nbloc_Q3.csv"]
+  4[color=lightblue,label="ℹ️ Input Dataset\nbloc_Q4.csv"]
+  5[color=lightblue,label="ℹ️ Input Dataset\nbloc_Q5.csv"]
+  6[color=lightgreen,label="ℹ️ Input Parameter\nInclude draft fiches"]
+  7[color=lightgreen,label="ℹ️ Input Parameter\nLast year of the data"]
+  8[label="IVR"]
+  0 -> 8 [label="output"]
+  6 -> 8 [label="output"]
+  1 -> 8 [label="output"]
+  2 -> 8 [label="output"]
+  3 -> 8 [label="output"]
+  4 -> 8 [label="output"]
+  5 -> 8 [label="output"]
+  k004cb3a46e8b476298fd9760af9548d7[color=lightseagreen,label="Output\nIVR Rdata"]
+  8 -> k004cb3a46e8b476298fd9760af9548d7
+  kaa0a4f38c6524a0191c9e124ffb74e24[color=lightseagreen,label="Output\nIVR plots"]
+  8 -> kaa0a4f38c6524a0191c9e124ffb74e24
+  k094bcfe1dcbf49599439b3601651ee03[color=lightseagreen,label="Output\nIVR reports"]
+  8 -> k094bcfe1dcbf49599439b3601651ee03
+  9[label="QECB-Dissimilarity"]
+  0 -> 9 [label="output"]
+  6 -> 9 [label="output"]
+  1 -> 9 [label="output"]
+  2 -> 9 [label="output"]
+  3 -> 9 [label="output"]
+  4 -> 9 [label="output"]
+  5 -> 9 [label="output"]
+  7 -> 9 [label="output"]
+  kf35fe71a9cd14d2783dec1cc338849da[color=lightseagreen,label="Output\nClean Rdata"]
+  9 -> kf35fe71a9cd14d2783dec1cc338849da
+  k2107f897103b4fa4abfd7acef9428107[color=lightseagreen,label="Output\nBret Rdata"]
+  9 -> k2107f897103b4fa4abfd7acef9428107
+  ke9ac81f42c3d4399a1a494cd50b17827[color=lightseagreen,label="Output\nMatrice full Rdata"]
+  9 -> ke9ac81f42c3d4399a1a494cd50b17827
+  k46acecce75e145d9aad1876f40ff7e83[color=lightseagreen,label="Output\nFixed and mobile blocks upper face plots"]
+  9 -> k46acecce75e145d9aad1876f40ff7e83
+  k4ac17c1846064361b6f28b342e673dbc[color=lightseagreen,label="Output\nMobile blocks upper and lower face plots"]
+  9 -> k4ac17c1846064361b6f28b342e673dbc
+  k7095ecdf626546d5bc0a618214bc07f2[color=lightseagreen,label="Output\nDistance plots"]
+  9 -> k7095ecdf626546d5bc0a618214bc07f2
+  10[label="Diversity"]
+  9 -> 10 [label="output_qecb"]
+  k1098b87d1c0e45e5b801e31e47c325ff[color=lightseagreen,label="Output\nDiversity indices"]
+  10 -> k1098b87d1c0e45e5b801e31e47c325ff
+  ke93c6e8ffe3842538a1ae32f086d6774[color=lightseagreen,label="Output\nDiversity Rdata"]
+  10 -> ke93c6e8ffe3842538a1ae32f086d6774
+  k10bde55a79c64a62ade9999cfde1c56f[color=lightseagreen,label="Output\nDiversity plots"]
+  10 -> k10bde55a79c64a62ade9999cfde1c56f
+}
