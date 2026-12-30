@@ -1,0 +1,27 @@
+- doc: Test outline for Pangenome-variant-calling-with-DeepVariant
+  job:
+    ABOlocus.gbz:
+      class: File
+      location: https://zenodo.org/records/22640896/files/ABOlocus.gbz
+      filetype: gbz
+    path_list_file.txt:
+      class: File
+      location: https://zenodo.org/records/22640896/files/path_list_file.txt
+      filetype: txt
+    HG004.hs37d5.2x250.abo.R1.trimmed.fastq.gz:
+      class: File
+      location: https://zenodo.org/records/22640896/files/HG004.hs37d5.2x250.abo.R1.trimmed.fastq.gz
+      filetype: fastqsanger.gz
+    HG004.hs37d5.2x250.abo.R2.trimmed.fastq.gz:
+      class: File
+      location: https://zenodo.org/records/22640896/files/HG004.hs37d5.2x250.abo.R2.trimmed.fastq.gz
+      filetype: fastqsanger.gz
+  outputs:
+    output_paths:
+      asserts:
+        has_text:
+          text: "ABOlocus"
+    vcf_file:
+      asserts:
+        has_text:
+          text: "ABOlocus"
