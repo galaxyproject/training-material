@@ -25,7 +25,7 @@ You can also specify dataset properties that you want to filter on. If you searc
 
 Query                                              | Results
 -----                                              | ------
-`name:'FASTQC on'`                                 | Any datasets with "FASTQC on" in the title, but avoids items which have "FASTQC on" in other fields like the description or annotation.
+`name:'FALCO on'`                                 | Any datasets with "FALCO on" in the title, but avoids items which have "FALCO on" in other fields like the description or annotation.
 `extension:vcf`                                       | Datasets with a specific format. Some formats are hierarchical, e.g. searching for `fastq` will find fastq files but also fastqsanger and fastqillumina files. You can see more formats in the upload dialogue.
 `tag:experiment1 tag:to_publish`                   | for searching on (a partial) dataset tag. You can repeat to search for more tags.
 `hid:4`                                            | The specific item with history item ID 4 (based on the ordering in the history) (This is also a ranged filter, so `hid>4` will return all history items with ID greater than 4)
