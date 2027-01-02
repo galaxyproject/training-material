@@ -1,0 +1,26 @@
+digraph main {
+  node [fontname="Atkinson Hyperlegible", shape=box, color=white,style=filled,color=peachpuff,margin="0.2,0.2"];
+  edge [fontname="Atkinson Hyperlegible"];
+  0[color=lightblue,label="ℹ️ Input Dataset\nwildtype.fna"]
+  1[color=lightblue,label="ℹ️ Input Dataset\nwildtype.gbk"]
+  2[color=lightblue,label="ℹ️ Input Dataset\nmutant_R1.fastq"]
+  3[color=lightblue,label="ℹ️ Input Dataset\nmutant_R2.fastq"]
+  4[color=lightblue,label="ℹ️ Input Dataset\nwildtype.gff"]
+  5[label="snippy"]
+  2 -> 5 [label="output"]
+  3 -> 5 [label="output"]
+  1 -> 5 [label="output"]
+  k14b40b7447464a0282f51ecee9489248[color=lightseagreen,label="Output\nsnptab"]
+  5 -> k14b40b7447464a0282f51ecee9489248
+  k81353ab9e5374a14ab07ef6016e9bf06[color=lightseagreen,label="Output\nsnpsum"]
+  5 -> k81353ab9e5374a14ab07ef6016e9bf06
+  k3a6643896b0242ac9c52a897e6ce95e4[color=lightseagreen,label="Output\nsnpalign"]
+  5 -> k3a6643896b0242ac9c52a897e6ce95e4
+  6[label="JBrowse"]
+  0 -> 6 [label="output"]
+  5 -> 6 [label="snpsbam"]
+  5 -> 6 [label="snpgff"]
+  4 -> 6 [label="output"]
+  k30a3acc3b4f047e48b31b7dab04d0b20[color=lightseagreen,label="Output\noutput"]
+  6 -> k30a3acc3b4f047e48b31b7dab04d0b20
+}

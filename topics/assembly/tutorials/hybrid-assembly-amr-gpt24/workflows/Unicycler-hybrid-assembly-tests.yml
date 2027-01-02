@@ -1,0 +1,47 @@
+- doc: Test outline for Unicycler-hybrid-assembly
+  job:
+    Ecoli_965641715.1_ONT.fastq.gz:
+      class: File
+      location: https://zenodo.org/records/24393063/files/GCF_965641715.1_ONT.fastq.gz
+      filetype: fastqsanger.gz
+    Ecoli_Illumina_paired:
+      class: Collection
+      collection_type: list:paired
+      elements:
+      - class: Collection
+        type: paired
+        identifier: Ecoli_Illumina
+        elements:
+        - class: File
+          identifier: forward
+          location: https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R1.fastq.gz
+        - class: File
+          identifier: reverse
+          location: https://zenodo.org/records/24393063/files/GCF_965641715.1_Illumina_R2.fastq.gz
+  outputs:
+    summary:
+      asserts:
+        has_text:
+          text: "streptomycin"
+    text_file:
+      element_tests:
+        Ecoli_Illumina_forward:
+          asserts:
+            has_text:
+                text: "Illumina"
+        Ecoli_Illumina_reverse:
+          asserts:
+            has_text:
+                text: "Illumina"
+    report:
+      element_tests:
+        Ecoli_Illumina:
+          asserts:
+            has_text:
+                text: "Escherichia coli"
+    report_tabular:
+      element_tests:
+        Ecoli_Illumina:
+          asserts:
+            has_text:
+                text: "Largest contig"
